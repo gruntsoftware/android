@@ -272,4 +272,9 @@
     <string name="sync_notification_channel_name">Sincronização de Blockchain</string>
     <string name="sync_notification_title">Sincronizando com a rede Litecoin</string>
     <string name="sync_notification_progress">%1$d%% sincronizado</string>
+    <string name="pre_restore_detail_1">Perdeu seu smartphone em um acidente de barco?</string>
+    <string name="pre_restore_title">Restaurar com a frase de recuperação</string>
+    <string name="pre_restore_detail_2">Se você salvou sua frase de recuperação de 12 palavras no celular, ou a tinha no Litewallet, pode restaurá-la aqui.</string>
+    <string name="pre_restore_detail_3">O Brainwallet e o Litewallet usam o mesmo esquema de derivação de chaves!</string>
+    <string name="pre_restore_button_title">Restaurar seu Brainwallet</string>
 </resources>

@@ -360,4 +360,9 @@
     <string name="sync_notification_channel_name">区块链同步</string>
     <string name="sync_notification_title">正在与Litecoin网络同步</string>
     <string name="sync_notification_progress">已同步 %1$d%%</string>
+    <string name="pre_restore_detail_1">在一次划船事故中弄丢了智能手机？</string>
+    <string name="pre_restore_title">从种子短语恢复</string>
+    <string name="pre_restore_detail_2">如果您把 12 个单词的种子短语保存在手机上，或曾在 Litewallet 中使用过，可以在这里恢复。</string>
+    <string name="pre_restore_detail_3">Brainwallet 和 Litewallet 使用相同的密钥派生方案！</string>
+    <string name="pre_restore_button_title">恢复您的 Brainwallet</string>
 </resources>

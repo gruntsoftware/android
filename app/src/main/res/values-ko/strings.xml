@@ -360,4 +360,9 @@
     <string name="sync_notification_channel_name">블록체인 동기화</string>
     <string name="sync_notification_title">Litecoin 네트워크와 동기화 중</string>
     <string name="sync_notification_progress">%1$d%% 동기화됨</string>
+    <string name="pre_restore_detail_1">보트 사고로 스마트폰을 잃어버리셨나요?</string>
+    <string name="pre_restore_title">시드 프레이즈로 복원</string>
+    <string name="pre_restore_detail_2">12단어 시드 프레이즈를 휴대폰에 저장했거나 Litewallet에서 사용했다면 여기에서 복원할 수 있습니다.</string>
+    <string name="pre_restore_detail_3">Brainwallet과 Litewallet은 동일한 키 파생 방식을 사용합니다!</string>
+    <string name="pre_restore_button_title">Brainwallet 복원하기</string>
 </resources>

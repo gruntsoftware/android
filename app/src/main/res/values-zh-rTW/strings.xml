@@ -360,4 +360,9 @@
     <string name="sync_notification_channel_name">區塊鏈同步</string>
     <string name="sync_notification_title">與 Litecoin 網路同步中</string>
     <string name="sync_notification_progress">已同步 %1$d%%</string>
+    <string name="pre_restore_detail_1">在一次划船意外中弄丟了智慧型手機？</string>
+    <string name="pre_restore_title">從種子短語恢復</string>
+    <string name="pre_restore_detail_2">如果您將 12 個單字的種子短語儲存在手機上，或曾在 Litewallet 中使用，可以在這裡恢復。</string>
+    <string name="pre_restore_detail_3">Brainwallet 和 Litewallet 使用相同的金鑰衍生方案！</string>
+    <string name="pre_restore_button_title">恢復您的 Brainwallet</string>
 </resources>

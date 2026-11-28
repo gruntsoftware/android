@@ -361,4 +361,9 @@
     <string name="sync_notification_channel_name">Blockchain senkronizasyonu</string>
     <string name="sync_notification_title">Litecoin ağı ile senkronize ediliyor</string>
     <string name="sync_notification_progress">%%1$d%% senkronize edildi</string>
+    <string name="pre_restore_detail_1">Akıllı telefonunuzu bir tekne kazasında mı kaybettiniz?</string>
+    <string name="pre_restore_title">Tohum İfadesinden geri yükle</string>
+    <string name="pre_restore_detail_2">12 kelimelik tohum ifadenizi telefonunuza kaydettiyseniz veya Litewallet\'ta kullandıysanız, burada geri yükleyebilirsiniz.</string>
+    <string name="pre_restore_detail_3">Brainwallet ve Litewallet aynı anahtar türetme şemasını kullanır!</string>
+    <string name="pre_restore_button_title">Brainwallet\'ınızı geri yükleyin</string>
 </resources>

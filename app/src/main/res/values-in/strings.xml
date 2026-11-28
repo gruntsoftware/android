@@ -360,4 +360,9 @@
     <string name="sync_notification_channel_name">Sinkronisasi Blockchain</string>
     <string name="sync_notification_title">Sinkronisasi dengan jaringan Litecoin</string>
     <string name="sync_notification_progress">%1$d%% tersinkronisasi</string>
+    <string name="pre_restore_detail_1">Kehilangan smartphone Anda dalam kecelakaan perahu?</string>
+    <string name="pre_restore_title">Pulihkan dari Seed Phrase</string>
+    <string name="pre_restore_detail_2">Jika Anda menyimpan seed phrase 12 kata di ponsel Anda, atau memilikinya di Litewallet, Anda dapat memulihkannya di sini.</string>
+    <string name="pre_restore_detail_3">Brainwallet dan Litewallet menggunakan skema derivasi kunci yang sama!</string>
+    <string name="pre_restore_button_title">Pulihkan Brainwallet Anda</string>
 </resources>

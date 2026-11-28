@@ -360,4 +360,9 @@
     <string name="sync_notification_channel_name">ブロックチェーン同期</string>
     <string name="sync_notification_title">Litecoinネットワークと同期中</string>
     <string name="sync_notification_progress">%1$d%% 同期完了</string>
+    <string name="pre_restore_detail_1">ボート事故でスマートフォンをなくしましたか？</string>
+    <string name="pre_restore_title">シードフレーズから復元</string>
+    <string name="pre_restore_detail_2">12単語のシードフレーズをスマートフォンに保存していた場合、またはLitewalletで使っていた場合は、ここで復元できます。</string>
+    <string name="pre_restore_detail_3">BrainwalletとLitewalletは同じ鍵導出方式を使用しています！</string>
+    <string name="pre_restore_button_title">Brainwalletを復元する</string>
 </resources>

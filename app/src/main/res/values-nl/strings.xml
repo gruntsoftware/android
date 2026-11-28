@@ -272,4 +272,9 @@
     <string name="sync_notification_channel_name">Blockchain-synchronisatie</string>
     <string name="sync_notification_title">Synchroniseren met het Litecoin-netwerk</string>
     <string name="sync_notification_progress">%1$d%% gesynchroniseerd</string>
+    <string name="pre_restore_detail_1">Je smartphone verloren bij een bootongeluk?</string>
+    <string name="pre_restore_title">Herstellen met seed phrase</string>
+    <string name="pre_restore_detail_2">Als je je seed phrase van 12 woorden op je telefoon hebt bewaard, of hem in Litewallet had, kun je hem hier herstellen.</string>
+    <string name="pre_restore_detail_3">Brainwallet en Litewallet gebruiken allebei hetzelfde sleutelafleidingsschema!</string>
+    <string name="pre_restore_button_title">Herstel je Brainwallet</string>
 </resources>

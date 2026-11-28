@@ -239,8 +239,8 @@ fun RestoreScreen(
             ) {
                 Text(
                     text = stringResource(R.string.restore_my_brainwallet),
-                    fontSize = buttonMediumFontSize.sp,
-                    fontWeight = FontWeight.Thin,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Normal
                 )
             }
 

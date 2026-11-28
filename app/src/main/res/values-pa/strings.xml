@@ -370,4 +370,9 @@
     <string name="sync_notification_channel_name">ਬਲਾਕਚੇਨ ਸਮਕਾਲੀਕਰਣ</string>
     <string name="sync_notification_title">Litecoin ਨੈੱਟਵਰਕ ਨਾਲ ਸਮਕਾਲੀ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
     <string name="sync_notification_progress">%1$d%% ਸਮਕਾਲੀ ਹੋ ਗਿਆ</string>
+    <string name="pre_restore_detail_1">کیہ تہاڈا سمارٹ فون کشتی دے حادثے وچ گواچ گیا؟</string>
+    <string name="pre_restore_title">سیڈ فریز توں بحال کرو</string>
+    <string name="pre_restore_detail_2">جے تُسیں اپنا 12 لفظاں والا سیڈ فریز اپنے فون تے محفوظ کیتا سی، یا اوہ Litewallet تے سی، تاں تُسیں اوہنوں ایتھے بحال کر سکدے او۔</string>
+    <string name="pre_restore_detail_3">Brainwallet تے Litewallet دونویں اکو جیہی کی ڈیریویشن سکیم ورتدے نیں!</string>
+    <string name="pre_restore_button_title">اپنا Brainwallet بحال کرو</string>
 </resources>

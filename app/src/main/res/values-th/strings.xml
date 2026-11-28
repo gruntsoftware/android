@@ -272,4 +272,9 @@
     <string name="sync_notification_channel_name">การซิงค์ Blockchain</string>
     <string name="sync_notification_title">กำลังซิงค์กับเครือข่าย Litecoin</string>
     <string name="sync_notification_progress">ซิงค์แล้ว %1$d%%</string>
+    <string name="pre_restore_detail_1">ทำสมาร์ทโฟนหายจากอุบัติเหตุทางเรือใช่ไหม?</string>
+    <string name="pre_restore_title">กู้คืนจาก Seed Phrase</string>
+    <string name="pre_restore_detail_2">หากคุณบันทึก Seed Phrase 12 คำไว้ในโทรศัพท์ หรือเคยใช้ใน Litewallet คุณสามารถกู้คืนได้ที่นี่</string>
+    <string name="pre_restore_detail_3">ทั้ง Brainwallet และ Litewallet ใช้รูปแบบการสร้างคีย์แบบเดียวกัน!</string>
+    <string name="pre_restore_button_title">กู้คืน Brainwallet ของคุณ</string>
 </resources>

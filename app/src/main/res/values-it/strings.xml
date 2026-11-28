@@ -360,4 +360,9 @@
     <string name="sync_notification_channel_name">Sincronizzazione blockchain</string>
     <string name="sync_notification_title">Sincronizzazione con la rete Litecoin</string>
     <string name="sync_notification_progress">%1$d%% sincronizzato</string>
+    <string name="pre_restore_detail_1">Hai perso il tuo smartphone in un incidente in barca?</string>
+    <string name="pre_restore_title">Ripristina dalla frase seed</string>
+    <string name="pre_restore_detail_2">Se hai salvato la tua frase seed di 12 parole sul telefono, o l\'avevi su Litewallet, puoi ripristinarla qui.</string>
+    <string name="pre_restore_detail_3">Brainwallet e Litewallet utilizzano lo stesso schema di derivazione delle chiavi!</string>
+    <string name="pre_restore_button_title">Ripristina il tuo Brainwallet</string>
 </resources>
