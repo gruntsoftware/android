@@ -14,6 +14,7 @@
 #include <unistd.h>
 #include <arpa/inet.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define fprintf(...) __android_log_print(ANDROID_LOG_ERROR, "brain", _va_rest(__VA_ARGS__, NULL))
 
@@ -123,8 +124,7 @@ static void txStatusUpdate(void *info) {
 }
 
 // called by core when it detects and recovers from unexpected internal state (e.g. a missing checkpoint
-// block) instead of crashing. warning is a short, static, human-readable C string with no dynamic/sensitive
-// content. See BRPeerManagerSetIntegrityWarningCallback() in core/BRPeerManager.h.
+// block) instead of crashing.
 static void integrityWarning(void *info, const char *warning) {
     __android_log_print(ANDROID_LOG_ERROR, "Message from C: ", "integrityWarning: %s", warning);
     if (!_peerManager) return;
@@ -148,14 +148,6 @@ static void saveBlocks(void *info, int replace, BRMerkleBlock *blocks[], size_t 
     jmethodID mid;
 
     if (!env) return;
-
-//    if (count != 1) {
-//        __android_log_print(ANDROID_LOG_ERROR, "Message from C: ", "deleting %zu blocks", count);
-//        mid = (*env)->GetStaticMethodID(env, _peerManagerClass, "deleteBlocks", "()V");
-//        (*env)->CallStaticVoidMethod(env, _peerManagerClass, mid);
-//    }
-
-    //call java methods
 
     //Find the class and populate the array of objects of this class
     jobjectArray blockObjectArray = (*env)->NewObjectArray(env, (jsize) count, _blockClass, 0);
@@ -190,13 +182,6 @@ static void savePeers(void *info, int replace, const BRPeer peers[], size_t coun
     jmethodID mid;
 
     if (!env) return;
-
-//    //call java methods
-//    if (count != 1) {
-//        __android_log_print(ANDROID_LOG_ERROR, "Message from C: ", "deleting %d peers", count);
-//        mid = (*env)->GetStaticMethodID(env, _peerManagerClass, "deletePeers", "()V");
-//        (*env)->CallStaticVoidMethod(env, _peerManagerClass, mid);
-//    }
 
     jobjectArray peerObjectArray = (*env)->NewObjectArray(env, (jsize) count, _peerClass, 0);
 
@@ -242,109 +227,6 @@ static int networkIsReachable(void *info) {
     mid = (*env)->GetStaticMethodID(env, _peerManagerClass, "networkIsReachable", "()Z");
     isNetworkOn = (*env)->CallStaticBooleanMethod(env, _peerManagerClass, mid);
     return (isNetworkOn == JNI_TRUE) ? 1 : 0;
-}
-
-/**
- * communicate with java to check if featureSelectedPeersEnabled is on
- */
-static int featureSelectedPeersEnabled(void *info) {
-    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "featureSelectedPeersEnabled");
-
-    JNIEnv *env = getEnv();
-    jmethodID mid;
-    jboolean isFeatureSelectedPeersOn;
-
-    if (!env) return 0;
-
-    //call java methods
-    mid = (*env)->GetStaticMethodID(env, _peerManagerClass, "featureSelectedPeersEnabled", "()Z");
-    isFeatureSelectedPeersOn = (*env)->CallStaticBooleanMethod(env, _peerManagerClass, mid);
-    return (isFeatureSelectedPeersOn == JNI_TRUE) ? 1 : 0;
-}
-
-/**
- * obtain selected peers from BRPeerManager.fetchSelectedPeersBlocking
- */
-static char **fetchSelectedPeers(void *info) {
-    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "fetchSelectedPeers");
-
-        JNIEnv *env = getEnv();
-        if (!env) return NULL;
-
-        jclass peerManagerClass = (*env)->FindClass(env, "com/brainwallet/wallet/BRPeerManager");
-        if (!peerManagerClass) return NULL;
-
-        jmethodID fetchSelectedPeersBlockingMethod = (*env)->GetStaticMethodID(
-            env, peerManagerClass, "fetchSelectedPeersBlocking", "()Ljava/util/Set;");
-        if (!fetchSelectedPeersBlockingMethod) {
-            (*env)->DeleteLocalRef(env, peerManagerClass);
-            return NULL;
-        }
-
-        jobject set = (*env)->CallStaticObjectMethod(env, peerManagerClass, fetchSelectedPeersBlockingMethod);
-        (*env)->DeleteLocalRef(env, peerManagerClass);
-        if (!set) return NULL;
-
-        jclass setClass = (*env)->GetObjectClass(env, set);
-        jmethodID sizeMethod = (*env)->GetMethodID(env, setClass, "size", "()I");
-        jmethodID iteratorMethod = (*env)->GetMethodID(env, setClass, "iterator", "()Ljava/util/Iterator;");
-        if (!sizeMethod || !iteratorMethod) {
-            (*env)->DeleteLocalRef(env, setClass);
-            (*env)->DeleteLocalRef(env, set);
-            return NULL;
-        }
-
-        jint size = (*env)->CallIntMethod(env, set, sizeMethod);
-        jobject iterator = (*env)->CallObjectMethod(env, set, iteratorMethod);
-        (*env)->DeleteLocalRef(env, setClass);
-
-        if (!iterator) {
-            (*env)->DeleteLocalRef(env, set);
-            return NULL;
-        }
-
-        jclass iteratorClass = (*env)->GetObjectClass(env, iterator);
-        jmethodID hasNextMethod = (*env)->GetMethodID(env, iteratorClass, "hasNext", "()Z");
-        jmethodID nextMethod = (*env)->GetMethodID(env, iteratorClass, "next", "()Ljava/lang/Object;");
-        if (!hasNextMethod || !nextMethod) {
-            (*env)->DeleteLocalRef(env, iteratorClass);
-            (*env)->DeleteLocalRef(env, iterator);
-            (*env)->DeleteLocalRef(env, set);
-            return NULL;
-        }
-
-        char **ipAddresses = NULL;
-        if (size > 0) {
-            ipAddresses = (char **)calloc(size + 1, sizeof(char *)); // +1 for NULL-termination
-            if (!ipAddresses) {
-                (*env)->DeleteLocalRef(env, iteratorClass);
-                (*env)->DeleteLocalRef(env, iterator);
-                (*env)->DeleteLocalRef(env, set);
-                return NULL;
-            }
-        }
-
-        size_t index = 0;
-        while ((*env)->CallBooleanMethod(env, iterator, hasNextMethod)) {
-            jstring element = (jstring)(*env)->CallObjectMethod(env, iterator, nextMethod);
-            if (!element) break;
-            const char *peerStr = (*env)->GetStringUTFChars(env, element, NULL);
-            if (peerStr) {
-                ipAddresses[index] = strdup(peerStr);
-                (*env)->ReleaseStringUTFChars(env, element, peerStr);
-                index++;
-            }
-            (*env)->DeleteLocalRef(env, element);
-        }
-
-        if (ipAddresses)
-            ipAddresses[index] = NULL; // NULL-terminate
-
-        (*env)->DeleteLocalRef(env, iteratorClass);
-        (*env)->DeleteLocalRef(env, iterator);
-        (*env)->DeleteLocalRef(env, set);
-
-        return ipAddresses;
 }
 
 static void threadCleanup(void *info) {
@@ -555,27 +437,108 @@ JNIEXPORT jstring JNICALL Java_com_brainwallet_wallet_BRPeerManager_getCurrentPe
     return (*env)->NewStringUTF(env, BRPeerManagerDownloadPeerName(_peerManager));
 }
 
-JNIEXPORT jboolean JNICALL Java_com_brainwallet_wallet_BRPeerManager_setFixedPeer(
-        JNIEnv *env, jobject thiz, jstring node, jint port) {
-    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "updateFixedPeer");
-    if (!_peerManager) return JNI_FALSE;
-    const char *host = (*env)->GetStringUTFChars(env, node, NULL);
-    UInt128 address = UINT128_ZERO;
-    uint16_t _port = (uint16_t) port;
-    if (strlen(host) != 0) {
-        struct in_addr addr;
-        if (inet_pton(AF_INET, host, &addr) != 1) return JNI_FALSE;
-        address.u16[5] = 0xffff;
-        address.u32[3] = addr.s_addr;
-        if (port == 0) _port = BRPeerManagerStandardPort(_peerManager);
-    } else {
-        _port = 0;
+// Parses an IPv4 or IPv6 literal into core's IPv6-mapped UInt128 format, returns 1 on success
+static int parsePeerAddress(const char *host, UInt128 *address) {
+    struct in6_addr v6addr;
+    struct in_addr v4addr;
+
+    if (inet_pton(AF_INET6, host, &v6addr) == 1) {
+        memcpy(&address->u8[0], &v6addr.s6_addr[0], sizeof(address->u8));
+        return 1;
     }
 
-    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "BRPeerManagerSetFixedPeer: %s:%d",
-                        host, _port);
-    BRPeerManagerSetFixedPeer(_peerManager, address, _port);
-    return JNI_TRUE;
+    if (inet_pton(AF_INET, host, &v4addr) == 1) { // map IPv4 to IPv6 format ::ffff:ipv4
+        *address = UINT128_ZERO;
+        address->u16[5] = 0xffff;
+        address->u32[3] = v4addr.s_addr;
+        return 1;
+    }
+
+    return 0;
+}
+
+// Returns JNI_FALSE, leaving the current peer untouched, if node or port can't be used.
+JNIEXPORT jboolean JNICALL Java_com_brainwallet_wallet_BRPeerManager_setFixedPeer(
+        JNIEnv *env, jobject thiz, jstring node, jint port) {
+    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "setFixedPeer");
+    if (!_peerManager || !node) return JNI_FALSE;
+
+    const char *host = (*env)->GetStringUTFChars(env, node, NULL);
+    if (!host) return JNI_FALSE; // OutOfMemoryError is pending
+
+    UInt128 address = UINT128_ZERO;
+    uint16_t _port = 0;
+    jboolean valid = JNI_TRUE;
+
+    if (host[0] != '\0') {
+        if (!parsePeerAddress(host, &address) || port < 0 || port > UINT16_MAX) {
+            valid = JNI_FALSE;
+        } else {
+            _port = (port == 0) ? BRPeerManagerStandardPort(_peerManager) : (uint16_t) port;
+        }
+    }
+
+    if (valid) {
+        __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "BRPeerManagerSetFixedPeer: %s:%d",
+                            host, _port);
+    } else {
+        __android_log_print(ANDROID_LOG_ERROR, "Message from C: ",
+                            "setFixedPeer: rejected %s:%d", host, (int) port);
+    }
+
+    (*env)->ReleaseStringUTFChars(env, node, host);
+    if (valid) BRPeerManagerSetFixedPeer(_peerManager, address, _port);
+    return valid;
+}
+
+// Returns the number of peers core accepted.
+JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_setApiPeers(
+        JNIEnv *env, jobject thiz, jobjectArray hosts, jintArray ports, jlongArray services) {
+    if (!_peerManager) return 0;
+
+    jsize count = hosts ? (*env)->GetArrayLength(env, hosts) : 0;
+    if (!ports || !services || (*env)->GetArrayLength(env, ports) != count ||
+        (*env)->GetArrayLength(env, services) != count) {
+        __android_log_print(ANDROID_LOG_ERROR, "Message from C: ",
+                            "setApiPeers: mismatched array lengths");
+        return 0;
+    }
+
+    BRPeer *peers = NULL;
+    size_t peersCount = 0;
+
+    if (count > 0) {
+        peers = calloc((size_t) count, sizeof(*peers));
+        if (!peers) return 0;
+
+        jint *portValues = (*env)->GetIntArrayElements(env, ports, NULL);
+        jlong *serviceValues = (*env)->GetLongArrayElements(env, services, NULL);
+
+        for (jsize i = 0; portValues && serviceValues && i < count; i++) {
+            jstring hostString = (jstring) (*env)->GetObjectArrayElement(env, hosts, i);
+            if (!hostString) continue;
+
+            const char *host = (*env)->GetStringUTFChars(env, hostString, NULL);
+            UInt128 address = UINT128_ZERO;
+            int parsed = host && parsePeerAddress(host, &address);
+
+            if (host) (*env)->ReleaseStringUTFChars(env, hostString, host);
+            (*env)->DeleteLocalRef(env, hostString);
+
+            if (!parsed || portValues[i] < 0 || portValues[i] > UINT16_MAX) continue;
+            peers[peersCount++] = (BRPeer) { address, (uint16_t) portValues[i],
+                                             (uint64_t) serviceValues[i], 0, 0 };
+        }
+
+        if (portValues) (*env)->ReleaseIntArrayElements(env, ports, portValues, JNI_ABORT);
+        if (serviceValues) (*env)->ReleaseLongArrayElements(env, services, serviceValues, JNI_ABORT);
+    }
+
+    size_t accepted = BRPeerManagerSetApiPeers(_peerManager, peers, peersCount);
+    free(peers);
+    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ",
+                        "setApiPeers: %zu parsed, %zu accepted", peersCount, accepted);
+    return (jint) accepted;
 }
 
 JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_peerManagerFreeEverything(

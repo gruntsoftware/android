@@ -52,7 +52,7 @@ class BRPeerManagerTest {
     private val nativePeerManagerMethods = listOf(
         "getCurrentPeerName", "create", "connect", "putPeer", "createPeerArrayWithCount",
         "putBlock", "createBlockArrayWithCount", "syncProgress", "getCurrentBlockHeight",
-        "getRelayCount", "setFixedPeer", "getEstimatedBlockHeight", "isCreated",
+        "getRelayCount", "setFixedPeer", "setApiPeers", "getEstimatedBlockHeight", "isCreated",
         "isConnected", "peerManagerFreeEverything", "getLastBlockTimestamp", "rescan"
     )
 
