@@ -7,7 +7,9 @@ import android.security.keystore.UserNotAuthenticatedException;
 
 import com.brainwallet.BrainwalletApp;
 import com.brainwallet.data.model.LtcStats;
+import com.brainwallet.data.model.ApiPeer;
 import com.brainwallet.data.repository.SelectedPeersRepository;
+import com.brainwallet.data.repository.SelectedPeersRepositoryKt;
 import com.brainwallet.data.source.PeerManagerSource;
 import com.brainwallet.data.source.RemoteConfigSource;
 import com.brainwallet.presenter.entities.BlockEntity;
@@ -24,17 +26,12 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics;
 
 import org.koin.java.KoinJavaComponent;
 
+import java.util.Collections;
 import java.util.Date;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
+import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ExecutionException;
 
 import kotlin.Suppress;
-import kotlin.coroutines.EmptyCoroutineContext;
-import kotlinx.coroutines.CoroutineScopeKt;
-import kotlinx.coroutines.CoroutineStart;
-import kotlinx.coroutines.future.FutureKt;
 import timber.log.Timber;
 
 public final class BRPeerManager {
@@ -51,10 +48,7 @@ public final class BRPeerManager {
     private BRPeerManager() {
     }
 
-    // Initialization-on-demand holder: the JVM guarantees InstanceHolder is only
-    // classloaded (and INSTANCE only constructed) on the first call to getInstance(),
-    // and that this happens exactly once even under concurrent callers - no explicit
-    // synchronization needed, unlike the previous unsynchronized lazy-init.
+    // Initialization-on-demand holder:
     private static final class InstanceHolder {
         static final BRPeerManager INSTANCE = new BRPeerManager();
     }
@@ -301,16 +295,27 @@ public final class BRPeerManager {
         });
     }
 
-    //wrap logic enable/disable connect with new flow
+    /**
+     * Hands core the current peers from the nodes API, then connects.
+     */
     public void wrapConnectV2() {
-//        if (featureSelectedPeersEnabled()) {
-//            fetchSelectedPeers().whenComplete((strings, throwable) -> connect());
-//        } else {
-//            connect();
-//        }
-        //currently we are just using connect(), since the core using hardcoded peers
-        //https://github.com/gruntsoftware/core/commit/0b7f85feac840c7667338c340c808dfccde4251a
+        applyApiPeers(featureSelectedPeersEnabled() ? fetchSelectedPeers() : Collections.emptyList());
         connect();
+    }
+
+    private void applyApiPeers(List<ApiPeer> apiPeers) {
+        int count = apiPeers.size();
+        String[] hosts = new String[count];
+        int[] ports = new int[count];
+        long[] services = new long[count];
+        for (int i = 0; i < count; i++) {
+            ApiPeer peer = apiPeers.get(i);
+            hosts[i] = peer.getHost();
+            ports[i] = peer.getPort();
+            services[i] = peer.getServices();
+        }
+        int accepted = setApiPeers(hosts, ports, services);
+        Timber.d("timber: applyApiPeers: core accepted %d of %d api peer(s)", accepted, count);
     }
 
     public static boolean featureSelectedPeersEnabled() {
@@ -326,22 +331,13 @@ public final class BRPeerManager {
         statusUpdateListeners.remove(listener);
     }
 
-    public CompletableFuture<Set<? extends String>> fetchSelectedPeers() {
-        SelectedPeersRepository selectedPeersRepository = KoinJavaComponent.get(SelectedPeersRepository.class);
-
-        return FutureKt.future(
-                CoroutineScopeKt.CoroutineScope(EmptyCoroutineContext.INSTANCE),
-                EmptyCoroutineContext.INSTANCE,
-                CoroutineStart.DEFAULT,
-                (coroutineScope, continuation) -> selectedPeersRepository.fetchSelectedPeers(continuation)
-        );
-    }
-
-    public static Set<? extends String> fetchSelectedPeersBlocking() {
+    private static List<ApiPeer> fetchSelectedPeers() {
         try {
-            return BRPeerManager.getInstance().fetchSelectedPeers().get();
-        } catch (ExecutionException | InterruptedException e) {
-            return java.util.Collections.emptySet();
+            SelectedPeersRepository repository = KoinJavaComponent.get(SelectedPeersRepository.class);
+            return SelectedPeersRepositoryKt.fetchSelectedPeersBlocking(repository);
+        } catch (RuntimeException e) {
+            Timber.w(e, "timber: fetchSelectedPeers: falling back to core's own peers");
+            return Collections.emptyList();
         }
     }
 
@@ -392,6 +388,8 @@ public final class BRPeerManager {
     public native synchronized int getRelayCount(byte[] hash);
 
     public native synchronized boolean setFixedPeer(String node, int port);
+
+    public native synchronized int setApiPeers(String[] hosts, int[] ports, long[] services);
 
     public native synchronized int getEstimatedBlockHeight();
 

@@ -74,6 +74,9 @@ JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_getRelayCount(J
 JNIEXPORT jboolean JNICALL Java_com_brainwallet_wallet_BRPeerManager_setFixedPeer(
         JNIEnv *env, jobject thiz, jstring node, jint port);
 
+JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_setApiPeers(
+        JNIEnv *env, jobject thiz, jobjectArray hosts, jintArray ports, jlongArray services);
+
 JNIEXPORT jstring JNICALL Java_com_brainwallet_wallet_BRPeerManager_getCurrentPeerName(
         JNIEnv *env, jobject thiz);
 
