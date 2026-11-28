@@ -272,4 +272,9 @@
     <string name="sync_notification_channel_name">Blockkedjesynkronisering</string>
     <string name="sync_notification_title">Synkroniserar med Litecoin-nätverket</string>
     <string name="sync_notification_progress">%1$d%% synkroniserat</string>
+    <string name="pre_restore_detail_1">Tappat din smartphone i en båtolycka?</string>
+    <string name="pre_restore_title">Återställ från seed phrase</string>
+    <string name="pre_restore_detail_2">Om du sparade din seed phrase på 12 ord i telefonen, eller hade den i Litewallet, kan du återställa den här.</string>
+    <string name="pre_restore_detail_3">Både Brainwallet och Litewallet använder samma schema för nyckelhärledning!</string>
+    <string name="pre_restore_button_title">Återställ din Brainwallet</string>
 </resources>

@@ -380,4 +380,10 @@
     <string name="send_error_not_connected">Not connected to the Litecoin network. Your Litecoin has not been sent.</string>
     <string name="send_error_network_rejected">The Litecoin network did not accept this transaction. Your Litecoin has not been sent.</string>
     <string name="send_error_confirmation_unknown">The network has not confirmed this send yet. Check your transaction history before trying again.</string>
+    <string name="pre_restore_detail_1">Lose your smartphone in a boating accident?</string>
+    <string name="pre_restore_title">Restore from seed</string>
+    <string name="pre_restore_detail_2">If you saved your 12 word seed phrase on your phone, or had it on Litewallet, you can restore it here.</string>
+    <string name="pre_restore_detail_3">Both Brainwallet and Litewallet use the same key derivation scheme!</string>
+    <string name="pre_restore_button_title">Restore your Brainwallet</string>
+
 </resources>

@@ -33,6 +33,9 @@ sealed class Route : JavaSerializable {
     }
 
     @Serializable
+    object PrepareRestore : Route()
+
+    @Serializable
     data class YourSeedWords(val seedWords: List<String>) : Route()
 
     @Serializable

@@ -12,6 +12,8 @@
     <ID>ArgumentListWrapping:HomeSettingDrawerSheet.kt$(context)</ID>
     <ID>ArgumentListWrapping:RestoreScreen.kt$( ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class )</ID>
     <ID>ArgumentListWrapping:RestoreScreen.kt$( index = index, text = it, )</ID>
+    <ID>ArgumentListWrapping:PrepareRestoreScreen.kt$( ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class )</ID>
+    <ID>ArgumentListWrapping:PrepareRestoreScreen.kt$( index = index, text = it, )</ID>
     <ID>ArgumentListWrapping:KeyStoreManager.kt$KeyStoreManager$( "timber: KeyStoreManager.getData new key in prefs not exists | ${aliasObject.alias}, ${aliasObject.datafileName}, ${aliasObject.ivFileName}")</ID>
     <ID>ArgumentListWrapping:KeyStoreManager.kt$KeyStoreManager$("timber: KeyStoreManager.getData new key in prefs not exists | ${aliasObject.alias}, ${aliasObject.datafileName}, ${aliasObject.ivFileName}")</ID>
     <ID>ArgumentListWrapping:MessagingTopicDataSourceTest.kt$MessagingTopicDataSourceTest$( "initial_$expectedBase", "news_$expectedBase", "promo_$expectedBase", "warn_$expectedBase")</ID>
@@ -407,6 +409,7 @@
     <ID>ModifierMissing:WheelPicker.kt$DefaultWheelPickerDisplay</ID>
     <ID>ModifierMissing:YourSeedProveItScreen.kt$YourSeedProveItScreen</ID>
     <ID>ModifierMissing:YourSeedWordsScreen.kt$YourSeedWordsScreen</ID>
+    <ID>ModifierMissing:PrepareRestoreScreen.kt$PrepareRestoreScreen</ID>
     <ID>ModifierReused:SeedWordItem.kt$Box(modifier = modifier) { Row( modifier = modifier .background( color = BrainwalletTheme.colors.background.copy(alpha = 0.3f), shape = MaterialTheme.shapes.extraLarge ) .padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically ) { content.invoke(this) } }</ID>
     <ID>ModifierReused:SeedWordItem.kt$Row( modifier = modifier .background( color = BrainwalletTheme.colors.background.copy(alpha = 0.3f), shape = MaterialTheme.shapes.extraLarge ) .padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically ) { content.invoke(this) }</ID>
     <ID>ModifierWithoutDefault:WheelPicker.kt$modifier</ID>

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.brainwallet.R
 import com.brainwallet.navigation.OnNavigate
 import com.brainwallet.navigation.Route
@@ -136,7 +137,8 @@ fun ReadyScreen(
             ) {
                 Text(
                     text = stringResource(R.string.setup_app_passcode),
-                    style = MaterialTheme.typography.bodyLarge
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Normal,
                 )
             }
             Spacer(modifier = Modifier.weight(0.05f))

@@ -264,7 +264,7 @@ fun WelcomeScreen(
             // Restore Button
             BorderedLargeButton(
                 onClick = {
-                    onNavigate.invoke(UiEffect.Navigate(Route.Restore()))
+                    onNavigate.invoke(UiEffect.Navigate(Route.PrepareRestore))
                 },
                 shape = RoundedCornerShape(50),
                 modifier = Modifier
@@ -276,7 +276,7 @@ fun WelcomeScreen(
                 Text(
                     text = stringResource(R.string.restore),
                     fontSize = thinButtonFontSize.sp,
-                    fontWeight = FontWeight.Thin,
+                    fontWeight = FontWeight.Normal,
                 )
             }
 
