@@ -370,4 +370,6 @@
     <string name="trusted_node_entry_title_0">設定する</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">より安定した高速同期</string>
+    <string name="export_transactions_title_0">トランザクションをエクスポート</string>
+    <string name="export_transactions_description_1">CSVまたはPDF形式で取得</string>
 </resources>

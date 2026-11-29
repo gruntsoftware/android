@@ -372,4 +372,6 @@
     <string name="trusted_node_entry_title_0">تنظیم</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">همگام‌سازی سریع‌تر و پایدارتر</string>
+    <string name="export_transactions_title_0">صادر کردن تراکنش‌های شما</string>
+    <string name="export_transactions_description_1">آن‌ها را به صورت CSV یا PDF دریافت کنید</string>
 </resources>

@@ -282,4 +282,6 @@
     <string name="trusted_node_entry_title_0">تعيين</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">مزامنة أكثر اتساقًا وأسرع</string>
+    <string name="export_transactions_title_0">تصدير معاملاتك</string>
+    <string name="export_transactions_description_1">احصل عليها بصيغة CSV أو PDF</string>
 </resources>

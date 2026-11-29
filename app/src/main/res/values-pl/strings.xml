@@ -373,4 +373,6 @@
     <string name="trusted_node_entry_title_0">Ustaw</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">Bardziej spójna i szybsza synchronizacja</string>
+    <string name="export_transactions_title_0">Wyeksportuj swoje transakcje</string>
+    <string name="export_transactions_description_1">Pobierz je w formacie CSV lub PDF</string>
 </resources>

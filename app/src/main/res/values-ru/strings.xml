@@ -370,4 +370,6 @@
     <string name="trusted_node_entry_title_0">Установить</string>
     <string name="trusted_node_entry_title_1">Доверенный узел</string>
     <string name="trusted_node_entry_description_1">Более стабильная и быстрая синхронизация</string>
+    <string name="export_transactions_title_0">Экспортируйте ваши транзакции</string>
+    <string name="export_transactions_description_1">Получите их в формате CSV или PDF</string>
 </resources>

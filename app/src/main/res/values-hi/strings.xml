@@ -282,4 +282,6 @@
     <string name="trusted_node_entry_title_0">एक</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">अधिक सुसंगत और तेज़ सिंक</string>
+    <string name="export_transactions_title_0">अपने लेनदेन निर्यात करें</string>
+    <string name="export_transactions_description_1">उन्हें CSV या PDF में प्राप्त करें</string>
 </resources>

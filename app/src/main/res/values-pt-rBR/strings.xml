@@ -282,4 +282,6 @@
     <string name="trusted_node_entry_title_0">Defina um</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">Sincronização mais consistente e rápida</string>
+    <string name="export_transactions_title_0">Exporte suas Transações</string>
+    <string name="export_transactions_description_1">Obtenha em CSV ou PDF</string>
 </resources>

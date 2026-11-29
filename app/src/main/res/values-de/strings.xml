@@ -337,4 +337,6 @@
     <string name="trusted_node_entry_title_0">Lege fest</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">Konsistentere und schnellere Synchronisierung</string>
+    <string name="export_transactions_title_0">Exportiere deine Transaktionen</string>
+    <string name="export_transactions_description_1">Erhalte sie als CSV oder PDF</string>
 </resources>

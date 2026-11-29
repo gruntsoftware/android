@@ -282,4 +282,6 @@
     <string name="trusted_node_entry_title_0">ตั้งค่า</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">ซิงค์ที่สม่ำเสมอและเร็วขึ้น</string>
+    <string name="export_transactions_title_0">ส่งออกธุรกรรมของคุณ</string>
+    <string name="export_transactions_description_1">ดาวน์โหลดในรูปแบบ CSV หรือ PDF</string>
 </resources>
