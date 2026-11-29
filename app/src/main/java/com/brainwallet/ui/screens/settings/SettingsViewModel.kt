@@ -272,6 +272,10 @@ class SettingsViewModel(
                     BRKeyStore.putTrustedNodePort(port, app, 0)
                 }.getOrDefault(false)
                 if (!addressStored || !portStored) return@launch
+                if (event.enableTrustedNode) {
+                    runCatching { BRKeyStore.putTrustedNodeSyncPreference(true, app, 0) }
+                    _state.update { it.copy(userPrefersTrustedNode = true) }
+                }
                 runCatching { BRPeerManager.getInstance().updateFixedPeer(app) }
                 loadTrustedNode()
             }
