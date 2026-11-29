@@ -370,4 +370,6 @@
     <string name="trusted_node_entry_title_0">设置</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">更稳定更快速的同步</string>
+    <string name="export_transactions_title_0">导出您的交易记录</string>
+    <string name="export_transactions_description_1">获取 CSV 或 PDF 格式</string>
 </resources>

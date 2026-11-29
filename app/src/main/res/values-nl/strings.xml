@@ -282,4 +282,6 @@
     <string name="trusted_node_entry_title_0">Stel een</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">Consistentere en snellere synchronisatie</string>
+    <string name="export_transactions_title_0">Exporteer uw transacties</string>
+    <string name="export_transactions_description_1">Verkrijg ze in CSV of PDF</string>
 </resources>

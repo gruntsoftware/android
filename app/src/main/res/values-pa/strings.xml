@@ -380,4 +380,6 @@
     <string name="trusted_node_entry_title_0">ਇੱਕ ਸੈੱਟ ਕਰੋ</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">ਵਧੇਰੇ ਇਕਸਾਰ ਅਤੇ ਤੇਜ਼ ਸਮਕਾਲੀਕਰਣ</string>
+    <string name="export_transactions_title_0">ਆਪਣੀ ਲੈਣ-ਦੇਣ ਨਿਰਯਾਤ ਕਰੋ</string>
+    <string name="export_transactions_description_1">ਉਹਨਾਂ ਨੂੰ CSV ਜਾਂ PDF ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ</string>
 </resources>

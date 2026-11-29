@@ -371,4 +371,6 @@
     <string name="trusted_node_entry_title_0">Bir</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">Daha tutarlı ve hızlı senkronizasyon</string>
+    <string name="export_transactions_title_0">İşlemlerinizi Dışa Aktar</string>
+    <string name="export_transactions_description_1">CSV veya PDF formatında alın</string>
 </resources>

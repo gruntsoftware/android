@@ -370,4 +370,6 @@
     <string name="trusted_node_entry_title_0">設定</string>
     <string name="trusted_node_entry_title_1">受信任的節點</string>
     <string name="trusted_node_entry_description_1">更穩定且更快的同步速度</string>
+    <string name="export_transactions_title_0">匯出您的交易</string>
+    <string name="export_transactions_description_1">取得 CSV 或 PDF 格式</string>
 </resources>

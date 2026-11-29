@@ -354,4 +354,6 @@
     <string name="trusted_node_entry_title_0">Establecer un</string>
     <string name="trusted_node_entry_title_1">Nodo de Confianza</string>
     <string name="trusted_node_entry_description_1">Sincronización más consistente y rápida</string>
+    <string name="export_transactions_title_0">Exporta tus Transacciones</string>
+    <string name="export_transactions_description_1">Obtenerlas en CSV o PDF</string>
 </resources>

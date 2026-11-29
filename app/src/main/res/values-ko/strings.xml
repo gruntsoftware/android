@@ -370,4 +370,6 @@
     <string name="trusted_node_entry_title_0">설정</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">더 안정적이고 빠른 동기화</string>
+    <string name="export_transactions_title_0">거래 내역 내보내기</string>
+    <string name="export_transactions_description_1">CSV 또는 PDF 형식으로 받기</string>
 </resources>

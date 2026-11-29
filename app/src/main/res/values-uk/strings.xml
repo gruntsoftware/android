@@ -367,4 +367,6 @@
     <string name="trusted_node_entry_title_0">Встановити</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">Більш стабільна та швидша синхронізація</string>
+    <string name="export_transactions_title_0">Експортуйте ваші Транзакції</string>
+    <string name="export_transactions_description_1">Отримайте їх у форматі CSV або PDF</string>
 </resources>

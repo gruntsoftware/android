@@ -282,4 +282,6 @@
     <string name="trusted_node_entry_title_0">Ange en</string>
     <string name="trusted_node_entry_title_1">Trusted Node</string>
     <string name="trusted_node_entry_description_1">Mer konsekvent och snabbare synkronisering</string>
+    <string name="export_transactions_title_0">Exportera dina transaktioner</string>
+    <string name="export_transactions_description_1">Få dem i CSV eller PDF</string>
 </resources>
