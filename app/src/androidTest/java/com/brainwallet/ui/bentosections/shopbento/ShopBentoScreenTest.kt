@@ -31,7 +31,7 @@ class ShopBentoScreenTest {
         listOf(
             text(R.string.moonpay_promo_title),
             text(R.string.cta_export_transaction),
-            text(R.string.trusted_node_entry_title),
+            text(R.string.trusted_node_entry_title_1),
             text(R.string.shop_tagline),
         )
     }
