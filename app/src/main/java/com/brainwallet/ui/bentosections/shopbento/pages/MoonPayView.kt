@@ -39,6 +39,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.brainwallet.R
+import com.brainwallet.tools.manager.AnalyticsManager
 import com.brainwallet.ui.theme.IBMPlexSans
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -85,6 +86,9 @@ fun MoonPayView(
     val titleAlpha = remember { Animatable(0f) }
     val subtitleAlpha = remember { Animatable(0f) }
 
+    LaunchedEffect(Unit) {
+        AnalyticsManager.logCustomEvent("user_did_tap_moonpay_shop")
+    }
     LaunchedEffect(Unit) {
         coroutineScope {
             launch {

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.brainwallet.R
+import com.brainwallet.tools.manager.AnalyticsManager
 
 @Composable
 fun TrustedNodeView(
@@ -34,6 +36,10 @@ fun TrustedNodeView(
     var resizedLeadInFontSize by remember { mutableStateOf(11.sp) }
     var resizedHeadlineFontSize by remember { mutableStateOf(20.sp) }
     var resizedDescriptionFontSize by remember { mutableStateOf(13.sp) }
+
+    LaunchedEffect(Unit) {
+        AnalyticsManager.logCustomEvent("user_did_tap_trusted_node_shop")
+    }
 
     Box(modifier = modifier.fillMaxSize().clickable(onClick = onClick)) {
         if (darkMode) {
