@@ -72,10 +72,18 @@ internal fun ShopBentoScreen(
                     // hold the card slide until the page has stopped moving, so it plays in full view
                     isSettled = pagerState.settledPage == index && !pagerState.isScrollInProgress,
                 )
-                ShopBentoPage.MoonPay -> MoonPayView(darkMode = state.darkMode, onClick = onMoonPayClick)
-                ShopBentoPage.TrustedNode -> TrustedNodeView(darkMode = state.darkMode, onClick = onTrustedNodeClick)
-                ShopBentoPage.ExportTransactions ->
-                    ExportTransactionsView(darkMode = state.darkMode, onClick = onExportTransactionsClick)
+                ShopBentoPage.MoonPay -> MoonPayView(
+                    darkMode = state.darkMode,
+                    onClick = { onShopPageTap(ShopBentoPage.MoonPay, onMoonPayClick) },
+                )
+                ShopBentoPage.TrustedNode -> TrustedNodeView(
+                    darkMode = state.darkMode,
+                    onClick = { onShopPageTap(ShopBentoPage.TrustedNode, onTrustedNodeClick) },
+                )
+                ShopBentoPage.ExportTransactions -> ExportTransactionsView(
+                    darkMode = state.darkMode,
+                    onClick = { onShopPageTap(ShopBentoPage.ExportTransactions, onExportTransactionsClick) },
+                )
             }
         }
     }
