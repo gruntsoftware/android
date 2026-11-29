@@ -268,6 +268,8 @@
     <string name="walkthrough_title_1">1. Überprüfe deinen Saldo</string>
     <string name="walkthrough_description_1">Du kannst nicht senden, wenn er null ist oder synchronisiert wird. Stocke bei Bedarf in 5 Minuten mit MoonPay auf.</string>
     <string name="tap_moonpay_callout_title">Hier tippen &amp; aufladen!</string>
+    <string name="moonpay_promo_title">Mehr Litecoin benötigt?</string>
+    <string name="moonpay_promo_subtitle">In wenigen Minuten hier erhältlich</string>
     <string name="walkthrough_title_2">2. Einstellungen &amp; Dunkler Modus</string>
     <string name="walkthrough_description_2">Passe deine Einstellungen an, indem du oben rechts auf Einstellungen tippst. Stelle deine Dunkelmodus-Voreinstellung ein, indem du oben links auf das  tippst.</string>
     <string name="walkthrough_title_3">Überprüfe deine Transaktionen</string>

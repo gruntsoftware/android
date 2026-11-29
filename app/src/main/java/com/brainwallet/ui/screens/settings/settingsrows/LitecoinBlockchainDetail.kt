@@ -12,13 +12,11 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +40,6 @@ import com.brainwallet.tools.util.TrustedNode
 import com.brainwallet.ui.screens.settings.SettingsEvent
 import com.brainwallet.ui.theme.DesignTheme
 import com.brainwallet.ui.theme.IBMPlexSans
-import com.grunt.brainwallet.iap.trustednode.TrustedLTCNodeSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,8 +64,6 @@ fun LitecoinBlockchainDetail(
 
     val trustedNodeLabel = formatTrustedNodeLabel(trustedNodeAddress, trustedNodePort)
         ?: stringResource(R.string.set_node_ip_address)
-    val paywallSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val addressEntrySheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var trustedNodeStep by remember { mutableStateOf(TrustedNodeStep.None) }
 
     val peerModeButtonLabel = if (trustedPeerEnabled) trustedNodeLabel else stringResource(R.string.mainnet_peer_label)
@@ -156,12 +151,7 @@ fun LitecoinBlockchainDetail(
                             disabledContentColor = DesignTheme.colors.content.copy(alpha = 0.6f)
                         ),
                         onClick = {
-                            trustedNodeStep =
-                                if (trustedNodeEntitled || trustedNodeAddress != null) {
-                                    TrustedNodeStep.AddressEntry
-                                } else {
-                                    TrustedNodeStep.Paywall
-                                }
+                            trustedNodeStep = trustedNodeStartStep(trustedNodeEntitled, trustedNodeAddress)
                         }
                     ) {
                         Text(
@@ -209,51 +199,16 @@ fun LitecoinBlockchainDetail(
             }
         }
 
-        when (trustedNodeStep) {
-            TrustedNodeStep.None -> Unit
-
-            TrustedNodeStep.Paywall -> ModalBottomSheet(
-                sheetState = paywallSheetState,
-                onDismissRequest = { trustedNodeStep = TrustedNodeStep.None },
-                // DesignTheme only themes typography, not MaterialTheme.colorScheme, so the
-                // sheet's default containerColor (colorScheme.surface) is always the unthemed
-                // M3 light default regardless of dark mode - while the sheet's own text uses
-                // DesignTheme.colors.content, which does flip to white in dark mode. That
-                // mismatch made the content unreadable (white-on-light) in dark mode. Drive
-                // the container off the same app theme the text uses.
-                containerColor = DesignTheme.colors.surface
-            ) {
-                TrustedLTCNodeSheet(
-                    onPurchased = {
-                        onEvent.invoke(SettingsEvent.OnTrustedNodePurchased)
-                        // Swap the paywall for the address-entry step.
-                        trustedNodeStep = TrustedNodeStep.AddressEntry
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-
-            TrustedNodeStep.AddressEntry -> ModalBottomSheet(
-                sheetState = addressEntrySheetState,
-                onDismissRequest = { trustedNodeStep = TrustedNodeStep.None },
-                // See the Paywall sheet above: same fix, same reason.
-                containerColor = DesignTheme.colors.surface
-            ) {
-                SetTrustedNodeSheet(
-                    currentHost = trustedNodeAddress,
-                    currentPort = trustedNodePort,
-                    onSubmit = { addressAndPort ->
-                        onEvent.invoke(SettingsEvent.OnTrustedNodeAddressSubmitted(addressAndPort))
-                        trustedNodeStep = TrustedNodeStep.None
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        }
+        TrustedNodeSheets(
+            step = trustedNodeStep,
+            onStepChange = { trustedNodeStep = it },
+            trustedNodeAddress = trustedNodeAddress,
+            trustedNodePort = trustedNodePort,
+            onEvent = onEvent,
+        )
     }
 }
 
-private enum class TrustedNodeStep { None, Paywall, AddressEntry }
 private fun formatTrustedNodeLabel(host: String?, port: String?): String? =
     host?.let { TrustedNode.withPort(it, port?.toIntOrNull() ?: 0) }
 

@@ -34,6 +34,10 @@ sealed class SettingsEvent {
      * sheet after purchasing. Already syntactically validated by the sheet; the ViewModel
      * re-checks with [com.brainwallet.tools.util.TrustedNode.isValid] before persisting.
      */
-    data class OnTrustedNodeAddressSubmitted(val addressAndPort: String) : SettingsEvent()
+    data class OnTrustedNodeAddressSubmitted(
+        val addressAndPort: String,
+        // true when entered outside Settings, so the node is used without the mode switch
+        val enableTrustedNode: Boolean = false,
+    ) : SettingsEvent()
     data class OnFeeTypeChange(val feeType: String) : SettingsEvent()
 }

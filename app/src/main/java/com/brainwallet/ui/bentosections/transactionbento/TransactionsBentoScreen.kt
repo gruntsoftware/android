@@ -23,8 +23,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -49,7 +47,6 @@ import com.brainwallet.constants.transactionActionHt
 import com.brainwallet.constants.transactionDetailHt
 import com.brainwallet.constants.transactionRowHt
 import com.brainwallet.constants.tripleBentoSpacer
-import com.brainwallet.domain.ExportedTransactionsMapper
 import com.brainwallet.presenter.entities.TxItem
 import com.brainwallet.ui.bentosections.transactionbento.subscreens.CopyTransactionsWidget
 import com.brainwallet.ui.bentosections.transactionbento.subscreens.ExportTxDataRow
@@ -60,11 +57,7 @@ import com.brainwallet.ui.bentosections.transactionbento.subscreens.TransactionR
 import com.brainwallet.ui.composable.screenHeightPercent
 import com.brainwallet.ui.screens.main.MainScreenEvent
 import com.brainwallet.ui.screens.main.MainViewModel
-import com.brainwallet.ui.theme.DesignTheme
-import com.grunt.brainwallet.core.presentation.theme.BrainwalletTheme
-import com.grunt.brainwallet.iap.export.transactions.presentation.screen.ExportTrxSheet
 import kotlinx.collections.immutable.ImmutableList
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -103,14 +96,9 @@ fun TransactionsBentoScreen(
     onBentoTap: () -> Unit,
     modifier: Modifier = Modifier,
     mainViewModel: MainViewModel = koinViewModel(),
-    exportedTransactionsMapper: ExportedTransactionsMapper = koinInject()
 ) {
     val listState = rememberLazyListState()
-    val exportSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var showExportSheet by remember { mutableStateOf(false) }
-    val exportedTransactions = remember(transactions) {
-        exportedTransactionsMapper(transactions)
-    }
     val snappingLayout = remember(listState) { SnapLayoutInfoProvider(listState) }
     val flingBehavior = rememberSnapFlingBehavior(snappingLayout)
 
@@ -292,21 +280,10 @@ fun TransactionsBentoScreen(
     }
 
     if (showExportSheet) {
-        ModalBottomSheet(
-            sheetState = exportSheetState,
-            containerColor = DesignTheme.colors.surface,
-            contentColor = DesignTheme.colors.content,
-            onDismissRequest = { showExportSheet = false }
-        ) {
-            // ExportTrxSheet reads colors/typography from the core module's own
-            // BrainwalletTheme composition locals, which are only populated inside
-            // this wrapper - without it those resolve to Color.Unspecified.
-            BrainwalletTheme(darkTheme = state.darkMode) {
-                ExportTrxSheet(
-                    transactions = exportedTransactions,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        }
+        ExportTransactionsSheet(
+            transactions = transactions,
+            darkMode = state.darkMode,
+            onDismiss = { showExportSheet = false }
+        )
     }
 }
