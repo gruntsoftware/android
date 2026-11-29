@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,7 +25,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.brainwallet.R
-import com.brainwallet.tools.manager.AnalyticsManager
 
 @Composable
 fun ExportTransactionsView(
@@ -37,10 +35,6 @@ fun ExportTransactionsView(
     val textColor = if (darkMode) Color.White else Color.Black
     var resizedLeadInFontSize by remember { mutableStateOf(16.sp) }
     var resizedDescriptionFontSize by remember { mutableStateOf(12.sp) }
-
-    LaunchedEffect(Unit) {
-        AnalyticsManager.logCustomEvent("user_did_tap_export_transactions_shop")
-    }
 
     Box(modifier = modifier.fillMaxSize().clickable(onClick = onClick)) {
         // dark-mode background image goes here, as in TrustedNodeView
