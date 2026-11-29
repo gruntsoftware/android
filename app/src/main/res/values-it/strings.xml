@@ -365,4 +365,9 @@
     <string name="pre_restore_detail_2">Se hai salvato la tua frase seed di 12 parole sul telefono, o l\'avevi su Litewallet, puoi ripristinarla qui.</string>
     <string name="pre_restore_detail_3">Brainwallet e Litewallet utilizzano lo stesso schema di derivazione delle chiavi!</string>
     <string name="pre_restore_button_title">Ripristina il tuo Brainwallet</string>
+    <string name="moonpay_promo_title">Hai bisogno di altri Litecoin?</string>
+    <string name="moonpay_promo_subtitle">Ottienili qui in pochi minuti</string>
+    <string name="trusted_node_entry_title_0">Imposta un</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Sincronizzazione più coerente e veloce</string>
 </resources>

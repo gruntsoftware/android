@@ -365,4 +365,9 @@
     <string name="pre_restore_detail_2">如果您將 12 個單字的種子短語儲存在手機上，或曾在 Litewallet 中使用，可以在這裡恢復。</string>
     <string name="pre_restore_detail_3">Brainwallet 和 Litewallet 使用相同的金鑰衍生方案！</string>
     <string name="pre_restore_button_title">恢復您的 Brainwallet</string>
+    <string name="moonpay_promo_title">需要更多 Litecoin 嗎？</string>
+    <string name="moonpay_promo_subtitle">在這裡幾分鐘內取得</string>
+    <string name="trusted_node_entry_title_0">設定</string>
+    <string name="trusted_node_entry_title_1">受信任的節點</string>
+    <string name="trusted_node_entry_description_1">更穩定且更快的同步速度</string>
 </resources>

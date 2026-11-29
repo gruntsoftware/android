@@ -277,4 +277,9 @@
     <string name="pre_restore_detail_2">Se você salvou sua frase de recuperação de 12 palavras no celular, ou a tinha no Litewallet, pode restaurá-la aqui.</string>
     <string name="pre_restore_detail_3">O Brainwallet e o Litewallet usam o mesmo esquema de derivação de chaves!</string>
     <string name="pre_restore_button_title">Restaurar seu Brainwallet</string>
+    <string name="moonpay_promo_title">Precisa de mais Litecoin?</string>
+    <string name="moonpay_promo_subtitle">Obtenha aqui em minutos</string>
+    <string name="trusted_node_entry_title_0">Defina um</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Sincronização mais consistente e rápida</string>
 </resources>

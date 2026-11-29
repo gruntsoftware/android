@@ -362,4 +362,9 @@
     <string name="pre_restore_detail_2">Якщо ви зберегли seed-фразу з 12 слів на телефоні або використовували її в Litewallet, ви можете відновити її тут.</string>
     <string name="pre_restore_detail_3">Brainwallet і Litewallet використовують однакову схему деривації ключів!</string>
     <string name="pre_restore_button_title">Відновіть свій Brainwallet</string>
+    <string name="moonpay_promo_title">Потрібно більше Litecoin?</string>
+    <string name="moonpay_promo_subtitle">Отримайте його тут за кілька хвилин</string>
+    <string name="trusted_node_entry_title_0">Встановити</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Більш стабільна та швидша синхронізація</string>
 </resources>
