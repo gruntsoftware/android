@@ -277,4 +277,6 @@
     <string name="pre_restore_detail_2">إذا كنت قد حفظت عبارة البذور المكونة من 12 كلمة على هاتفك، أو كانت لديك على Litewallet، فيمكنك استعادتها هنا.</string>
     <string name="pre_restore_detail_3">يستخدم كل من Brainwallet وLitewallet نفس نظام اشتقاق المفاتيح!</string>
     <string name="pre_restore_button_title">استعد Brainwallet الخاص بك</string>
+    <string name="moonpay_promo_title">هل تحتاج إلى المزيد من Litecoin؟</string>
+    <string name="moonpay_promo_subtitle">احصل عليها هنا في دقائق</string>
 </resources>

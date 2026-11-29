@@ -367,4 +367,6 @@
     <string name="pre_restore_detail_2">اگر عبارت Seed دوازده‌کلمه‌ای خود را روی گوشی‌تان ذخیره کرده‌اید یا آن را در Litewallet داشته‌اید، می‌توانید آن را اینجا بازیابی کنید.</string>
     <string name="pre_restore_detail_3">هر دو Brainwallet و Litewallet از طرح یکسانی برای مشتق‌سازی کلید استفاده می‌کنند!</string>
     <string name="pre_restore_button_title">Brainwallet خود را بازیابی کنید</string>
+    <string name="moonpay_promo_title">به Litecoin بیشتری نیاز دارید؟</string>
+    <string name="moonpay_promo_subtitle">آن را در چند دقیقه اینجا دریافت کنید</string>
 </resources>

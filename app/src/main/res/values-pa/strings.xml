@@ -375,4 +375,6 @@
     <string name="pre_restore_detail_2">جے تُسیں اپنا 12 لفظاں والا سیڈ فریز اپنے فون تے محفوظ کیتا سی، یا اوہ Litewallet تے سی، تاں تُسیں اوہنوں ایتھے بحال کر سکدے او۔</string>
     <string name="pre_restore_detail_3">Brainwallet تے Litewallet دونویں اکو جیہی کی ڈیریویشن سکیم ورتدے نیں!</string>
     <string name="pre_restore_button_title">اپنا Brainwallet بحال کرو</string>
+    <string name="moonpay_promo_title">ਕੀ ਤੁਹਾਨੂੰ ਹੋਰ Litecoin ਦੀ ਲੋੜ ਹੈ?</string>
+    <string name="moonpay_promo_subtitle">ਇਥੇ ਕੁਝ ਮਿੰਟਾਂ ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ</string>
 </resources>

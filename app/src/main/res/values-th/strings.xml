@@ -277,4 +277,6 @@
     <string name="pre_restore_detail_2">หากคุณบันทึก Seed Phrase 12 คำไว้ในโทรศัพท์ หรือเคยใช้ใน Litewallet คุณสามารถกู้คืนได้ที่นี่</string>
     <string name="pre_restore_detail_3">ทั้ง Brainwallet และ Litewallet ใช้รูปแบบการสร้างคีย์แบบเดียวกัน!</string>
     <string name="pre_restore_button_title">กู้คืน Brainwallet ของคุณ</string>
+    <string name="moonpay_promo_title">ต้องการ Litecoin เพิ่มเติมหรือไม่?</string>
+    <string name="moonpay_promo_subtitle">รับได้ที่นี่ในอีกสองสามนาที</string>
 </resources>

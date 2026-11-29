@@ -365,4 +365,6 @@
     <string name="pre_restore_detail_2">Si vous avez enregistré votre phrase de départ de 12 mots sur votre téléphone, ou si vous l\'aviez sur Litewallet, vous pouvez la restaurer ici.</string>
     <string name="pre_restore_detail_3">Brainwallet et Litewallet utilisent le même schéma de dérivation de clés !</string>
     <string name="pre_restore_button_title">Restaurer votre Brainwallet</string>
+    <string name="moonpay_promo_title">Besoin de plus de Litecoin ?</string>
+    <string name="moonpay_promo_subtitle">Obtenez-en ici en quelques minutes</string>
 </resources>

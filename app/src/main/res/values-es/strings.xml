@@ -349,4 +349,6 @@
     <string name="pre_restore_detail_2">Si guardaste tu frase semilla de 12 palabras en tu teléfono, o la tenías en Litewallet, puedes restaurarla aquí.</string>
     <string name="pre_restore_detail_3">¡Brainwallet y Litewallet usan el mismo esquema de derivación de claves!</string>
     <string name="pre_restore_button_title">Restaura tu Brainwallet</string>
+    <string name="moonpay_promo_title">¿Necesitas más Litecoin?</string>
+    <string name="moonpay_promo_subtitle">Consíguelo aquí en minutos</string>
 </resources>

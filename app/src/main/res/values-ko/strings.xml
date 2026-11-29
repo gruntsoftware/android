@@ -365,4 +365,6 @@
     <string name="pre_restore_detail_2">12단어 시드 프레이즈를 휴대폰에 저장했거나 Litewallet에서 사용했다면 여기에서 복원할 수 있습니다.</string>
     <string name="pre_restore_detail_3">Brainwallet과 Litewallet은 동일한 키 파생 방식을 사용합니다!</string>
     <string name="pre_restore_button_title">Brainwallet 복원하기</string>
+    <string name="moonpay_promo_title">Litecoin이 더 필요하신가요?</string>
+    <string name="moonpay_promo_subtitle">여기서 몇 분 안에 받으세요</string>
 </resources>

@@ -365,4 +365,6 @@
     <string name="pre_restore_detail_2">Jika Anda menyimpan seed phrase 12 kata di ponsel Anda, atau memilikinya di Litewallet, Anda dapat memulihkannya di sini.</string>
     <string name="pre_restore_detail_3">Brainwallet dan Litewallet menggunakan skema derivasi kunci yang sama!</string>
     <string name="pre_restore_button_title">Pulihkan Brainwallet Anda</string>
+    <string name="moonpay_promo_title">Butuh lebih banyak Litecoin?</string>
+    <string name="moonpay_promo_subtitle">Dapatkan di sini dalam hitungan menit</string>
 </resources>

@@ -277,4 +277,6 @@
     <string name="pre_restore_detail_2">अगर आपने अपना 12 शब्दों का बीज वाक्यांश अपने फ़ोन पर सहेजा था, या वह Litewallet पर था, तो आप उसे यहाँ पुनर्स्थापित कर सकते हैं।</string>
     <string name="pre_restore_detail_3">Brainwallet और Litewallet दोनों एक ही कुंजी व्युत्पत्ति योजना का उपयोग करते हैं!</string>
     <string name="pre_restore_button_title">अपना Brainwallet पुनर्स्थापित करें</string>
+    <string name="moonpay_promo_title">क्या आपको अधिक Litecoin चाहिए?</string>
+    <string name="moonpay_promo_subtitle">यहाँ मिनटों में प्राप्त करें</string>
 </resources>
