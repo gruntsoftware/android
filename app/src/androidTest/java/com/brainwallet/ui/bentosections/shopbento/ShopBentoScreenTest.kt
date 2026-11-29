@@ -30,9 +30,9 @@ class ShopBentoScreenTest {
     private val pageTexts by lazy {
         listOf(
             text(R.string.moonpay_promo_title),
-            text(R.string.shop_tagline),
-            text(R.string.trusted_node_entry_title),
             text(R.string.cta_export_transaction),
+            text(R.string.trusted_node_entry_title),
+            text(R.string.shop_tagline),
         )
     }
 
@@ -45,7 +45,7 @@ class ShopBentoScreenTest {
                     state = ShopBentoState(),
                     onCardRefillsClick = { clicks += ShopBentoPage.CardRefills },
                     onMoonPayClick = { clicks += ShopBentoPage.MoonPay },
-                    onTrustNodeClick = { clicks += ShopBentoPage.TrustNode },
+                    onTrustedNodeClick = { clicks += ShopBentoPage.TrustedNode },
                     onExportTransactionsClick = { clicks += ShopBentoPage.ExportTransactions },
                 )
             }

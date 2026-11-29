@@ -12,9 +12,9 @@ class ShopBentoPageTest {
         assertEquals(
             listOf(
                 ShopBentoPage.MoonPay,
-                ShopBentoPage.CardRefills,
-                ShopBentoPage.TrustNode,
                 ShopBentoPage.ExportTransactions,
+                ShopBentoPage.TrustedNode,
+                ShopBentoPage.CardRefills,
             ),
             ShopBentoPage.entries.toList(),
         )
@@ -35,7 +35,7 @@ class ShopBentoPageTest {
     }
 
     @Test
-    fun `trust node tap opens the paywall only when not unlocked and no node is set`() {
+    fun `trusted node tap opens the paywall only when not unlocked and no node is set`() {
         assertEquals(TrustedNodeStep.Paywall, trustedNodeStartStep(entitled = false, trustedNodeAddress = null))
         assertEquals(TrustedNodeStep.AddressEntry, trustedNodeStartStep(entitled = true, trustedNodeAddress = null))
         assertEquals(

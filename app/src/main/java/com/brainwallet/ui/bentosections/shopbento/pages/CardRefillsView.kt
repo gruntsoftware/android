@@ -37,6 +37,7 @@ fun CardRefillsView(
     state: ShopBentoState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isSettled: Boolean = true,
 ) {
     val logotypeBitrefill = if (state.darkMode) R.drawable.logotype_bitrefill_wht else R.drawable.logotype_bitrefill_blk
 
@@ -92,7 +93,8 @@ fun CardRefillsView(
                     imageURLOne = state.cardImageURL1,
                     imageURLTwo = state.cardImageURL2,
                     imageURLThree = state.cardImageURL3,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    play = isSettled,
                 )
             }
         }

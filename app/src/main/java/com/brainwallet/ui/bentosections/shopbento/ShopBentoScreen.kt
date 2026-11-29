@@ -20,7 +20,7 @@ import com.brainwallet.constants.bentoCornerRadius
 import com.brainwallet.ui.bentosections.shopbento.pages.CardRefillsView
 import com.brainwallet.ui.bentosections.shopbento.pages.ExportTransactionsView
 import com.brainwallet.ui.bentosections.shopbento.pages.MoonPayView
-import com.brainwallet.ui.bentosections.shopbento.pages.TrustNodeView
+import com.brainwallet.ui.bentosections.shopbento.pages.TrustedNodeView
 import com.brainwallet.ui.theme.balanceGameBentoSurface
 import kotlinx.coroutines.delay
 import org.koin.compose.viewmodel.koinViewModel
@@ -30,7 +30,7 @@ fun ShopBentoScreen(
     modifier: Modifier = Modifier,
     onCardRefillsClick: () -> Unit = {},
     onMoonPayClick: () -> Unit = {},
-    onTrustNodeClick: () -> Unit = {},
+    onTrustedNodeClick: () -> Unit = {},
     onExportTransactionsClick: () -> Unit = {},
     viewModel: ShopBentoViewModel = koinViewModel(),
 ) {
@@ -40,7 +40,7 @@ fun ShopBentoScreen(
         modifier = modifier,
         onCardRefillsClick = onCardRefillsClick,
         onMoonPayClick = onMoonPayClick,
-        onTrustNodeClick = onTrustNodeClick,
+        onTrustedNodeClick = onTrustedNodeClick,
         onExportTransactionsClick = onExportTransactionsClick,
     )
 }
@@ -51,7 +51,7 @@ internal fun ShopBentoScreen(
     modifier: Modifier = Modifier,
     onCardRefillsClick: () -> Unit = {},
     onMoonPayClick: () -> Unit = {},
-    onTrustNodeClick: () -> Unit = {},
+    onTrustedNodeClick: () -> Unit = {},
     onExportTransactionsClick: () -> Unit = {},
 ) {
     val pages = ShopBentoPage.entries
@@ -66,9 +66,14 @@ internal fun ShopBentoScreen(
     ) {
         HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { index ->
             when (pages[index]) {
-                ShopBentoPage.CardRefills -> CardRefillsView(state = state, onClick = onCardRefillsClick)
+                ShopBentoPage.CardRefills -> CardRefillsView(
+                    state = state,
+                    onClick = onCardRefillsClick,
+                    // hold the card slide until the page has stopped moving, so it plays in full view
+                    isSettled = pagerState.settledPage == index && !pagerState.isScrollInProgress,
+                )
                 ShopBentoPage.MoonPay -> MoonPayView(darkMode = state.darkMode, onClick = onMoonPayClick)
-                ShopBentoPage.TrustNode -> TrustNodeView(darkMode = state.darkMode, onClick = onTrustNodeClick)
+                ShopBentoPage.TrustedNode -> TrustedNodeView(darkMode = state.darkMode, onClick = onTrustedNodeClick)
                 ShopBentoPage.ExportTransactions ->
                     ExportTransactionsView(darkMode = state.darkMode, onClick = onExportTransactionsClick)
             }
@@ -76,7 +81,6 @@ internal fun ShopBentoScreen(
     }
 }
 
-// pause on each page, then move on; a drag restarts the pause once the user lets go
 @Composable
 private fun ShopPagerAutoScroll(pagerState: PagerState) {
     val isDragged by pagerState.interactionSource.collectIsDraggedAsState()

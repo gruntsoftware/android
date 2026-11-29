@@ -23,11 +23,12 @@ fun GiftCardsComposable(
     imageURLTwo: String,
     imageURLThree: String,
     modifier: Modifier = Modifier,
+    play: Boolean = true,
 ) {
     var appeared by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
-        appeared = true
+    LaunchedEffect(play) {
+        if (play) appeared = true
     }
 
     val offsetCardOne by animateFloatAsState(

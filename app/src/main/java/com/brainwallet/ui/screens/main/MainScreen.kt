@@ -457,7 +457,7 @@ fun MainScreen(
                                                 onMoonPayClick = {
                                                     onNavigate.invoke(UiEffect.Navigate(Route.MoonPayBuy))
                                                 },
-                                                onTrustNodeClick = {
+                                                onTrustedNodeClick = {
                                                     trustedNodeStep = trustedNodeStartStep(
                                                         settingsState.trustedNodeEntitled,
                                                         settingsState.trustedNodeAddress

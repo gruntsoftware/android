@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.brainwallet.R
 
 @Composable
-fun TrustNodeView(
+fun TrustedNodeView(
     darkMode: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
