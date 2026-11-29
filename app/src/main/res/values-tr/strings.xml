@@ -366,4 +366,9 @@
     <string name="pre_restore_detail_2">12 kelimelik tohum ifadenizi telefonunuza kaydettiyseniz veya Litewallet\'ta kullandıysanız, burada geri yükleyebilirsiniz.</string>
     <string name="pre_restore_detail_3">Brainwallet ve Litewallet aynı anahtar türetme şemasını kullanır!</string>
     <string name="pre_restore_button_title">Brainwallet\'ınızı geri yükleyin</string>
+    <string name="moonpay_promo_title">Daha fazla Litecoin mi gerekiyor?</string>
+    <string name="moonpay_promo_subtitle">Burada dakikalar içinde alın</string>
+    <string name="trusted_node_entry_title_0">Bir</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Daha tutarlı ve hızlı senkronizasyon</string>
 </resources>

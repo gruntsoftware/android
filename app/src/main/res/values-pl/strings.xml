@@ -368,4 +368,9 @@
     <string name="pre_restore_detail_2">Jeśli Twoja 12-wyrazowa fraza początkowa była zapisana w telefonie lub w Litewallet, możesz ją tutaj przywrócić.</string>
     <string name="pre_restore_detail_3">Brainwallet i Litewallet używają tego samego schematu wyprowadzania kluczy!</string>
     <string name="pre_restore_button_title">Przywróć swój Brainwallet</string>
+    <string name="moonpay_promo_title">Potrzebujesz więcej Litecoin?</string>
+    <string name="moonpay_promo_subtitle">Zdobądź go tutaj w kilka minut</string>
+    <string name="trusted_node_entry_title_0">Ustaw</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Bardziej spójna i szybsza synchronizacja</string>
 </resources>

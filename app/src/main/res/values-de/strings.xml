@@ -334,4 +334,7 @@
     <string name="pre_restore_detail_2">Wenn Sie Ihre 12-Wort-Seed-Phrase auf Ihrem Telefon gespeichert oder in Litewallet hatten, können Sie sie hier wiederherstellen.</string>
     <string name="pre_restore_detail_3">Brainwallet und Litewallet verwenden dasselbe Schlüsselableitungsverfahren!</string>
     <string name="pre_restore_button_title">Ihr Brainwallet wiederherstellen</string>
+    <string name="trusted_node_entry_title_0">Lege fest</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Konsistentere und schnellere Synchronisierung</string>
 </resources>

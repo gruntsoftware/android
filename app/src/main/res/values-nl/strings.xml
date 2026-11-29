@@ -277,4 +277,9 @@
     <string name="pre_restore_detail_2">Als je je seed phrase van 12 woorden op je telefoon hebt bewaard, of hem in Litewallet had, kun je hem hier herstellen.</string>
     <string name="pre_restore_detail_3">Brainwallet en Litewallet gebruiken allebei hetzelfde sleutelafleidingsschema!</string>
     <string name="pre_restore_button_title">Herstel je Brainwallet</string>
+    <string name="moonpay_promo_title">Meer Litecoin nodig?</string>
+    <string name="moonpay_promo_subtitle">Krijg het hier in enkele minuten</string>
+    <string name="trusted_node_entry_title_0">Stel een</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Consistentere en snellere synchronisatie</string>
 </resources>

@@ -365,4 +365,9 @@
     <string name="pre_restore_detail_2">12単語のシードフレーズをスマートフォンに保存していた場合、またはLitewalletで使っていた場合は、ここで復元できます。</string>
     <string name="pre_restore_detail_3">BrainwalletとLitewalletは同じ鍵導出方式を使用しています！</string>
     <string name="pre_restore_button_title">Brainwalletを復元する</string>
+    <string name="moonpay_promo_title">もっとLitecoinが必要ですか？</string>
+    <string name="moonpay_promo_subtitle">数分でここで取得できます</string>
+    <string name="trusted_node_entry_title_0">設定する</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">より安定した高速同期</string>
 </resources>
