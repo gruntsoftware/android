@@ -44,7 +44,7 @@ android {
         applicationId = "ltd.grunt.brainwallet"
         minSdk = 29
         targetSdk = 36
-        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506379
+        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506380
         versionName = "v4.15.0"
         multiDexEnabled = true
         base.archivesName.set("${defaultConfig.versionName}(${defaultConfig.versionCode})")
