@@ -45,8 +45,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // Beta build CI may pass -PversionCodeOverride.
-        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506378
-        versionName = "v4.14.0"
+        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506379
+        versionName = "v4.15.0"
         multiDexEnabled = true
         base.archivesName.set("${defaultConfig.versionName}(${defaultConfig.versionCode})")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
