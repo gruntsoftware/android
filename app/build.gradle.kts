@@ -44,7 +44,6 @@ android {
         applicationId = "ltd.grunt.brainwallet"
         minSdk = 29
         targetSdk = 36
-        // Beta build CI may pass -PversionCodeOverride.
         versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506379
         versionName = "v4.15.0"
         multiDexEnabled = true
@@ -106,10 +105,7 @@ android {
 
     externalNativeBuild {
         cmake {
-            // When you specify a version of CMake, as shown below,
-            // the Android plugin searches for its binary within your
-            // PATH environmental variable.
-            path("CMakeLists.txt") //path can only be set outside (in android block)
+            path("CMakeLists.txt")
         }
     }
 
@@ -123,9 +119,6 @@ android {
 
             externalNativeBuild {
                 cmake {
-                    // When you specify a version of CMake, as shown below,
-                    // the Android plugin searches for its binary within your
-                    // PATH environmental variable.
                     cFlags("-DLITECOIN_TESTNET=0")
                     targets("core-lib")
                 }

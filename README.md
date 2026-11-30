@@ -74,6 +74,28 @@ For the full, up-to-date changelog see [GitHub Releases](https://github.com/grun
 
 ---
 
+### **v4.15.0**
+---
+#### ✨ New Features
+**Shop bento pager** — the Shop bento is now an auto-scrolling pager with four pages: MoonPay, Export Transactions, Trusted Node and Card Refills. Each page holds for 5 seconds and the pager loops back to the start. MoonPay gets an animated promo, and the Trusted Node and Export pages open their sheets straight from the home screen (#338). Trusted Node and Export Transactions have their own designs, with shared shrink-to-fit text (#340, #342). Taps on the MoonPay, Export and Trusted Node pages are tracked in analytics, logged on tap rather than on page view (#344).
+
+**Prepare-to-restore screen** — the Welcome screen's Restore button now opens an intro screen before seed entry. It explains that a Litewallet seed phrase works here too. Large button labels now match across the onboarding screens, and the new strings are translated into all 21 locales (#335).
+
+**Sync with fresh peers from the nodes API** — the app now fetches the nodes API and passes its peers to the core before connecting, with the hardcoded peers kept as backup. This also fixes a string leak in the `setFixedPeer` JNI wrapper. A missing Remote Config default skipped the API on fresh installs until the first fetch; it now has a value (#336).
+
+#### 🐛 Bug Fixes
+- **Fixed a game-launch crash in release builds** — R8 stripped the gdx-miniaudio callbacks that the native audio library looks up by name, so starting a game aborted. They are now kept (#334).
+- **Seed-word fields on the Restore screen keep focus reliably** — the 12 `FocusRequester`s are now `remember`ed, so they are no longer recreated on every keystroke, which could leave focus requests pointing at detached nodes. Unused layout values were removed as well.
+
+#### 🔧 Chores
+- Core bumped to the tagged v10.5.0 release (`7523c2a`); no code changes from the previous pointer (#337).
+- Routine i18n auto-translation syncs (#341, #343).
+- Version bumped: **v4.14.0 (202506372) → v4.15.0**
+
+**Full Changelog**: https://github.com/gruntsoftware/android/compare/v4.14.0...v4.15.0
+
+---
+
 ### **v4.14.0**
 ---
 #### ✨ New Features
