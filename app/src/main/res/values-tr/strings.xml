@@ -361,4 +361,16 @@
     <string name="sync_notification_channel_name">Blockchain senkronizasyonu</string>
     <string name="sync_notification_title">Litecoin ağı ile senkronize ediliyor</string>
     <string name="sync_notification_progress">%%1$d%% senkronize edildi</string>
+    <string name="pre_restore_detail_1">Akıllı telefonunuzu bir tekne kazasında mı kaybettiniz?</string>
+    <string name="pre_restore_title">Tohum İfadesinden geri yükle</string>
+    <string name="pre_restore_detail_2">12 kelimelik tohum ifadenizi telefonunuza kaydettiyseniz veya Litewallet\'ta kullandıysanız, burada geri yükleyebilirsiniz.</string>
+    <string name="pre_restore_detail_3">Brainwallet ve Litewallet aynı anahtar türetme şemasını kullanır!</string>
+    <string name="pre_restore_button_title">Brainwallet\'ınızı geri yükleyin</string>
+    <string name="moonpay_promo_title">Daha fazla Litecoin mi gerekiyor?</string>
+    <string name="moonpay_promo_subtitle">Burada dakikalar içinde alın</string>
+    <string name="trusted_node_entry_title_0">Bir</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Daha tutarlı ve hızlı senkronizasyon</string>
+    <string name="export_transactions_title_0">İşlemlerinizi Dışa Aktar</string>
+    <string name="export_transactions_description_1">CSV veya PDF formatında alın</string>
 </resources>

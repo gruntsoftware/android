@@ -360,4 +360,16 @@
     <string name="sync_notification_channel_name">Synchronisation de la blockchain</string>
     <string name="sync_notification_title">Synchronisation avec le réseau Litecoin</string>
     <string name="sync_notification_progress">%1$d%% synchronisé</string>
+    <string name="pre_restore_detail_1">Vous avez perdu votre smartphone dans un accident de bateau ?</string>
+    <string name="pre_restore_title">Restaurer depuis la phrase de départ</string>
+    <string name="pre_restore_detail_2">Si vous avez enregistré votre phrase de départ de 12 mots sur votre téléphone, ou si vous l\'aviez sur Litewallet, vous pouvez la restaurer ici.</string>
+    <string name="pre_restore_detail_3">Brainwallet et Litewallet utilisent le même schéma de dérivation de clés !</string>
+    <string name="pre_restore_button_title">Restaurer votre Brainwallet</string>
+    <string name="moonpay_promo_title">Besoin de plus de Litecoin ?</string>
+    <string name="moonpay_promo_subtitle">Obtenez-en ici en quelques minutes</string>
+    <string name="trusted_node_entry_title_0">Définir un</string>
+    <string name="trusted_node_entry_title_1">Nœud de confiance</string>
+    <string name="trusted_node_entry_description_1">Synchronisation plus cohérente et plus rapide</string>
+    <string name="export_transactions_title_0">Exporter vos Transactions</string>
+    <string name="export_transactions_description_1">Obtenez-les en CSV ou PDF</string>
 </resources>

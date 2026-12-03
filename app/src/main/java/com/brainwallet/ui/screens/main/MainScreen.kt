@@ -78,6 +78,7 @@ import com.brainwallet.ui.bentosections.ltcpickerbento.LTCPickerBentoScreen
 import com.brainwallet.ui.bentosections.shopbento.ShopBentoEvent
 import com.brainwallet.ui.bentosections.shopbento.ShopBentoScreen
 import com.brainwallet.ui.bentosections.shopbento.ShopBentoViewModel
+import com.brainwallet.ui.bentosections.transactionbento.ExportTransactionsSheet
 import com.brainwallet.ui.bentosections.transactionbento.TransactionsBentoScreen
 import com.brainwallet.ui.bentosections.tutorials.TutorialsBentoScreen
 import com.brainwallet.ui.bentosections.tutorials.send.TutorialSendPagerScreen
@@ -95,7 +96,11 @@ import com.brainwallet.ui.screens.main.WebModalScreen
 import com.brainwallet.ui.screens.emojis.EmojiPagerScreen
 import com.brainwallet.ui.screens.emojis.SetNextEmojisScreen
 import com.brainwallet.ui.screens.send.SendScreen
+import com.brainwallet.ui.screens.settings.SettingsViewModel
 import com.brainwallet.ui.screens.settings.settingsrows.HomeSettingDrawerSheet
+import com.brainwallet.ui.screens.settings.settingsrows.TrustedNodeSheets
+import com.brainwallet.ui.screens.settings.settingsrows.TrustedNodeStep
+import com.brainwallet.ui.screens.settings.settingsrows.trustedNodeStartStep
 import com.brainwallet.ui.theme.BrainwalletAppTheme
 import com.brainwallet.ui.theme.bentoClearGradient
 import com.brainwallet.ui.theme.bentoModalDarkGradient
@@ -121,7 +126,8 @@ fun MainScreen(
     pendingSendAddress: String? = null,
     viewModel: MainViewModel = koinViewModel(),
     shopBentoViewModel: ShopBentoViewModel = koinViewModel(),
-    gameHubViewModel: GameHubViewModel = koinViewModel()
+    gameHubViewModel: GameHubViewModel = koinViewModel(),
+    settingsViewModel: SettingsViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
     var currentRoute by remember { mutableStateOf<Route>(Route.Main()) }
@@ -130,6 +136,9 @@ fun MainScreen(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var isSheetOpen by remember { mutableStateOf(false) }
     var modalContentRoute by remember { mutableStateOf<Route?>(null) }
+    val settingsState by settingsViewModel.state.collectAsStateWithLifecycle()
+    var trustedNodeStep by remember { mutableStateOf(TrustedNodeStep.None) }
+    var showExportSheet by remember { mutableStateOf(false) }
     val shopBentoState by shopBentoViewModel.state.collectAsStateWithLifecycle()
     val appSetting by viewModel.appSetting.collectAsStateWithLifecycle()
     val isDarkMode = appSetting.isDarkMode
@@ -439,11 +448,23 @@ fun MainScreen(
                                                 storeBentoHeight
                                             )
                                         ) {
-                                            ShopBentoScreen(onClick = {
-                                                modalContentRoute =
-                                                    Route.BitrefillWeb(url = shopBentoState.shopBaseUrl)
-                                                isSheetOpen = true
-                                            })
+                                            ShopBentoScreen(
+                                                onCardRefillsClick = {
+                                                    modalContentRoute =
+                                                        Route.BitrefillWeb(url = shopBentoState.shopBaseUrl)
+                                                    isSheetOpen = true
+                                                },
+                                                onMoonPayClick = {
+                                                    onNavigate.invoke(UiEffect.Navigate(Route.MoonPayBuy))
+                                                },
+                                                onTrustedNodeClick = {
+                                                    trustedNodeStep = trustedNodeStartStep(
+                                                        settingsState.trustedNodeEntitled,
+                                                        settingsState.trustedNodeAddress
+                                                    )
+                                                },
+                                                onExportTransactionsClick = { showExportSheet = true },
+                                            )
                                         }
                                     }
                                 }
@@ -497,6 +518,23 @@ fun MainScreen(
                         .graphicsLayer { alpha = animatedSplashAlpha }
                 )
             }
+        }
+
+        TrustedNodeSheets(
+            step = trustedNodeStep,
+            onStepChange = { trustedNodeStep = it },
+            trustedNodeAddress = settingsState.trustedNodeAddress,
+            trustedNodePort = settingsState.trustedNodePort,
+            onEvent = settingsViewModel::onEvent,
+            enableTrustedNodeOnSubmit = true,
+        )
+
+        if (showExportSheet) {
+            ExportTransactionsSheet(
+                transactions = state.transactionItems.toImmutableList(),
+                darkMode = isDarkMode,
+                onDismiss = { showExportSheet = false }
+            )
         }
 
         if (isSheetOpen) {

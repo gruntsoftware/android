@@ -272,4 +272,16 @@
     <string name="sync_notification_channel_name">ब्लॉकचेन सिंक</string>
     <string name="sync_notification_title">Litecoin नेटवर्क के साथ सिंक हो रहा है</string>
     <string name="sync_notification_progress">%1$d%% सिंक हो गया</string>
+    <string name="pre_restore_detail_1">क्या आपका स्मार्टफ़ोन नाव दुर्घटना में खो गया?</string>
+    <string name="pre_restore_title">बीज वाक्यांश से पुनर्स्थापित करें</string>
+    <string name="pre_restore_detail_2">अगर आपने अपना 12 शब्दों का बीज वाक्यांश अपने फ़ोन पर सहेजा था, या वह Litewallet पर था, तो आप उसे यहाँ पुनर्स्थापित कर सकते हैं।</string>
+    <string name="pre_restore_detail_3">Brainwallet और Litewallet दोनों एक ही कुंजी व्युत्पत्ति योजना का उपयोग करते हैं!</string>
+    <string name="pre_restore_button_title">अपना Brainwallet पुनर्स्थापित करें</string>
+    <string name="moonpay_promo_title">क्या आपको अधिक Litecoin चाहिए?</string>
+    <string name="moonpay_promo_subtitle">इसे यहाँ कुछ ही मिनटों में प्राप्त करें</string>
+    <string name="trusted_node_entry_title_0">एक</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">अधिक सुसंगत और तेज़ सिंक</string>
+    <string name="export_transactions_title_0">अपने लेनदेन निर्यात करें</string>
+    <string name="export_transactions_description_1">उन्हें CSV या PDF में प्राप्त करें</string>
 </resources>

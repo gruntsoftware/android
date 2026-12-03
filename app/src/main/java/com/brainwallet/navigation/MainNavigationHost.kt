@@ -19,6 +19,7 @@ import com.brainwallet.ui.screens.emojis.EmojiPagerScreen
 import com.brainwallet.ui.screens.emojis.YourEmojisScreen
 import com.brainwallet.ui.screens.ready.ReadyScreen
 import com.brainwallet.ui.screens.restore.RestoreScreen
+import com.brainwallet.ui.screens.restore.prepare.PrepareRestoreScreen
 import com.brainwallet.ui.screens.setpasscode.SetPasscodeScreen
 import com.brainwallet.ui.screens.topup.TopUpScreen
 import com.brainwallet.ui.screens.unlock.UnLockScreen
@@ -91,6 +92,9 @@ fun NavGraphBuilder.mainNavGraph(
             onNavigate = onNavigate,
             passcode = route.passcode,
         )
+    }
+    composable<Route.PrepareRestore> {
+        PrepareRestoreScreen(onNavigate = onNavigate)
     }
     composable<Route.Restore> { navBackStackEntry ->
         val route: Route.Restore = navBackStackEntry.toRoute()

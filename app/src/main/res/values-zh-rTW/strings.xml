@@ -360,4 +360,16 @@
     <string name="sync_notification_channel_name">區塊鏈同步</string>
     <string name="sync_notification_title">與 Litecoin 網路同步中</string>
     <string name="sync_notification_progress">已同步 %1$d%%</string>
+    <string name="pre_restore_detail_1">在一次划船意外中弄丟了智慧型手機？</string>
+    <string name="pre_restore_title">從種子短語恢復</string>
+    <string name="pre_restore_detail_2">如果您將 12 個單字的種子短語儲存在手機上，或曾在 Litewallet 中使用，可以在這裡恢復。</string>
+    <string name="pre_restore_detail_3">Brainwallet 和 Litewallet 使用相同的金鑰衍生方案！</string>
+    <string name="pre_restore_button_title">恢復您的 Brainwallet</string>
+    <string name="moonpay_promo_title">需要更多 Litecoin 嗎？</string>
+    <string name="moonpay_promo_subtitle">在這裡幾分鐘內取得</string>
+    <string name="trusted_node_entry_title_0">設定</string>
+    <string name="trusted_node_entry_title_1">受信任的節點</string>
+    <string name="trusted_node_entry_description_1">更穩定且更快的同步速度</string>
+    <string name="export_transactions_title_0">匯出您的交易</string>
+    <string name="export_transactions_description_1">取得 CSV 或 PDF 格式</string>
 </resources>

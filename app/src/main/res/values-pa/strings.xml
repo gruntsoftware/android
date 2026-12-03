@@ -370,4 +370,16 @@
     <string name="sync_notification_channel_name">ਬਲਾਕਚੇਨ ਸਮਕਾਲੀਕਰਣ</string>
     <string name="sync_notification_title">Litecoin ਨੈੱਟਵਰਕ ਨਾਲ ਸਮਕਾਲੀ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
     <string name="sync_notification_progress">%1$d%% ਸਮਕਾਲੀ ਹੋ ਗਿਆ</string>
+    <string name="pre_restore_detail_1">کیہ تہاڈا سمارٹ فون کشتی دے حادثے وچ گواچ گیا؟</string>
+    <string name="pre_restore_title">سیڈ فریز توں بحال کرو</string>
+    <string name="pre_restore_detail_2">جے تُسیں اپنا 12 لفظاں والا سیڈ فریز اپنے فون تے محفوظ کیتا سی، یا اوہ Litewallet تے سی، تاں تُسیں اوہنوں ایتھے بحال کر سکدے او۔</string>
+    <string name="pre_restore_detail_3">Brainwallet تے Litewallet دونویں اکو جیہی کی ڈیریویشن سکیم ورتدے نیں!</string>
+    <string name="pre_restore_button_title">اپنا Brainwallet بحال کرو</string>
+    <string name="moonpay_promo_title">ਕੀ ਤੁਹਾਨੂੰ ਹੋਰ Litecoin ਦੀ ਲੋੜ ਹੈ?</string>
+    <string name="moonpay_promo_subtitle">ਇੱਥੇ ਕੁਝ ਮਿੰਟਾਂ ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ</string>
+    <string name="trusted_node_entry_title_0">ਇੱਕ ਸੈੱਟ ਕਰੋ</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">ਵਧੇਰੇ ਇਕਸਾਰ ਅਤੇ ਤੇਜ਼ ਸਮਕਾਲੀਕਰਣ</string>
+    <string name="export_transactions_title_0">ਆਪਣੀ ਲੈਣ-ਦੇਣ ਨਿਰਯਾਤ ਕਰੋ</string>
+    <string name="export_transactions_description_1">ਉਹਨਾਂ ਨੂੰ CSV ਜਾਂ PDF ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ</string>
 </resources>

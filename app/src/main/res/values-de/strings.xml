@@ -268,6 +268,8 @@
     <string name="walkthrough_title_1">1. Überprüfe deinen Saldo</string>
     <string name="walkthrough_description_1">Du kannst nicht senden, wenn er null ist oder synchronisiert wird. Stocke bei Bedarf in 5 Minuten mit MoonPay auf.</string>
     <string name="tap_moonpay_callout_title">Hier tippen &amp; aufladen!</string>
+    <string name="moonpay_promo_title">Mehr Litecoin benötigt?</string>
+    <string name="moonpay_promo_subtitle">In wenigen Minuten hier erhältlich</string>
     <string name="walkthrough_title_2">2. Einstellungen &amp; Dunkler Modus</string>
     <string name="walkthrough_description_2">Passe deine Einstellungen an, indem du oben rechts auf Einstellungen tippst. Stelle deine Dunkelmodus-Voreinstellung ein, indem du oben links auf das  tippst.</string>
     <string name="walkthrough_title_3">Überprüfe deine Transaktionen</string>
@@ -327,4 +329,14 @@
     <string name="sync_notification_channel_name">Blockchain-Synchronisierung</string>
     <string name="sync_notification_title">Wird mit dem Litecoin-Netzwerk synchronisiert</string>
     <string name="sync_notification_progress">%1$d%% synchronisiert</string>
+    <string name="pre_restore_detail_1">Haben Sie Ihr Smartphone bei einem Bootsunfall verloren?</string>
+    <string name="pre_restore_title">Aus Seed-Phrase wiederherstellen</string>
+    <string name="pre_restore_detail_2">Wenn Sie Ihre 12-Wort-Seed-Phrase auf Ihrem Telefon gespeichert oder in Litewallet hatten, können Sie sie hier wiederherstellen.</string>
+    <string name="pre_restore_detail_3">Brainwallet und Litewallet verwenden dasselbe Schlüsselableitungsverfahren!</string>
+    <string name="pre_restore_button_title">Ihr Brainwallet wiederherstellen</string>
+    <string name="trusted_node_entry_title_0">Lege fest</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">Konsistentere und schnellere Synchronisierung</string>
+    <string name="export_transactions_title_0">Exportiere deine Transaktionen</string>
+    <string name="export_transactions_description_1">Erhalte sie als CSV oder PDF</string>
 </resources>

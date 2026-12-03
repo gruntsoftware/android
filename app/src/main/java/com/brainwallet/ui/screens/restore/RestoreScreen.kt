@@ -31,13 +31,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
@@ -51,7 +51,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.brainwallet.R
-import com.brainwallet.data.model.AppSetting
 import com.brainwallet.navigation.OnNavigate
 import com.brainwallet.navigation.Route
 import com.brainwallet.navigation.UiEffect
@@ -69,22 +68,12 @@ fun RestoreScreen(
     viewModel: RestoreViewModel = koinInject()
 ) {
     val state by viewModel.state.collectAsState()
-    val focusRequesters = List(12) { FocusRequester() } // 12 seed words
+    val focusRequesters = remember { List(12) { FocusRequester() } }
     val focusManager = LocalFocusManager.current
     val context = LocalContext.current
-    val appSetting = AppSetting()
-
-    val configuration = LocalConfiguration.current
-    val screenHeight = configuration.screenHeightDp
-    var mainBoxFactor = 0.5
-    val thirdOfScreenHeight = (screenHeight * mainBoxFactor).toInt()
-
-    // todo: the following sizing can be move to BrainwalletTheme
 
     val leadTrailPadding = 24
     val halfLeadTrailPadding = leadTrailPadding / 2
-    val doubleLeadTrailPadding = leadTrailPadding * 2
-    val buttonMediumFontSize = 20
     val rowPadding = 8
     val activeRowHeight = 70
 
@@ -104,7 +93,6 @@ fun RestoreScreen(
     // Layout values
     val columnPadding = 16
     val horizontalVerticalSpacing = 8
-    val mediumHeight = 24
     val maxItemsPerRow = 3
 
     BrainwalletScaffold(
@@ -239,8 +227,8 @@ fun RestoreScreen(
             ) {
                 Text(
                     text = stringResource(R.string.restore_my_brainwallet),
-                    fontSize = buttonMediumFontSize.sp,
-                    fontWeight = FontWeight.Thin,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Normal
                 )
             }
 

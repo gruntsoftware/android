@@ -277,6 +277,8 @@
     <string name="custom">Custom</string>
     <string name="reset_start_over">Reset / Start Over</string>
     <string name="cta_export_transaction">Export Transaction Data</string>
+    <string name="export_transactions_title_0">Export your Transactions</string>
+    <string name="export_transactions_description_1">Get them in CSV or PDF</string>
     <string name="game_hub_tagline">ARE YOU GOOD ENOUGH TO BE #1?</string>
     <string name="send_tab_description">Paper plane icon to represent the Send action</string>
     <string name="buy_receive_tab_description">Two arrows representing buying and receiving Litecoin</string>
@@ -326,6 +328,8 @@
     <string name="walkthrough_title_1">1. Check your balance</string>
     <string name="walkthrough_description_1">You cannot send if it\'s zero or it\'s syncing. Top up in 5 minutes with MoonPay if needed.</string>
     <string name="tap_moonpay_callout_title"><![CDATA[Tap here & top up!]]></string>
+    <string name="moonpay_promo_title">Need more Litecoin?</string>
+    <string name="moonpay_promo_subtitle">Get it here in minutes</string>
     <string name="walkthrough_title_2">2. Settings &amp; Dark Mode </string>
     <string name="walkthrough_description_2">Fine tune by tapping on Settings to the top right. Set your Dark Mode preference by tapping on the  on the top left.</string>
     <string name="walkthrough_title_3">Review your transactions</string>
@@ -363,6 +367,9 @@
     <string name="set_node_ip_address">Set IP Address</string>
     <string name="trusted_node_entry_title">Set trusted Litecoin node / SPV Peer</string>
     <string name="trusted_node_entry_description">Enter the IPv4 address and port of the Litecoin node your Brainwallet should sync with.</string>
+    <string name="trusted_node_entry_title_0">Set a</string>
+    <string name="trusted_node_entry_title_1">Trusted Node</string>
+    <string name="trusted_node_entry_description_1">More consistent and faster sync</string>
     <string name="trusted_node_entry_ip_label">IP address</string>
     <string name="trusted_node_entry_port_label">Port</string>
     <string name="trusted_node_entry_error">Enter a valid IPv4 address, e.g. 192.168.1.10 or 192.168.1.10:9333</string>
@@ -380,4 +387,10 @@
     <string name="send_error_not_connected">Not connected to the Litecoin network. Your Litecoin has not been sent.</string>
     <string name="send_error_network_rejected">The Litecoin network did not accept this transaction. Your Litecoin has not been sent.</string>
     <string name="send_error_confirmation_unknown">The network has not confirmed this send yet. Check your transaction history before trying again.</string>
+    <string name="pre_restore_detail_1">Lose your smartphone in a boating accident?</string>
+    <string name="pre_restore_title">Restore from seed</string>
+    <string name="pre_restore_detail_2">If you saved your 12 word seed phrase on your phone, or had it on Litewallet, you can restore it here.</string>
+    <string name="pre_restore_detail_3">Both Brainwallet and Litewallet use the same key derivation scheme!</string>
+    <string name="pre_restore_button_title">Restore your Brainwallet</string>
+
 </resources>

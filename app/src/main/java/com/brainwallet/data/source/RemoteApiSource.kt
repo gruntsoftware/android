@@ -4,6 +4,7 @@ import com.brainwallet.data.model.CurrencyEntity
 import com.brainwallet.data.model.Fee
 import com.brainwallet.data.model.LtcStats
 import com.brainwallet.data.model.MoonpayCurrencyLimit
+import com.brainwallet.data.source.response.GetLitecoinNodesResponse
 import com.brainwallet.data.source.response.GetMoonpayBuyQuoteResponse
 import com.brainwallet.data.source.response.GetMoonpaySignUrlResponse
 import retrofit2.http.GET
@@ -21,6 +22,9 @@ interface RemoteApiSource {
 
     @GET("v1/fee-per-kb")
     suspend fun getFeePerKb(): Fee
+
+    @GET("v1/litecoin/nodes")
+    suspend fun getLitecoinNodes(): GetLitecoinNodesResponse
 
     @GET("v1/moonpay/ltc-to-fiat-limits")
     suspend fun getMoonpayCurrencyLimit(
