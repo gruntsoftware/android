@@ -22,7 +22,8 @@ class SelectedPeersRepositoryImpl(
     peersKey = PREF_KEY_API_PEERS,
     cachedAtKey = PREF_KEY_API_PEERS_CACHED_AT,
     legacyKeys = listOf(LEGACY_PREF_KEY_SELECTED_PEERS, LEGACY_PREF_KEY_SELECTED_PEERS_CACHED_AT),
-), SelectedPeersRepository {
+),
+    SelectedPeersRepository {
 
     internal companion object {
         const val PREF_KEY_API_PEERS = "api_peers"

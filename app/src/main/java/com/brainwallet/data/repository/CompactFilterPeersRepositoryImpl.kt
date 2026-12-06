@@ -21,7 +21,8 @@ class CompactFilterPeersRepositoryImpl(
     timeProvider = timeProvider,
     peersKey = PREF_KEY_COMPACT_FILTER_API_PEERS,
     cachedAtKey = PREF_KEY_COMPACT_FILTER_API_PEERS_CACHED_AT,
-), CompactFilterPeersRepository {
+),
+    CompactFilterPeersRepository {
 
     internal companion object {
         const val PREF_KEY_COMPACT_FILTER_API_PEERS = "compact_filter_api_peers"

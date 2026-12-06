@@ -221,8 +221,8 @@ fun LitecoinBlockchainDetail(
 
 @Composable
 private fun FilterModeRow(
-    modifier: Modifier = Modifier,
     usingCompactFilters: Boolean,
+    modifier: Modifier = Modifier,
     onToggle: (Boolean) -> Unit,
 ) {
     Row(
