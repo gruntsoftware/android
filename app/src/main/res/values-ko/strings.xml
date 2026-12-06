@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">더 안정적이고 빠른 동기화</string>
     <string name="export_transactions_title_0">거래 내역 내보내기</string>
     <string name="export_transactions_description_1">CSV 또는 PDF 형식으로 받기</string>
+    <string name="filter_mode_label">필터 모드:</string>
+    <string name="filter_mode_description">Compact 필터는 멀티코어와 높은 메모리 사용률을 활용하며, Bloom은 레거시 모드입니다</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">동기화 중: %1$s</string>
 </resources>

@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">अधिक सुसंगत और तेज़ सिंक</string>
     <string name="export_transactions_title_0">अपने लेनदेन निर्यात करें</string>
     <string name="export_transactions_description_1">उन्हें CSV या PDF में प्राप्त करें</string>
+    <string name="filter_mode_label">फ़िल्टर मोड:</string>
+    <string name="filter_mode_description">कॉम्पैक्ट फ़िल्टर मल्टी-कोर और उच्च मेमोरी उपयोग का लाभ उठाते हैं, Bloom विरासत मोड है</string>
+    <string name="filter_mode_compact">कॉम्पैक्ट</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">सिंक हो रहा है: %1$s</string>
 </resources>

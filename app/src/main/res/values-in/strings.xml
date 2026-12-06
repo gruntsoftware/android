@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">Sinkronisasi lebih konsisten dan cepat</string>
     <string name="export_transactions_title_0">Ekspor Transaksi Anda</string>
     <string name="export_transactions_description_1">Dapatkan dalam format CSV atau PDF</string>
+    <string name="filter_mode_label">Mode filter:</string>
+    <string name="filter_mode_description">Filter Compact memanfaatkan multi-core dan penggunaan memori tinggi, Bloom adalah mode warisan</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Sinkronisasi: %1$s</string>
 </resources>

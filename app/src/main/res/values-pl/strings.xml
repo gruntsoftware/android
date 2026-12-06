@@ -375,4 +375,9 @@
     <string name="trusted_node_entry_description_1">Bardziej spójna i szybsza synchronizacja</string>
     <string name="export_transactions_title_0">Wyeksportuj swoje transakcje</string>
     <string name="export_transactions_description_1">Pobierz je w formacie CSV lub PDF</string>
+    <string name="filter_mode_label">Tryb filtrowania:</string>
+    <string name="filter_mode_description">Filtry kompaktowe wykorzystują wiele rdzeni i wysokie zużycie pamięci, Bloom to tryb starszy</string>
+    <string name="filter_mode_compact">Kompaktowy</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Synchronizacja: %1$s</string>
 </resources>

@@ -373,4 +373,9 @@
     <string name="trusted_node_entry_description_1">Daha tutarlı ve hızlı senkronizasyon</string>
     <string name="export_transactions_title_0">İşlemlerinizi Dışa Aktar</string>
     <string name="export_transactions_description_1">CSV veya PDF formatında alın</string>
+    <string name="filter_mode_label">Filtre modu:</string>
+    <string name="filter_mode_description">Kompakt filtreler çok çekirdekli işlemci ve yüksek bellek kullanımından yararlanır, Bloom eski moddur</string>
+    <string name="filter_mode_compact">Kompakt</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Senkronizasyon: %1$s</string>
 </resources>

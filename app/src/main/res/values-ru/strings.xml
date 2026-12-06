@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">Более стабильная и быстрая синхронизация</string>
     <string name="export_transactions_title_0">Экспортируйте ваши транзакции</string>
     <string name="export_transactions_description_1">Получите их в формате CSV или PDF</string>
+    <string name="filter_mode_label">Режим фильтрации:</string>
+    <string name="filter_mode_description">Компактные фильтры используют несколько ядер и большой объем памяти, Bloom — это устаревший режим</string>
+    <string name="filter_mode_compact">Компактный</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Синхронизация: %1$s</string>
 </resources>

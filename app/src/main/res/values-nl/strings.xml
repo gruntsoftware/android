@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">Consistentere en snellere synchronisatie</string>
     <string name="export_transactions_title_0">Exporteer uw transacties</string>
     <string name="export_transactions_description_1">Verkrijg ze in CSV of PDF</string>
+    <string name="filter_mode_label">Filtermodus:</string>
+    <string name="filter_mode_description">Compacte filters gebruiken multi-cores en hoog geheugengebruik, Bloom is de oudere modus</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Synchroniseren: %1$s</string>
 </resources>

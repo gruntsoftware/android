@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">مزامنة أكثر اتساقًا وأسرع</string>
     <string name="export_transactions_title_0">تصدير معاملاتك</string>
     <string name="export_transactions_description_1">احصل عليها بصيغة CSV أو PDF</string>
+    <string name="filter_mode_label">وضع التصفية:</string>
+    <string name="filter_mode_description">تستخدم المرشحات المضغوطة معالجات متعددة واستهلاكًا عاليًا للذاكرة، Bloom هو الوضع الموروث</string>
+    <string name="filter_mode_compact">مضغوط</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">جاري المزامنة: %1$s</string>
 </resources>
