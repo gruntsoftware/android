@@ -63,6 +63,12 @@ add_library( # Specifies the name of the library.
              src/main/jni/core/BRChainParams.h
              src/main/jni/core/BRBech32.c
              src/main/jni/core/BRBech32.h
+             src/main/jni/core/BWCompactBlockFilter.c
+             src/main/jni/core/BWCompactBlockFilter.h
+             src/main/jni/core/BWCompactFilterSync.c
+             src/main/jni/core/BWCompactFilterSync.h
+             src/main/jni/core/BWFullBlock.c
+             src/main/jni/core/BWFullBlock.h
 
              src/main/jni/transition/JNIPaymentsCore.c
              src/main/jni/transition/JNIPaymentsCore.h
