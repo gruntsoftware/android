@@ -232,6 +232,18 @@ public class BRSharedPrefs {
         editor.apply();
     }
 
+    // compact block filter sync (BIP157/158) when true, the default; bloom filters (BIP37) when false
+    public static boolean getUsingCompactFilters(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE);
+        return prefs.getBoolean(BWConstants.USING_COMPACT_FILTERS, true);
+    }
+
+    public static void putUsingCompactFilters(Context context, boolean usingCompactFilters) {
+        if (context == null) return;
+        SharedPreferences prefs = context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putBoolean(BWConstants.USING_COMPACT_FILTERS, usingCompactFilters).apply();
+    }
+
     public static int getStartHeight(Context context) {
         SharedPreferences settingsToGet = context.getSharedPreferences(BWConstants.PREFS_NAME, 0);
         return settingsToGet.getInt(BWConstants.START_HEIGHT, 0);

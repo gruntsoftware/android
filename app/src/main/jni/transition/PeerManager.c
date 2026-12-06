@@ -491,54 +491,97 @@ JNIEXPORT jboolean JNICALL Java_com_brainwallet_wallet_BRPeerManager_setFixedPee
     return valid;
 }
 
-// Returns the number of peers core accepted.
-JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_setApiPeers(
-        JNIEnv *env, jobject thiz, jobjectArray hosts, jintArray ports, jlongArray services) {
-    if (!_peerManager) return 0;
+// Parses parallel host/port/services arrays into a BRPeer array the caller frees.
+// Returns 0 when the arrays don't match or allocation fails.
+static int parseApiPeers(JNIEnv *env, jobjectArray hosts, jintArray ports, jlongArray services,
+                         BRPeer **outPeers, size_t *outCount) {
+    *outPeers = NULL;
+    *outCount = 0;
 
     jsize count = hosts ? (*env)->GetArrayLength(env, hosts) : 0;
     if (!ports || !services || (*env)->GetArrayLength(env, ports) != count ||
         (*env)->GetArrayLength(env, services) != count) {
         __android_log_print(ANDROID_LOG_ERROR, "Message from C: ",
-                            "setApiPeers: mismatched array lengths");
+                            "parseApiPeers: mismatched array lengths");
         return 0;
     }
+    if (count == 0) return 1;
 
-    BRPeer *peers = NULL;
+    BRPeer *peers = calloc((size_t) count, sizeof(*peers));
+    if (!peers) return 0;
+
     size_t peersCount = 0;
+    jint *portValues = (*env)->GetIntArrayElements(env, ports, NULL);
+    jlong *serviceValues = (*env)->GetLongArrayElements(env, services, NULL);
 
-    if (count > 0) {
-        peers = calloc((size_t) count, sizeof(*peers));
-        if (!peers) return 0;
+    for (jsize i = 0; portValues && serviceValues && i < count; i++) {
+        jstring hostString = (jstring) (*env)->GetObjectArrayElement(env, hosts, i);
+        if (!hostString) continue;
 
-        jint *portValues = (*env)->GetIntArrayElements(env, ports, NULL);
-        jlong *serviceValues = (*env)->GetLongArrayElements(env, services, NULL);
+        const char *host = (*env)->GetStringUTFChars(env, hostString, NULL);
+        UInt128 address = UINT128_ZERO;
+        int parsed = host && parsePeerAddress(host, &address);
 
-        for (jsize i = 0; portValues && serviceValues && i < count; i++) {
-            jstring hostString = (jstring) (*env)->GetObjectArrayElement(env, hosts, i);
-            if (!hostString) continue;
+        if (host) (*env)->ReleaseStringUTFChars(env, hostString, host);
+        (*env)->DeleteLocalRef(env, hostString);
 
-            const char *host = (*env)->GetStringUTFChars(env, hostString, NULL);
-            UInt128 address = UINT128_ZERO;
-            int parsed = host && parsePeerAddress(host, &address);
-
-            if (host) (*env)->ReleaseStringUTFChars(env, hostString, host);
-            (*env)->DeleteLocalRef(env, hostString);
-
-            if (!parsed || portValues[i] < 0 || portValues[i] > UINT16_MAX) continue;
-            peers[peersCount++] = (BRPeer) { address, (uint16_t) portValues[i],
-                                             (uint64_t) serviceValues[i], 0, 0 };
-        }
-
-        if (portValues) (*env)->ReleaseIntArrayElements(env, ports, portValues, JNI_ABORT);
-        if (serviceValues) (*env)->ReleaseLongArrayElements(env, services, serviceValues, JNI_ABORT);
+        if (!parsed || portValues[i] < 0 || portValues[i] > UINT16_MAX) continue;
+        peers[peersCount++] = (BRPeer) { address, (uint16_t) portValues[i],
+                                         (uint64_t) serviceValues[i], 0, 0 };
     }
+
+    if (portValues) (*env)->ReleaseIntArrayElements(env, ports, portValues, JNI_ABORT);
+    if (serviceValues) (*env)->ReleaseLongArrayElements(env, services, serviceValues, JNI_ABORT);
+
+    *outPeers = peers;
+    *outCount = peersCount;
+    return 1;
+}
+
+// Bloom filter api peers. Returns the number of peers core accepted.
+JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_setApiPeers(
+        JNIEnv *env, jobject thiz, jobjectArray hosts, jintArray ports, jlongArray services) {
+    if (!_peerManager) return 0;
+
+    BRPeer *peers;
+    size_t peersCount;
+    if (!parseApiPeers(env, hosts, ports, services, &peers, &peersCount)) return 0;
 
     size_t accepted = BRPeerManagerSetApiPeers(_peerManager, peers, peersCount);
     free(peers);
     __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ",
                         "setApiPeers: %zu parsed, %zu accepted", peersCount, accepted);
     return (jint) accepted;
+}
+
+// Compact filter api peers. Returns the number of peers core accepted.
+JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_setCompactFilterApiPeers(
+        JNIEnv *env, jobject thiz, jobjectArray hosts, jintArray ports, jlongArray services) {
+    if (!_peerManager) return 0;
+
+    BRPeer *peers;
+    size_t peersCount;
+    if (!parseApiPeers(env, hosts, ports, services, &peers, &peersCount)) return 0;
+
+    size_t accepted = BWPeerManagerSetCompactFilterApiPeers(_peerManager, peers, peersCount);
+    free(peers);
+    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ",
+                        "setCompactFilterApiPeers: %zu parsed, %zu accepted", peersCount, accepted);
+    return (jint) accepted;
+}
+
+// mode is a BWFilterMode: 0 bloom, 1 compact, 2 both.
+JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_setFilterMode(
+        JNIEnv *env, jobject thiz, jint mode) {
+    if (!_peerManager) return;
+    if (mode < BWFilterModeBloom || mode > BWFilterModeBoth) return;
+    BWPeerManagerSetFilterMode(_peerManager, (BWFilterMode) mode);
+}
+
+JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_getFilterMode(
+        JNIEnv *env, jobject thiz) {
+    if (!_peerManager) return BWFilterModeBloom;
+    return (jint) BWPeerManagerFilterMode(_peerManager);
 }
 
 JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_peerManagerFreeEverything(

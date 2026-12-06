@@ -77,6 +77,15 @@ JNIEXPORT jboolean JNICALL Java_com_brainwallet_wallet_BRPeerManager_setFixedPee
 JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_setApiPeers(
         JNIEnv *env, jobject thiz, jobjectArray hosts, jintArray ports, jlongArray services);
 
+JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_setCompactFilterApiPeers(
+        JNIEnv *env, jobject thiz, jobjectArray hosts, jintArray ports, jlongArray services);
+
+JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_setFilterMode(
+        JNIEnv *env, jobject thiz, jint mode);
+
+JNIEXPORT jint JNICALL Java_com_brainwallet_wallet_BRPeerManager_getFilterMode(
+        JNIEnv *env, jobject thiz);
+
 JNIEXPORT jstring JNICALL Java_com_brainwallet_wallet_BRPeerManager_getCurrentPeerName(
         JNIEnv *env, jobject thiz);
 

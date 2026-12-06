@@ -26,6 +26,9 @@ interface RemoteApiSource {
     @GET("v1/litecoin/nodes")
     suspend fun getLitecoinNodes(): GetLitecoinNodesResponse
 
+    @GET("v1/litecoin/compact-filter-nodes")
+    suspend fun getLitecoinCompactFilterNodes(): GetLitecoinNodesResponse
+
     @GET("v1/moonpay/ltc-to-fiat-limits")
     suspend fun getMoonpayCurrencyLimit(
         @Query("baseCurrencyCode") baseCurrencyCode: String

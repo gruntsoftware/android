@@ -8,6 +8,8 @@ import android.security.keystore.UserNotAuthenticatedException;
 import com.brainwallet.BrainwalletApp;
 import com.brainwallet.data.model.LtcStats;
 import com.brainwallet.data.model.ApiPeer;
+import com.brainwallet.data.repository.CompactFilterPeersRepository;
+import com.brainwallet.data.repository.CompactFilterPeersRepositoryKt;
 import com.brainwallet.data.repository.SelectedPeersRepository;
 import com.brainwallet.data.repository.SelectedPeersRepositoryKt;
 import com.brainwallet.data.source.PeerManagerSource;
@@ -295,27 +297,74 @@ public final class BRPeerManager {
         });
     }
 
+    // core BWFilterMode values
+    static final int FILTER_MODE_BLOOM = 0;
+    static final int FILTER_MODE_COMPACT = 1;
+
     /**
-     * Hands core the current peers from the nodes API, then connects.
+     * Applies the filter mode preference, hands core the nodes API peers that mode uses, then connects.
      */
     public void wrapConnectV2() {
-        applyApiPeers(featureSelectedPeersEnabled() ? fetchSelectedPeers() : Collections.emptyList());
+        applyFilterModePreference();
+        int mode = getFilterMode();
+        boolean useApiPeers = featureSelectedPeersEnabled();
+        List<ApiPeer> bloomPeers = useApiPeers && usesBloomApiPeers(mode)
+                ? fetchSelectedPeers() : Collections.<ApiPeer>emptyList();
+        List<ApiPeer> compactFilterPeers = useApiPeers && usesCompactFilterApiPeers(mode)
+                ? fetchCompactFilterPeers() : Collections.<ApiPeer>emptyList();
+        applyApiPeers(bloomPeers, compactFilterPeers);
         connect();
     }
 
-    private void applyApiPeers(List<ApiPeer> apiPeers) {
-        int count = apiPeers.size();
-        String[] hosts = new String[count];
-        int[] ports = new int[count];
-        long[] services = new long[count];
-        for (int i = 0; i < count; i++) {
-            ApiPeer peer = apiPeers.get(i);
-            hosts[i] = peer.getHost();
-            ports[i] = peer.getPort();
-            services[i] = peer.getServices();
+    private void applyFilterModePreference() {
+        Context ctx = BrainwalletApp.getBreadContext();
+        boolean usingCompactFilters = ctx == null || BRSharedPrefs.getUsingCompactFilters(ctx);
+        setFilterMode(filterModeFor(usingCompactFilters));
+    }
+
+    static int filterModeFor(boolean usingCompactFilters) {
+        return usingCompactFilters ? FILTER_MODE_COMPACT : FILTER_MODE_BLOOM;
+    }
+
+    // bloom api peers are used in bloom and both modes, compact filter api peers in compact and both
+    static boolean usesBloomApiPeers(int filterMode) {
+        return filterMode != FILTER_MODE_COMPACT;
+    }
+
+    static boolean usesCompactFilterApiPeers(int filterMode) {
+        return filterMode != FILTER_MODE_BLOOM;
+    }
+
+    // an empty list clears that kind of api peer in core
+    private void applyApiPeers(List<ApiPeer> bloomPeers, List<ApiPeer> compactFilterPeers) {
+        PeerArrays bloom = new PeerArrays(bloomPeers);
+        int accepted = setApiPeers(bloom.hosts, bloom.ports, bloom.services);
+        Timber.d("timber: applyApiPeers: core accepted %d of %d api peer(s)", accepted, bloomPeers.size());
+
+        PeerArrays compact = new PeerArrays(compactFilterPeers);
+        int acceptedCompact = setCompactFilterApiPeers(compact.hosts, compact.ports, compact.services);
+        Timber.d("timber: applyApiPeers: core accepted %d of %d compact filter api peer(s)",
+                acceptedCompact, compactFilterPeers.size());
+    }
+
+    // parallel arrays the JNI api peer setters take
+    static final class PeerArrays {
+        final String[] hosts;
+        final int[] ports;
+        final long[] services;
+
+        PeerArrays(List<ApiPeer> peers) {
+            int count = peers.size();
+            hosts = new String[count];
+            ports = new int[count];
+            services = new long[count];
+            for (int i = 0; i < count; i++) {
+                ApiPeer peer = peers.get(i);
+                hosts[i] = peer.getHost();
+                ports[i] = peer.getPort();
+                services[i] = peer.getServices();
+            }
         }
-        int accepted = setApiPeers(hosts, ports, services);
-        Timber.d("timber: applyApiPeers: core accepted %d of %d api peer(s)", accepted, count);
     }
 
     public static boolean featureSelectedPeersEnabled() {
@@ -337,6 +386,16 @@ public final class BRPeerManager {
             return SelectedPeersRepositoryKt.fetchSelectedPeersBlocking(repository);
         } catch (RuntimeException e) {
             Timber.w(e, "timber: fetchSelectedPeers: falling back to core's own peers");
+            return Collections.emptyList();
+        }
+    }
+
+    private static List<ApiPeer> fetchCompactFilterPeers() {
+        try {
+            CompactFilterPeersRepository repository = KoinJavaComponent.get(CompactFilterPeersRepository.class);
+            return CompactFilterPeersRepositoryKt.fetchCompactFilterPeersBlocking(repository);
+        } catch (RuntimeException e) {
+            Timber.w(e, "timber: fetchCompactFilterPeers: falling back to core's own peers");
             return Collections.emptyList();
         }
     }
@@ -390,6 +449,12 @@ public final class BRPeerManager {
     public native synchronized boolean setFixedPeer(String node, int port);
 
     public native synchronized int setApiPeers(String[] hosts, int[] ports, long[] services);
+
+    public native synchronized int setCompactFilterApiPeers(String[] hosts, int[] ports, long[] services);
+
+    public native synchronized void setFilterMode(int mode);
+
+    public native synchronized int getFilterMode();
 
     public native synchronized int getEstimatedBlockHeight();
 

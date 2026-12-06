@@ -2,6 +2,7 @@ package com.brainwallet.wallet
 
 import android.content.Context
 import android.security.keystore.UserNotAuthenticatedException
+import com.brainwallet.data.model.ApiPeer
 import com.brainwallet.tools.manager.sync.SyncThreadManager
 import com.brainwallet.tools.security.BRKeyStore
 import com.brainwallet.tools.threads.BRExecutor
@@ -16,6 +17,7 @@ import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
 import io.mockk.verifyOrder
+import org.junit.Assert.assertArrayEquals
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -52,8 +54,9 @@ class BRPeerManagerTest {
     private val nativePeerManagerMethods = listOf(
         "getCurrentPeerName", "create", "connect", "putPeer", "createPeerArrayWithCount",
         "putBlock", "createBlockArrayWithCount", "syncProgress", "getCurrentBlockHeight",
-        "getRelayCount", "setFixedPeer", "setApiPeers", "getEstimatedBlockHeight", "isCreated",
-        "isConnected", "peerManagerFreeEverything", "getLastBlockTimestamp", "rescan"
+        "getRelayCount", "setFixedPeer", "setApiPeers", "setCompactFilterApiPeers", "setFilterMode",
+        "getFilterMode", "getEstimatedBlockHeight", "isCreated", "isConnected",
+        "peerManagerFreeEverything", "getLastBlockTimestamp", "rescan"
     )
 
     private val mockCrashlytics: FirebaseCrashlytics = mockk(relaxed = true)
@@ -374,5 +377,50 @@ class BRPeerManagerTest {
             manager.removeListener(listener)
             unmockkStatic(BRExecutor::class)
         }
+    }
+
+    @Test
+    fun `filterModeFor maps the preference to core's BWFilterMode values`() {
+        assertEquals(1, BRPeerManager.filterModeFor(true))
+        assertEquals(0, BRPeerManager.filterModeFor(false))
+    }
+
+    @Test
+    fun `compact mode uses only compact filter api peers`() {
+        val mode = BRPeerManager.FILTER_MODE_COMPACT
+        assertFalse(BRPeerManager.usesBloomApiPeers(mode))
+        assertTrue(BRPeerManager.usesCompactFilterApiPeers(mode))
+    }
+
+    @Test
+    fun `bloom mode uses only bloom api peers`() {
+        val mode = BRPeerManager.FILTER_MODE_BLOOM
+        assertTrue(BRPeerManager.usesBloomApiPeers(mode))
+        assertFalse(BRPeerManager.usesCompactFilterApiPeers(mode))
+    }
+
+    @Test
+    fun `both mode uses both kinds of api peers`() {
+        val both = 2
+        assertTrue(BRPeerManager.usesBloomApiPeers(both))
+        assertTrue(BRPeerManager.usesCompactFilterApiPeers(both))
+    }
+
+    @Test
+    fun `PeerArrays builds parallel host, port and services arrays`() {
+        val arrays = BRPeerManager.PeerArrays(
+            listOf(ApiPeer("1.2.3.4", 9333, 1037), ApiPeer("2001:db8::1", 0, 1097))
+        )
+        assertArrayEquals(arrayOf("1.2.3.4", "2001:db8::1"), arrays.hosts)
+        assertArrayEquals(intArrayOf(9333, 0), arrays.ports)
+        assertArrayEquals(longArrayOf(1037, 1097), arrays.services)
+    }
+
+    @Test
+    fun `PeerArrays of no peers is empty`() {
+        val arrays = BRPeerManager.PeerArrays(emptyList())
+        assertEquals(0, arrays.hosts.size)
+        assertEquals(0, arrays.ports.size)
+        assertEquals(0, arrays.services.size)
     }
 }

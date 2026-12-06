@@ -79,6 +79,7 @@ object BWConstants {
     const val PREFS_NAME: String = "MyPrefsFile"
     const val RECEIVE_ADDRESS: String = "receive_address"
     const val START_HEIGHT: String = "startHeight"
+    const val USING_COMPACT_FILTERS: String = "usingCompactFilters"
     const val LAST_BLOCK_HEIGHT: String = "lastBlockHeight"
     const val LTC_STATS_BLOCK_HEIGHT: String = "ltcStatsBlockHeight"
     const val LTC_STATS_MEMPOOL_TRANSACTIONS: String = "ltcStatsMempoolTransactions"
