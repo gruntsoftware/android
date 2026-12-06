@@ -3,8 +3,10 @@ package com.brainwallet.wallet
 import android.content.Context
 import android.security.keystore.UserNotAuthenticatedException
 import com.brainwallet.data.model.ApiPeer
+import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.sync.SyncThreadManager
 import com.brainwallet.tools.security.BRKeyStore
+import com.brainwallet.tools.sqlite.MerkleBlockDataSource
 import com.brainwallet.tools.threads.BRExecutor
 import com.brainwallet.tools.util.TrustedNode
 import com.google.firebase.crashlytics.FirebaseCrashlytics
@@ -422,5 +424,28 @@ class BRPeerManagerTest {
         assertEquals(0, arrays.hosts.size)
         assertEquals(0, arrays.ports.size)
         assertEquals(0, arrays.services.size)
+    }
+
+    @Test
+    fun `startFullSync resets the start height and deletes saved blocks before rescanning`() {
+        // rescan() is native and can't be stubbed: it throws UnsatisfiedLinkError here, which
+        // shows it was reached after the two steps verified below
+        val ctx = mockk<Context>(relaxed = true)
+        val blocks = mockk<MerkleBlockDataSource>(relaxed = true)
+        mockkStatic(BRSharedPrefs::class, MerkleBlockDataSource::class)
+        try {
+            every { BRSharedPrefs.putStartHeight(any(), any()) } returns Unit
+            every { MerkleBlockDataSource.getInstance(any()) } returns blocks
+
+            val error = runCatching { BRPeerManager.startFullSync(ctx) }.exceptionOrNull()
+
+            verifyOrder {
+                BRSharedPrefs.putStartHeight(ctx, 0)
+                blocks.deleteAllBlocks()
+            }
+            assertTrue(error is UnsatisfiedLinkError && error.message.orEmpty().contains("rescan"))
+        } finally {
+            unmockkStatic(BRSharedPrefs::class, MerkleBlockDataSource::class)
+        }
     }
 }

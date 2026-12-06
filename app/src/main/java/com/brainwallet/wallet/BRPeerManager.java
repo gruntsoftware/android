@@ -153,6 +153,16 @@ public final class BRPeerManager {
         Timber.d("timber: networkIsReachable");
         return BRWalletManager.getInstance().isNetworkAvailable(BrainwalletApp.getBreadContext());
     }
+    /**
+     * Starts a full sync. Core's rescan only rewinds its chain in memory, so the saved blocks are deleted
+     * first: a relaunch mid-sync then resumes from the blocks core saves, not the old tip. Call off the main thread.
+     */
+    public static void startFullSync(Context ctx) {
+        BRSharedPrefs.putStartHeight(ctx, 0);
+        MerkleBlockDataSource.getInstance(ctx).deleteAllBlocks();
+        getInstance().rescan();
+    }
+
     @Suppress(names = "unused") // called via BRPeerManager callback
     public static void deleteBlocks() {
         Timber.d("timber: deleteBlocks");

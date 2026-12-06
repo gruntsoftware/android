@@ -119,9 +119,8 @@ public class SyncBlockchainActivity extends BRActivity {
                                     @Override
                                     public void run() {
                                         ///Dev: This is the structure to do full sync
-                                        BRSharedPrefs.putStartHeight(SyncBlockchainActivity.this, 0);
                                         BRSharedPrefs.putAllowSpend(SyncBlockchainActivity.this, false);
-                                        BRPeerManager.getInstance().rescan();
+                                        BRPeerManager.startFullSync(SyncBlockchainActivity.this);
                                         BRAnimator.startBreadActivity(SyncBlockchainActivity.this, false);
                                         AnalyticsManager.logCustomEvent(BWConstants._20200112_DSR);
                                     }
