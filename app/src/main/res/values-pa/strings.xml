@@ -382,4 +382,9 @@
     <string name="trusted_node_entry_description_1">ਵਧੇਰੇ ਇਕਸਾਰ ਅਤੇ ਤੇਜ਼ ਸਮਕਾਲੀਕਰਣ</string>
     <string name="export_transactions_title_0">ਆਪਣੀ ਲੈਣ-ਦੇਣ ਨਿਰਯਾਤ ਕਰੋ</string>
     <string name="export_transactions_description_1">ਉਹਨਾਂ ਨੂੰ CSV ਜਾਂ PDF ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ</string>
+    <string name="filter_mode_label">ਫਿਲਟਰ ਮੋਡ:</string>
+    <string name="filter_mode_description">ਕੰਪੈਕਟ ਫਿਲਟਰ ਮਲਟੀ-ਕੋਰ ਅਤੇ ਉੱਚ ਮੈਮੋਰੀ ਵਰਤੋਂ ਦਾ ਲਾਭ ਲੈਂਦੇ ਹਨ, Bloom ਪੁਰਾਣਾ ਮੋਡ ਹੈ</string>
+    <string name="filter_mode_compact">ਕੰਪੈਕਟ</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">ਸਿੰਕ ਹੋ ਰਿਹਾ ਹੈ: %1$s</string>
 </resources>

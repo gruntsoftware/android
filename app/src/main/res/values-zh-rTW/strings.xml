@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">更穩定且更快的同步速度</string>
     <string name="export_transactions_title_0">匯出您的交易</string>
     <string name="export_transactions_description_1">取得 CSV 或 PDF 格式</string>
+    <string name="filter_mode_label">篩選模式：</string>
+    <string name="filter_mode_description">精簡篩選會利用多核心和高記憶體使用量，Bloom 是舊版模式</string>
+    <string name="filter_mode_compact">精簡</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">同步中：%1$s</string>
 </resources>

@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">Mer konsekvent och snabbare synkronisering</string>
     <string name="export_transactions_title_0">Exportera dina transaktioner</string>
     <string name="export_transactions_description_1">Få dem i CSV eller PDF</string>
+    <string name="filter_mode_label">Filterläge:</string>
+    <string name="filter_mode_description">Compact-filter utnyttjar multi-cores och högre minnesanvändning, Bloom är det äldre läget</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Synkroniserar: %1$s</string>
 </resources>

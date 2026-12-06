@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">より安定した高速同期</string>
     <string name="export_transactions_title_0">トランザクションをエクスポート</string>
     <string name="export_transactions_description_1">CSVまたはPDF形式で取得</string>
+    <string name="filter_mode_label">フィルターモード:</string>
+    <string name="filter_mode_description">コンパクトフィルターはマルチコアと高いメモリ使用量を活用し、Bloomはレガシーモードです</string>
+    <string name="filter_mode_compact">コンパクト</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">同期中: %1$s</string>
 </resources>

@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">Sincronização mais consistente e rápida</string>
     <string name="export_transactions_title_0">Exporte suas Transações</string>
     <string name="export_transactions_description_1">Obtenha em CSV ou PDF</string>
+    <string name="filter_mode_label">Modo de filtro:</string>
+    <string name="filter_mode_description">Filtros compactos aproveitam múltiplos núcleos e alto uso de memória, Bloom é o modo legado</string>
+    <string name="filter_mode_compact">Compacto</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Sincronizando: %1$s</string>
 </resources>

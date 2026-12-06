@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">ซิงค์ที่สม่ำเสมอและเร็วขึ้น</string>
     <string name="export_transactions_title_0">ส่งออกธุรกรรมของคุณ</string>
     <string name="export_transactions_description_1">ดาวน์โหลดในรูปแบบ CSV หรือ PDF</string>
+    <string name="filter_mode_label">โหมดตัวกรอง:</string>
+    <string name="filter_mode_description">ตัวกรอง Compact ใช้ประโยชน์จากหลายแกนและการใช้หน่วยความจำสูง Bloom เป็นโหมดเดิม</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">กำลังซิงค์: %1$s</string>
 </resources>

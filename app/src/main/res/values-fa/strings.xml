@@ -374,4 +374,9 @@
     <string name="trusted_node_entry_description_1">همگام‌سازی سریع‌تر و پایدارتر</string>
     <string name="export_transactions_title_0">صادر کردن تراکنش‌های شما</string>
     <string name="export_transactions_description_1">آن‌ها را به صورت CSV یا PDF دریافت کنید</string>
+    <string name="filter_mode_label">حالت فیلتر:</string>
+    <string name="filter_mode_description">فیلترهای فشرده از چند هسته و حافظه زیاد استفاده می‌کنند، Bloom حالت قدیمی است</string>
+    <string name="filter_mode_compact">فشرده</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">هم‌زمان‌سازی: %1$s</string>
 </resources>
