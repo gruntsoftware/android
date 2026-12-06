@@ -40,4 +40,7 @@ sealed class SettingsEvent {
         val enableTrustedNode: Boolean = false,
     ) : SettingsEvent()
     data class OnFeeTypeChange(val feeType: String) : SettingsEvent()
+
+    // true: compact block filters (BIP157/158), false: bloom filters (BIP37)
+    data class OnFilterModeToggle(val usingCompactFilters: Boolean) : SettingsEvent()
 }

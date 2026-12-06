@@ -52,6 +52,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.brainwallet.R
+import com.brainwallet.ui.screens.settings.settingsrows.filterModeNameRes
 import com.brainwallet.appreview.InAppReviewService
 import com.brainwallet.presenter.entities.TxItem
 import com.brainwallet.tools.manager.AnalyticsManager
@@ -292,7 +293,10 @@ fun BalanceBentoScreen(
                     modifier = Modifier.align(Alignment.End)
                         .alpha(if (state.brainwalletIsSyncing) 1f else 0f)
                         .blurWhen(!mainState.isInternetReachable),
-                    text = state.topMessage,
+                    text = stringResource(
+                        R.string.syncing_with_mode,
+                        stringResource(filterModeNameRes(state.usingCompactFilters))
+                    ),
                     style = TextStyle(
                         fontFamily = IBMPlexSans,
                         fontWeight = FontWeight.Normal,

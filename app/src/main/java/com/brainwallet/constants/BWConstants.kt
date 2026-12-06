@@ -146,6 +146,7 @@ object BWConstants {
     const val _20200217_DU: String = "did_unlock"
     const val AF_EVENT_E20261115A: String = "E20261115A"
     const val _20250517_WCINFO: String = "wallet_callback_info"
+    const val _20261206_DCFM: String = "did_change_filter_mode"
 
     /**
      * Analytics keys
@@ -154,6 +155,7 @@ object BWConstants {
     const val SUCCESS_TIME: String = "success_time"
     const val FAILURE_TIME: String = "failure_time"
     const val ERROR: String = "error"
+    const val IS_COMPACT_FILTER_MODE: String = "is_compact_filter_mode"
 
     /**
      * False Positive rate keys

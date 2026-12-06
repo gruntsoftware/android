@@ -159,6 +159,7 @@ fun HomeSettingDrawerSheet(
                     trustedNodePort = state.trustedNodePort,
                     trustedNodeEntitled = state.trustedNodeEntitled,
                     trustedPeerEnabled = state.userPrefersTrustedNode,
+                    usingCompactFilters = state.usingCompactFilters,
                     onEvent = {
                         viewModel.onEvent(it)
                     }
