@@ -9,7 +9,7 @@ data class BalanceBentoState(
     val darkMode: Boolean = true,
     val fiatCode: String = "USD",
     val symbol: String = "$",
-    val topMessage: String = "Syncing...",
+    val usingCompactFilters: Boolean = true,
     val lastTimeStamp: String = "",
     val syncProgress: Float = 0.5f,
     val currentBlockHeight: Int = 0,

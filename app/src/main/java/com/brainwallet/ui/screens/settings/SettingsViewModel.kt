@@ -3,6 +3,7 @@ package com.brainwallet.ui.screens.settings
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.core.os.bundleOf
 import androidx.lifecycle.viewModelScope
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.model.Language
@@ -10,6 +11,8 @@ import com.brainwallet.data.model.toFeeOptions
 import com.brainwallet.data.repository.LtcRepository
 import com.brainwallet.data.repository.SettingRepository
 import com.brainwallet.domain.LanguageSwitcherUseCase
+import com.brainwallet.constants.BWConstants
+import com.brainwallet.tools.manager.AnalyticsManager
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.FeeManager
 import com.brainwallet.tools.security.BRKeyStore
@@ -96,6 +99,14 @@ class SettingsViewModel(
         }
         loadTrustedNode()
         loadTrustedNodeEntitlement()
+        loadFilterMode()
+    }
+
+    private fun loadFilterMode() {
+        viewModelScope.launch(ioDispatcher) {
+            val usingCompactFilters = runCatching { BRSharedPrefs.getUsingCompactFilters(app) }.getOrDefault(true)
+            _state.update { it.copy(usingCompactFilters = usingCompactFilters) }
+        }
     }
 
     /**
@@ -247,6 +258,21 @@ class SettingsViewModel(
                     //    restarts the sync against it (or stays on mainnet until an address
                     //    is entered, which triggers updateFixedPeer() again).
                     runCatching { BRPeerManager.getInstance().updateFixedPeer(app) }
+                }
+            }
+
+            is SettingsEvent.OnFilterModeToggle -> {
+                _state.update { it.copy(usingCompactFilters = event.usingCompactFilters) }
+                viewModelScope.launch(ioDispatcher) {
+                    BRSharedPrefs.putUsingCompactFilters(app, event.usingCompactFilters)
+                    runCatching {
+                        AnalyticsManager.logCustomEventWithParams(
+                            BWConstants._20261206_DCFM,
+                            bundleOf(BWConstants.IS_COMPACT_FILTER_MODE to event.usingCompactFilters)
+                        )
+                    }
+                    // re-applies the mode; core swaps the peers that don't fit it
+                    runCatching { BRPeerManager.getInstance().wrapConnectV2() }
                 }
             }
 

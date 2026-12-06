@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -55,6 +56,7 @@ fun LitecoinBlockchainDetail(
     // surfaced through SettingsState#userPrefersTrustedNode. Defaults to false when nothing
     // has been stored, so the toggle below always renders the user's last choice on show.
     trustedPeerEnabled: Boolean,
+    usingCompactFilters: Boolean,
     onEvent: (SettingsEvent) -> Unit,
 ) {
     // / Layout values
@@ -190,6 +192,14 @@ fun LitecoinBlockchainDetail(
 
             HorizontalDivider(color = DesignTheme.colors.content)
 
+            FilterModeRow(
+                modifier = Modifier.padding(vertical = sectionVerticalPadding.dp),
+                usingCompactFilters = usingCompactFilters,
+                onToggle = { onEvent.invoke(SettingsEvent.OnFilterModeToggle(it)) }
+            )
+
+            HorizontalDivider(color = DesignTheme.colors.content)
+
             NetworkFeeSelector(
                 selectedCurrency = selectedCurrency,
                 feeOptions = feeOptions,
@@ -208,6 +218,63 @@ fun LitecoinBlockchainDetail(
         )
     }
 }
+
+@Composable
+private fun FilterModeRow(
+    usingCompactFilters: Boolean,
+    modifier: Modifier = Modifier,
+    onToggle: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1.2f)) {
+            Text(
+                modifier = Modifier.padding(bottom = 4.dp),
+                text = stringResource(R.string.filter_mode_label),
+                style = TextStyle(
+                    fontFamily = IBMPlexSans,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 16.sp
+                ),
+                maxLines = 1
+            )
+            Text(
+                text = stringResource(R.string.filter_mode_description),
+                style = TextStyle(
+                    fontFamily = IBMPlexSans,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 14.sp
+                ),
+                maxLines = 3
+            )
+        }
+        Column(
+            modifier = Modifier.weight(.6f),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                modifier = Modifier.padding(bottom = 4.dp),
+                text = stringResource(filterModeNameRes(usingCompactFilters)),
+                style = TextStyle(
+                    fontFamily = IBMPlexSans,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp
+                ),
+                maxLines = 1
+            )
+            Switch(
+                modifier = Modifier.testTag("filterModeSwitch"),
+                checked = usingCompactFilters,
+                onCheckedChange = onToggle
+            )
+        }
+    }
+}
+
+fun filterModeNameRes(usingCompactFilters: Boolean): Int =
+    if (usingCompactFilters) R.string.filter_mode_compact else R.string.filter_mode_bloom
 
 private fun formatTrustedNodeLabel(host: String?, port: String?): String? =
     host?.let { TrustedNode.withPort(it, port?.toIntOrNull() ?: 0) }

@@ -29,5 +29,6 @@ data class SettingsState(
     val trustedNodeAddress: String? = null,
     val trustedNodePort: String? = null,
     val trustedNodeEntitled: Boolean = false,
-    val userPrefersTrustedNode: Boolean = false
+    val userPrefersTrustedNode: Boolean = false,
+    val usingCompactFilters: Boolean = true
 )

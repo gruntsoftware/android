@@ -79,6 +79,7 @@ object BWConstants {
     const val PREFS_NAME: String = "MyPrefsFile"
     const val RECEIVE_ADDRESS: String = "receive_address"
     const val START_HEIGHT: String = "startHeight"
+    const val USING_COMPACT_FILTERS: String = "usingCompactFilters"
     const val LAST_BLOCK_HEIGHT: String = "lastBlockHeight"
     const val LTC_STATS_BLOCK_HEIGHT: String = "ltcStatsBlockHeight"
     const val LTC_STATS_MEMPOOL_TRANSACTIONS: String = "ltcStatsMempoolTransactions"
@@ -145,6 +146,7 @@ object BWConstants {
     const val _20200217_DU: String = "did_unlock"
     const val AF_EVENT_E20261115A: String = "E20261115A"
     const val _20250517_WCINFO: String = "wallet_callback_info"
+    const val _20261206_DCFM: String = "did_change_filter_mode"
 
     /**
      * Analytics keys
@@ -153,6 +155,7 @@ object BWConstants {
     const val SUCCESS_TIME: String = "success_time"
     const val FAILURE_TIME: String = "failure_time"
     const val ERROR: String = "error"
+    const val IS_COMPACT_FILTER_MODE: String = "is_compact_filter_mode"
 
     /**
      * False Positive rate keys
