@@ -448,4 +448,12 @@ class BRPeerManagerTest {
             unmockkStatic(BRSharedPrefs::class, MerkleBlockDataSource::class)
         }
     }
+
+    @Test
+    fun `loadPeerFilters checks the peer manager exists before applying the mode or fetching peers`() {
+        // isCreated() is native and throws UnsatisfiedLinkError here; it must be the first call
+        val error = runCatching { BRPeerManager.getInstance().loadPeerFilters() }.exceptionOrNull()
+
+        assertTrue(error is UnsatisfiedLinkError && error.message.orEmpty().contains("isCreated"))
+    }
 }

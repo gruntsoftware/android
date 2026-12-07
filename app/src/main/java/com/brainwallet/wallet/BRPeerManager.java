@@ -315,6 +315,8 @@ public final class BRPeerManager {
      * Applies the filter mode preference, hands core the nodes API peers that mode uses, then connects.
      */
     public void loadPeerFilters() {
+        // before create() the mode reads as bloom, so an early call would fetch peers core can't use
+        if (!isCreated()) return;
         applyFilterModePreference();
         int mode = getFilterMode();
         boolean useApiPeers = featureSelectedPeersEnabled();
