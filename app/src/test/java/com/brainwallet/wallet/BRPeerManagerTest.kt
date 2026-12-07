@@ -41,7 +41,7 @@ import kotlin.test.assertTrue
  *
  * Also covers the singleton/synchronization shape of [BRPeerManager] itself, added as a
  * regression guard for Crashlytics issue `85c581edcdb39b941df627e7b1324a71`: a FORTIFY
- * `pthread_mutex_lock called on a destroyed mutex` SIGABRT caused by `connect()` and
+ * `pthread_mutex_lock called on a destroyed mutex` SIGABRT caused by `connectToPeers()` and
  * `peerManagerFreeEverything()` racing each other on the shared native peer manager with no
  * synchronization. The native methods themselves can't be invoked from a plain JVM unit test
  * (no native library is loaded here - calling one throws `UnsatisfiedLinkError`), so these
@@ -54,7 +54,7 @@ class BRPeerManagerTest {
     // Native methods that read/write the shared native BRPeerManager* and must stay
     // non-static + synchronized so getInstance()'s monitor serializes every caller.
     private val nativePeerManagerMethods = listOf(
-        "getCurrentPeerName", "create", "connect", "putPeer", "createPeerArrayWithCount",
+        "getCurrentPeerName", "create", "connectToPeers", "putPeer", "createPeerArrayWithCount",
         "putBlock", "createBlockArrayWithCount", "syncProgress", "getCurrentBlockHeight",
         "getRelayCount", "setFixedPeer", "setApiPeers", "setCompactFilterApiPeers", "setFilterMode",
         "getFilterMode", "getEstimatedBlockHeight", "isCreated", "isConnected",
@@ -202,7 +202,7 @@ class BRPeerManagerTest {
     //    BRWalletManager.initWallet() -> pm.create(...) -> pm.updateFixedPeer(ctx), and
     //    updateFixedPeer() resolves the peer to pin the SPV sync to from the user's
     //    peer-sync-mode preference + trusted node in the Keystore. These cover that
-    //    resolution directly; the setFixedPeer()/connect() calls it feeds are native and
+    //    resolution directly; the setFixedPeer()/connectToPeers() calls it feeds are native and
     //    can't run in a plain JVM unit test (UnsatisfiedLinkError). ─────────────────────
 
     /** Stubs the three Keystore reads [BRPeerManager.resolveTrustedFixedPeer] makes. */
@@ -289,7 +289,7 @@ class BRPeerManagerTest {
         // Covers the peer-sync-mode toggle in both directions: switching to the trusted peer
         // (or to Litecoin mainnet) must stop the running sync, re-fetch the fixed peer from
         // the Keystore, then restart. stopSyncing() is the explicit "stop"; the restart is
-        // setFixedPeer()/connect() (native - they throw UnsatisfiedLinkError here, so the
+        // setFixedPeer()/connectToPeers() (native - they throw UnsatisfiedLinkError here, so the
         // call is wrapped and we assert the stop + re-resolve that precede them).
         val ctx = mockk<Context>(relaxed = true)
         val syncThreadManager = mockk<SyncThreadManager>(relaxed = true)
