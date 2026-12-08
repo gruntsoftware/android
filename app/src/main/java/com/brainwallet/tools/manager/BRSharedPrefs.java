@@ -20,6 +20,7 @@ import timber.log.Timber;
 public class BRSharedPrefs {
     public static final String SEND_TRANSACTION_COUNT = "send_transaction_count";
     public static final String IN_APP_REVIEW_DONE = "in_app_review_done";
+    public static final String LAST_PROMPTED_STORE_VERSION_CODE = "last_prompted_store_version_code";
     public static final String PREFERRED_FPRATE = "preferredFalsePositiveRate";
 
 
@@ -389,6 +390,17 @@ public class BRSharedPrefs {
     public static void inAppReviewDone(Context context) {
         context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE)
                 .edit().putBoolean(IN_APP_REVIEW_DONE, true).apply();
+    }
+
+    // Play Store version code the user was last told about, 0 if none
+    public static int getLastPromptedStoreVersionCode(Context context) {
+        return context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE)
+                .getInt(LAST_PROMPTED_STORE_VERSION_CODE, 0);
+    }
+
+    public static void putLastPromptedStoreVersionCode(Context context, int versionCode) {
+        context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE)
+                .edit().putInt(LAST_PROMPTED_STORE_VERSION_CODE, versionCode).apply();
     }
 
     public static float getFalsePositivesRate(Context context) {

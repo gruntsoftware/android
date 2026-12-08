@@ -210,6 +210,7 @@ dependencies {
     implementation(libs.bundles.google.play.asset.delivery)
     implementation(libs.bundles.google.play.feature.delivery)
     implementation(libs.bundles.google.play.review)
+    implementation(libs.google.play.app.update)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(platform(grunt.koin.bom))
