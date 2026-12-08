@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Loaf 已升级到使用 6 位 PIN。点击此处升级。</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">升级 PIN</string>
+    <string name="AppUpdate.title">有可用更新！</string>
+    <string name="AppUpdate.message">Google Play 上已推出新版 Brainwallet，带来新功能和问题修复。</string>
+    <string name="AppUpdate.update">更新</string>
+    <string name="AppUpdate.later">稍后</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">已复制到剪贴板。</string>
     <!-- Share via email button label -->

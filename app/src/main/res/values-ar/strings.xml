@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">تم رفض المعاملة</string>
     <string name="Prompts.UpgradePin.body">تمت ترقية Brainwallet لاستخدام رقم التعريف الشخصي المكون من 6 أرقام. انقر هنا للترقية.</string>
     <string name="Prompts.UpgradePin.title">ترقية رقم التعريف الشخصي</string>
+    <string name="AppUpdate.title">يتوفر تحديث!</string>
+    <string name="AppUpdate.message">يتوفر إصدار جديد من Brainwallet على Google Play مع ميزات وإصلاحات جديدة.</string>
+    <string name="AppUpdate.update">تحديث</string>
+    <string name="AppUpdate.later">لاحقًا</string>
     <string name="Receive.copied">تم النسخ إلى الحافظة.</string>
     <string name="Receive.emailButton">بريد إلكتروني</string>
     <string name="Receive.share">يشارك</string>

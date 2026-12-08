@@ -76,6 +76,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet has upgraded to using a 6-digit PIN. Tap here to upgrade.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Upgrade PIN</string>
+    <string name="AppUpdate.title">Update available!</string>
+    <string name="AppUpdate.message">A new version of Brainwallet is on Google Play with new features and fixes.</string>
+    <string name="AppUpdate.update">Update</string>
+    <string name="AppUpdate.later">Later</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Copied to clipboard.</string>
     <!-- Share via email button label -->

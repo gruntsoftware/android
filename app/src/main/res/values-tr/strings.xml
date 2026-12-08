@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet, 6 basamaklı bir PIN kullanarak yükseltildi. Yükseltmek için buraya dokunun.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN\'i yükselt</string>
+    <string name="AppUpdate.title">Güncelleme mevcut!</string>
+    <string name="AppUpdate.message">Brainwallet\'in yeni özellikler ve düzeltmeler içeren yeni sürümü Google Play\'de.</string>
+    <string name="AppUpdate.update">Güncelle</string>
+    <string name="AppUpdate.later">Daha sonra</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Panoya kopyalandı.</string>
     <!-- Share via email button label -->

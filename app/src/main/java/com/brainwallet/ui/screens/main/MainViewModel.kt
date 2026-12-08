@@ -91,6 +91,7 @@ class MainViewModel(
     val seedWords: ImmutableList<String> = walletManager.getSeedWords()
 
     init {
+        checkAppVersion(app, versionCodeProvider.getVersionCode())
 
         // ──────── Collecting Reachability Updates ────────
         viewModelScope.launch {

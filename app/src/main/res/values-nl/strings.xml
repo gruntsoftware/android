@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">Transactie afgewezen</string>
     <string name="Prompts.UpgradePin.body">Brainwallet is bijgewerkt naar een 6-cijferige PIN. Tik hier om bij te werken.</string>
     <string name="Prompts.UpgradePin.title">PIN bijwerken</string>
+    <string name="AppUpdate.title">Update beschikbaar!</string>
+    <string name="AppUpdate.message">Er staat een nieuwe versie van Brainwallet op Google Play, met nieuwe functies en verbeteringen.</string>
+    <string name="AppUpdate.update">Bijwerken</string>
+    <string name="AppUpdate.later">Later</string>
     <string name="Receive.copied">Gekopieerd naar klembord.</string>
     <string name="Receive.emailButton">E-mail</string>
     <string name="Receive.share">Delen</string>

@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">Transação Rejeitada</string>
     <string name="Prompts.UpgradePin.body">Brainwallet foi atualizado para usar um PIN de 6 dígitos. Toque aqui para atualizar.</string>
     <string name="Prompts.UpgradePin.title">Atualizar PIN</string>
+    <string name="AppUpdate.title">Atualização disponível!</string>
+    <string name="AppUpdate.message">Uma nova versão do Brainwallet está no Google Play com novos recursos e correções.</string>
+    <string name="AppUpdate.update">Atualizar</string>
+    <string name="AppUpdate.later">Mais tarde</string>
     <string name="Receive.copied">Copiado para a área de transferência.</string>
     <string name="Receive.emailButton">Email</string>
     <string name="Receive.share">Compartilhar</string>

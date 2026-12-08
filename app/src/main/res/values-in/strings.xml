@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet has upgraded to using a pin 6 angka. Tap here to upgrade. Brainwallet telah ditingkatkan untuk menggunakan pin 6 angka. Ketuk di sini untuk meningkatkan.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Tingkatkan PIN</string>
+    <string name="AppUpdate.title">Pembaruan tersedia!</string>
+    <string name="AppUpdate.message">Versi baru Brainwallet tersedia di Google Play dengan fitur dan perbaikan baru.</string>
+    <string name="AppUpdate.update">Perbarui</string>
+    <string name="AppUpdate.later">Nanti</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Disalin ke papan klip.</string>
     <!-- Share via email button label -->

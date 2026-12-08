@@ -143,7 +143,15 @@ fun MainScreen(
     val appSetting by viewModel.appSetting.collectAsStateWithLifecycle()
     val isDarkMode = appSetting.isDarkMode
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val shouldEncourageUpgrade by viewModel.shouldEncourageUpgrade.collectAsStateWithLifecycle()
     val showTransactionDetail = state.showTransactionDetail
+
+    if (shouldEncourageUpgrade) {
+        UpdateAvailableDialog(
+            onUpdate = { viewModel.openPlayStoreListing(context) },
+            onLater = { viewModel.dismissUpgradePrompt() },
+        )
+    }
     val noTxItemsPresent = state.transactionItems.isEmpty()
 
     // / Splash setup vars
