@@ -179,10 +179,6 @@
     <string name="ManageWallet.balance">残高</string>
     <string name="show_seed_label">見せる</string>
     <string name="settings_show_seed">私のシードフレーズを表示</string>
-    <string name="sync_preferences">同期設定: %1$s 誤検知</string>
-    <string name="radio_low_privacy">低プライバシー (~19 分)</string>
-    <string name="radio_semi_private">セミプライベート（～42分）</string>
-    <string name="radio_anonymous">匿名 (~77 分)</string>
     <string name="ConfirmationAllFees.Label">料金:</string>
     <string name="ok">わかりました</string>
     <string name="back">戻る</string>

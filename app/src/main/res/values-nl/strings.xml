@@ -91,10 +91,6 @@
     <string name="ManageWallet.balance">Saldo</string>
     <string name="show_seed_label">Weergeven</string>
     <string name="settings_show_seed">Mijn zaadzin weergeven</string>
-    <string name="sync_preferences">Sync-voorkeur: %1$s valse positieven</string>
-    <string name="radio_low_privacy">Lage privacy (~45 minuten)</string>
-    <string name="radio_semi_private">Semi-privé (~60 minuten)</string>
-    <string name="radio_anonymous">Anoniem (~77 minuten)</string>
     <string name="ConfirmationAllFees.Label">Kosten:</string>
     <string name="ok">Ok</string>
     <string name="back">Terug</string>

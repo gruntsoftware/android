@@ -91,10 +91,6 @@
     <string name="ManageWallet.balance">Saldo</string>
     <string name="show_seed_label">Mostrar</string>
     <string name="settings_show_seed">Mostrar minha frase de recuperação</string>
-    <string name="sync_preferences">Sincronizar Preferência: %1$s falsos positivos</string>
-    <string name="radio_low_privacy">Privacidade baixa (~45 minutos)</string>
-    <string name="radio_semi_private">Semi-privado (~60 minutos)</string>
-    <string name="radio_anonymous">Anônimo (~77 minutos)</string>
     <string name="ConfirmationAllFees.Label">Taxas:</string>
     <string name="ok">Ok</string>
     <string name="back">Voltar</string>

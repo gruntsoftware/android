@@ -15,8 +15,7 @@ extern BRPeerManager *_peerManager;
 JNIEXPORT void JNICALL
 Java_com_brainwallet_wallet_BRPeerManager_create(JNIEnv *env, jobject thiz,
                                                  int earliestKeyTime,
-                                                 int blocksCount, int peersCount,
-                                                 double fpRate);
+                                                 int blocksCount, int peersCount);
 
 JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_connectToPeers(JNIEnv *env, jobject thiz);
 

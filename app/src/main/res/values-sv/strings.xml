@@ -91,10 +91,6 @@
     <string name="ManageWallet.balance">Balans</string>
     <string name="show_seed_label">Visa</string>
     <string name="settings_show_seed">Visa min fröfras</string>
-    <string name="sync_preferences">Synkroniseringsinställning: %1$s falska positiva</string>
-    <string name="radio_low_privacy">Låg integritet (~45 minuter)</string>
-    <string name="radio_semi_private">Halvprivat (~60 minuter)</string>
-    <string name="radio_anonymous">Anonym (~77 minuter)</string>
     <string name="ConfirmationAllFees.Label">Avgifter:</string>
     <string name="ok">Ok</string>
     <string name="back">Tillbaka</string>

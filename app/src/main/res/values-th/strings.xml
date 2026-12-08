@@ -91,10 +91,6 @@
     <string name="ManageWallet.balance">ยอดคงเหลือ</string>
     <string name="show_seed_label">แสดง</string>
     <string name="settings_show_seed">แสดง Seed Phrase ของฉัน</string>
-    <string name="sync_preferences">การตั้งค่าการซิงค์: %1$s false positives</string>
-    <string name="radio_low_privacy">ความเป็นส่วนตัวต่ำ (~45 นาที)</string>
-    <string name="radio_semi_private">กึ่งส่วนตัว (~60 นาที)</string>
-    <string name="radio_anonymous">ไม่เปิดเผยตัวตน (~77 นาที)</string>
     <string name="ConfirmationAllFees.Label">ค่าธรรมเนียม:</string>
     <string name="ok">ตกลง</string>
     <string name="back">กลับ</string>

@@ -157,13 +157,6 @@ object BWConstants {
     const val ERROR: String = "error"
     const val IS_COMPACT_FILTER_MODE: String = "is_compact_filter_mode"
 
-    /**
-     * False Positive rate keys
-     */
-    const val FALSE_POS_RATE_LOW_PRIVACY: Float = 0.00005f
-    const val FALSE_POS_RATE_SEMI_PRIVACY: Float = 0.00008f
-    const val FALSE_POS_RATE_ANONYMOUS: Float = 0.0005f
-
     @Retention(AnnotationRetention.SOURCE)
     annotation class Event
     const val ON_QR_CODE_RESULT: String = "on_qr_code_result"

@@ -176,23 +176,6 @@ class BWConstantsTests {
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-    // False positive filter rates
-    // ─────────────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `validate false positive rates are in ascending order`() {
-        assertTrue(BWConstants.FALSE_POS_RATE_LOW_PRIVACY < BWConstants.FALSE_POS_RATE_SEMI_PRIVACY)
-        assertTrue(BWConstants.FALSE_POS_RATE_SEMI_PRIVACY < BWConstants.FALSE_POS_RATE_ANONYMOUS)
-    }
-
-    @Test
-    fun `validate false positive rate values`() {
-        assertEquals(0.00005f, BWConstants.FALSE_POS_RATE_LOW_PRIVACY)
-        assertEquals(0.00008f, BWConstants.FALSE_POS_RATE_SEMI_PRIVACY)
-        assertEquals(0.0005f, BWConstants.FALSE_POS_RATE_ANONYMOUS)
-    }
-
-    // ─────────────────────────────────────────────────────────────────────────
     // Native lib
     // ─────────────────────────────────────────────────────────────────────────
 
