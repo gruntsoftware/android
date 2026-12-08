@@ -433,7 +433,7 @@ public final class BRPeerManager {
     // All native methods below are instance methods on this singleton, marked synchronized
     public native synchronized String getCurrentPeerName();
 
-    public native synchronized void create(int earliestKeyTime, int blockCount, int peerCount, double fpRate);
+    public native synchronized void create(int earliestKeyTime, int blockCount, int peerCount);
 
     public native synchronized void connectToPeers();
 

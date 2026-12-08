@@ -127,25 +127,6 @@ class BWConstantsTest {
         assertEquals(RoundingMode.HALF_EVEN, BWConstants.ROUNDING_MODE)
     }
 
-    // ── false positive rates ───────────────────────────────────────────────
-
-    @Test
-    fun `FALSE_POS_RATE_LOW_PRIVACY is less than SEMI_PRIVACY`() {
-        assertTrue(BWConstants.FALSE_POS_RATE_LOW_PRIVACY < BWConstants.FALSE_POS_RATE_SEMI_PRIVACY)
-    }
-
-    @Test
-    fun `FALSE_POS_RATE_SEMI_PRIVACY is less than ANONYMOUS`() {
-        assertTrue(BWConstants.FALSE_POS_RATE_SEMI_PRIVACY < BWConstants.FALSE_POS_RATE_ANONYMOUS)
-    }
-
-    @Test
-    fun `all false positive rates are positive`() {
-        assertTrue(BWConstants.FALSE_POS_RATE_LOW_PRIVACY > 0f)
-        assertTrue(BWConstants.FALSE_POS_RATE_SEMI_PRIVACY > 0f)
-        assertTrue(BWConstants.FALSE_POS_RATE_ANONYMOUS > 0f)
-    }
-
     // ── request codes are distinct ─────────────────────────────────────────
 
     @Test

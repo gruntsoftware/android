@@ -181,10 +181,6 @@
     <!-- donation dialog -->
     <string name="show_seed_label">Pokaż</string>
     <string name="settings_show_seed">Pokaż moje nasiona</string>
-    <string name="sync_preferences">Preferencje synchronizacji: %1$s fałszywe alarmy</string>
-    <string name="radio_low_privacy">Niski poziom prywatności (~45 minut)</string>
-    <string name="radio_semi_private">Półprywatnie (~60 minut)</string>
-    <string name="radio_anonymous">Anonimowy (~77 minut)</string>
     <string name="ConfirmationAllFees.Label">Opłaty:</string>
     <string name="ok">Ok</string>
     <!-- New Strings -->

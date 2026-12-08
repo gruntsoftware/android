@@ -179,10 +179,6 @@
     <!-- donation dialog -->
     <string name="show_seed_label">نمایش</string>
     <string name="settings_show_seed">نمایش عبارت بازیابی من</string>
-    <string name="sync_preferences">ترجیح همگام‌سازی: %1$s مثبت‌های کاذب</string>
-    <string name="radio_low_privacy">حریم خصوصی کم (حدود ۴۵ دقیقه)</string>
-    <string name="radio_semi_private">نیمه خصوصی (~۶۰ دقیقه)</string>
-    <string name="radio_anonymous">ناشناس (~77 دقیقه)</string>
     <string name="ConfirmationAllFees.Label">هزینه‌ها:</string>
     <string name="ok">باشه</string>
     <!-- New Strings -->
