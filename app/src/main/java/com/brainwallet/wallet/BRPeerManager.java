@@ -438,7 +438,7 @@ public final class BRPeerManager {
     // on an already-destroyed mutex (FORTIFY abort, Crashlytics issue 85c581edcdb39b941df627e7b1324a71).
     public native synchronized String getCurrentPeerName();
 
-    public native synchronized void create(int earliestKeyTime, int blockCount, int peerCount, double fpRate);
+    public native synchronized void create(int earliestKeyTime, int blockCount, int peerCount);
 
     public native synchronized void connect();
 

@@ -91,10 +91,6 @@
     <string name="ManageWallet.balance">संतुलन</string>
     <string name="show_seed_label">दिखाओ</string>
     <string name="settings_show_seed">मेरा बीज वाक्यांश दिखाएँ</string>
-    <string name="sync_preferences">सिंक प्राथमिकता: %1$s गलत सकारात्मकता</string>
-    <string name="radio_low_privacy">कम गोपनीयता (~45 मिनट)</string>
-    <string name="radio_semi_private">अर्ध-निजी (~60 मिनट)</string>
-    <string name="radio_anonymous">अनाम (~77 मिनट)</string>
     <string name="ConfirmationAllFees.Label">शुल्क:</string>
     <string name="ok">ठीक है</string>
     <string name="back">पीछे</string>

@@ -1,6 +1,7 @@
 
 #include "PeerManager.h"
 #include "BRPeer.h"
+#include "BRBloomFilter.h"
 #include "BRBIP39Mnemonic.h"
 #include "BRInt.h"
 #include <android/log.h>
@@ -247,8 +248,7 @@ JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_rescan(JNIEnv *
 JNIEXPORT void JNICALL
 Java_com_brainwallet_wallet_BRPeerManager_create(JNIEnv *env, jobject thiz,
                                                  int earliestKeyTime,
-                                                 int blocksCount, int peersCount,
-                                                 double fpRate) {
+                                                 int blocksCount, int peersCount) {
     __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ",
                         "create| blocksCount: %d, peersCount: %d, earliestKeyTime: %d",
                         blocksCount, peersCount, earliestKeyTime);
@@ -281,7 +281,7 @@ Java_com_brainwallet_wallet_BRPeerManager_create(JNIEnv *env, jobject thiz,
                             earliestKeyTime);
         _peerManager = BRPeerManagerNew(&BR_CHAIN_PARAMS, _wallet, (uint32_t) earliestKeyTime, _blocks,
                                         (size_t) blocksCount,
-                                        _peers, (size_t) peersCount, (double) fpRate);
+                                        _peers, (size_t) peersCount, BLOOM_DEFAULT_FALSEPOSITIVE_RATE);
 
         BRPeerManagerSetCallbacks(_peerManager, NULL, syncStarted, syncStopped,
                                   txStatusUpdate,

@@ -91,10 +91,6 @@
     <string name="ManageWallet.balance">توازن</string>
     <string name="show_seed_label">يعرض</string>
     <string name="settings_show_seed">عرض عبارة البذور الخاصة بي</string>
-    <string name="sync_preferences">تفضيلات المزامنة: %1$s نتائج إيجابية كاذبة</string>
-    <string name="radio_low_privacy">خصوصية منخفضة (حوالي 45 دقيقة)</string>
-    <string name="radio_semi_private">شبه خاص (~60 دقيقة)</string>
-    <string name="radio_anonymous">مجهول (~ 77 دقيقة)</string>
     <string name="ConfirmationAllFees.Label">مصاريف:</string>
     <string name="ok">نعم</string>
     <string name="back">خلف</string>

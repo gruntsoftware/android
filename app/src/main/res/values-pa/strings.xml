@@ -185,10 +185,6 @@
     <!-- donation dialog -->
     <string name="show_seed_label">شو</string>
     <string name="settings_show_seed">میری سیڈ فریس دکھاؤ</string>
-    <string name="sync_preferences">ترجیح ہم آہنگی: %1$s غلط مثبتیاں</string>
-    <string name="radio_low_privacy">کم پرائیویسی (تقریباً 45 منٹ)</string>
-    <string name="radio_semi_private">نیم نجی (تقریباً 60 منٹ)</string>
-    <string name="radio_anonymous">گمنام (تقریباً 77 منٹ)</string>
     <string name="ConfirmationAllFees.Label">فیس:</string>
     <string name="ok">ٹھیک ہے۔</string>
     <!-- New Strings -->

@@ -25,7 +25,6 @@ import com.brainwallet.navigation.LegacyNavigation.startBrainwalletActivity
 import com.brainwallet.navigation.MainNavigationHost
 import com.brainwallet.navigation.Route
 import com.brainwallet.navigation.Route.UnLock
-import com.brainwallet.presenter.activities.settings.SyncBlockchainActivity
 import com.brainwallet.presenter.activities.util.BRActivity
 import com.brainwallet.tools.animation.BRAnimator
 import com.brainwallet.tools.animation.BRDialog
@@ -166,7 +165,12 @@ class BrainwalletActivity :
                 BRSharedPrefs.putShareData(this, !current)
             }
             SettingsViewModel.LEGACY_EFFECT_ON_SYNC -> {
-                startActivity(Intent(this, SyncBlockchainActivity::class.java))
+                if (!BRAnimator.isClickAllowed()) return
+                BRExecutor.getInstance().forLightWeightBackgroundTasks().execute {
+                    BRSharedPrefs.putAllowSpend(this, false)
+                    BRPeerManager.startFullSync(this)
+                    AnalyticsManager.logCustomEvent(BWConstants._20200112_DSR)
+                }
             }
             EFFECT_LEGACY_RECOVER_WALLET_AUTH -> {
                 PostAuth.getInstance().onRecoverWalletAuth(this@BrainwalletActivity, false)

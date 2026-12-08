@@ -179,10 +179,6 @@
     <string name="ManageWallet.balance">平衡</string>
     <string name="show_seed_label">展示</string>
     <string name="settings_show_seed">顯示我的助記詞</string>
-    <string name="sync_preferences">同步偏好：%1$s 誤報</string>
-    <string name="radio_low_privacy">低隱私（約 19 分鐘）</string>
-    <string name="radio_semi_private">半私人（約 42 分鐘）</string>
-    <string name="radio_anonymous">匿名（約 77 分鐘）</string>
     <string name="ConfirmationAllFees.Label">費用：</string>
     <string name="ok">好的</string>
     <string name="back">後退</string>
