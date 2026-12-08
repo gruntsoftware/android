@@ -53,7 +53,7 @@ class SettingsViewModelFilterModeTest {
         every { BRSharedPrefs.putUsingCompactFilters(any(), any()) } answers {
             storedUsingCompactFilters = secondArg()
         }
-        every { peerManager.wrapConnectV2() } just runs
+        every { peerManager.loadPeerFilters() } just runs
     }
 
     @After
@@ -92,7 +92,7 @@ class SettingsViewModelFilterModeTest {
 
         verifyOrder {
             BRSharedPrefs.putUsingCompactFilters(app, false)
-            peerManager.wrapConnectV2()
+            peerManager.loadPeerFilters()
         }
         assertFalse(storedUsingCompactFilters)
     }
@@ -108,7 +108,7 @@ class SettingsViewModelFilterModeTest {
         assertTrue(viewModel.state.value.usingCompactFilters)
         verifyOrder {
             BRSharedPrefs.putUsingCompactFilters(app, true)
-            peerManager.wrapConnectV2()
+            peerManager.loadPeerFilters()
         }
     }
 }

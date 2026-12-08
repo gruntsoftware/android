@@ -272,7 +272,7 @@ class SettingsViewModel(
                         )
                     }
                     // re-applies the mode; core swaps the peers that don't fit it
-                    runCatching { BRPeerManager.getInstance().wrapConnectV2() }
+                    runCatching { BRPeerManager.getInstance().loadPeerFilters() }
                 }
             }
 

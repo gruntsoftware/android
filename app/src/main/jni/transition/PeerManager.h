@@ -18,7 +18,7 @@ Java_com_brainwallet_wallet_BRPeerManager_create(JNIEnv *env, jobject thiz,
                                                  int blocksCount, int peersCount,
                                                  double fpRate);
 
-JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_connect(JNIEnv *env, jobject thiz);
+JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_connectToPeers(JNIEnv *env, jobject thiz);
 
 JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_rescan(JNIEnv *env, jobject thiz);
 

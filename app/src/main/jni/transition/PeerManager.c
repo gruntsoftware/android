@@ -301,9 +301,9 @@ Java_com_brainwallet_wallet_BRPeerManager_create(JNIEnv *env, jobject thiz,
                                  (jint) BRPeerManagerLastBlockHeight(_peerManager));
 }
 
-JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_connect(JNIEnv *env,
-                                                                         jobject thiz) {
-    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "connect");
+JNIEXPORT void JNICALL Java_com_brainwallet_wallet_BRPeerManager_connectToPeers(JNIEnv *env,
+                                                                                jobject thiz) {
+    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "connectToPeers");
     if (_peerManager) BRPeerManagerConnect(_peerManager);
 }
 

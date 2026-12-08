@@ -261,7 +261,7 @@ public final class BRPeerManager {
      *       with no address yet) hands {@code ""} to the native {@code setFixedPeer} - it
      *       disconnects, restores the full mainnet connection count and clears the peer
      *       array; a resolved trusted node is pinned as the single fixed peer;</li>
-     *   <li>{@code wrapConnectV2()} reconnects, which restarts the sync against the freshly
+     *   <li>{@code loadPeerFilters()} reconnects, which restarts the sync against the freshly
      *       rebuilt peer array (random mainnet peers, or the pinned trusted node).</li>
      * </ol>
      */
@@ -278,7 +278,7 @@ public final class BRPeerManager {
         } else {
             Timber.d("timber: updateFixedPeer: succeeded");
         }
-        wrapConnectV2();
+        loadPeerFilters();
     }
 
     public void networkChanged(boolean isOnline) {
@@ -286,7 +286,7 @@ public final class BRPeerManager {
             BRExecutor.getInstance().forLightWeightBackgroundTasks().execute(new Runnable() {
                 @Override
                 public void run() {
-                    wrapConnectV2();
+                    loadPeerFilters();
                 }
             });
     }
@@ -314,7 +314,9 @@ public final class BRPeerManager {
     /**
      * Applies the filter mode preference, hands core the nodes API peers that mode uses, then connects.
      */
-    public void wrapConnectV2() {
+    public void loadPeerFilters() {
+        // before create() the mode reads as bloom, so an early call would fetch peers core can't use
+        if (!isCreated()) return;
         applyFilterModePreference();
         int mode = getFilterMode();
         boolean useApiPeers = featureSelectedPeersEnabled();
@@ -323,7 +325,7 @@ public final class BRPeerManager {
         List<ApiPeer> compactFilterPeers = useApiPeers && usesCompactFilterApiPeers(mode)
                 ? fetchCompactFilterPeers() : Collections.<ApiPeer>emptyList();
         applyApiPeers(bloomPeers, compactFilterPeers);
-        connect();
+        connectToPeers();
     }
 
     private void applyFilterModePreference() {
@@ -428,19 +430,12 @@ public final class BRPeerManager {
         BRSharedPrefs.putLastBlockHeight(ctx, blockHeight);
     }
 
-    // All native methods below are instance methods on this singleton, marked synchronized:
-    // the JVM acquires this instance's monitor before entering native code and holds it until
-    // the native call returns. Since getInstance() always hands back the same object, this
-    // serializes every caller's access to the shared native BRPeerManager* - in particular it
-    // prevents connect() (which can spawn new native peer/DNS threads) from ever running
-    // concurrently with peerManagerFreeEverything() (which destroys the manager's mutex and
-    // frees it), which was letting a still-running background thread call pthread_mutex_lock()
-    // on an already-destroyed mutex (FORTIFY abort, Crashlytics issue 85c581edcdb39b941df627e7b1324a71).
+    // All native methods below are instance methods on this singleton, marked synchronized
     public native synchronized String getCurrentPeerName();
 
     public native synchronized void create(int earliestKeyTime, int blockCount, int peerCount, double fpRate);
 
-    public native synchronized void connect();
+    public native synchronized void connectToPeers();
 
     public native synchronized void putPeer(byte[] peerAddress, byte[] peerPort, byte[] peerTimeStamp);
 

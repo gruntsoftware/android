@@ -543,7 +543,7 @@ public class BRWalletManager implements WalletOperations,
                 BRPeerManager.getInstance().updateFixedPeer(ctx);
             }
 
-            pm.wrapConnectV2();
+            pm.loadPeerFilters();
             if (BRSharedPrefs.getStartHeight(ctx) == 0) {
                 BRExecutor.getInstance().forLightWeightBackgroundTasks().execute(new Runnable() {
                     @Override
