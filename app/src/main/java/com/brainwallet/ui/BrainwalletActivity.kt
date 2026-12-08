@@ -166,11 +166,23 @@ class BrainwalletActivity :
             }
             SettingsViewModel.LEGACY_EFFECT_ON_SYNC -> {
                 if (!BRAnimator.isClickAllowed()) return
-                BRExecutor.getInstance().forLightWeightBackgroundTasks().execute {
-                    BRSharedPrefs.putAllowSpend(this, false)
-                    BRPeerManager.startFullSync(this)
-                    AnalyticsManager.logCustomEvent(BWConstants._20200112_DSR)
-                }
+                BRDialog.showCustomDialog(
+                    this,
+                    getString(R.string.ReScan_alertTitle),
+                    getString(R.string.ReScan_footer),
+                    getString(R.string.ReScan_alertAction),
+                    getString(R.string.Button_cancel),
+                    { brDialogView ->
+                        brDialogView.dismissWithAnimation()
+                        BRExecutor.getInstance().forLightWeightBackgroundTasks().execute {
+                            BRSharedPrefs.putAllowSpend(this, false)
+                            BRPeerManager.startFullSync(this)
+                            AnalyticsManager.logCustomEvent(BWConstants._20200112_DSR)
+                        }
+                    },
+                    { brDialogView -> brDialogView.dismissWithAnimation() },
+                    null, 0
+                )
             }
             EFFECT_LEGACY_RECOVER_WALLET_AUTH -> {
                 PostAuth.getInstance().onRecoverWalletAuth(this@BrainwalletActivity, false)
