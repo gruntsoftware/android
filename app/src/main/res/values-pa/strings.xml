@@ -76,6 +76,10 @@
     <string name="Prompts.UpgradePin.body">برین والٹ نے 6-عددی پن کا استعمال اپ گریڈ کر لیا ہے۔ یہاں اپگریڈ کرنے کے لیے ٹیپ کریں۔</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">پن اپگریڈ کریں</string>
+    <string name="AppUpdate.title">اپڈیٹ دستیاب اے!</string>
+    <string name="AppUpdate.message">Brainwallet دا نواں ورژن نویں فیچرز تے سدھاراں نال Google Play تے دستیاب اے۔</string>
+    <string name="AppUpdate.update">اپڈیٹ کرو</string>
+    <string name="AppUpdate.later">بعد وچ</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">کلپ بورڈ وچ نقل کیتا گیا۔</string>
     <!-- Share via email button label -->

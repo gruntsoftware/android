@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">ธุรกรรมถูกปฏิเสธ</string>
     <string name="Prompts.UpgradePin.body">Brainwallet ได้อัปเกรดเป็นการใช้ PIN 6 หลัก แตะที่นี่เพื่ออัปเกรด</string>
     <string name="Prompts.UpgradePin.title">อัปเกรด PIN</string>
+    <string name="AppUpdate.title">มีอัปเดตใหม่!</string>
+    <string name="AppUpdate.message">Brainwallet เวอร์ชันใหม่พร้อมฟีเจอร์และการแก้ไขใหม่ๆ พร้อมให้ดาวน์โหลดแล้วบน Google Play</string>
+    <string name="AppUpdate.update">อัปเดต</string>
+    <string name="AppUpdate.later">ภายหลัง</string>
     <string name="Receive.copied">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
     <string name="Receive.emailButton">อีเมล</string>
     <string name="Receive.share">แชร์</string>

@@ -72,6 +72,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet оновлено до використання 6-значного PIN-коду. Торкніться тут, щоб оновити.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Оновлення PIN</string>
+    <string name="AppUpdate.title">Доступне оновлення!</string>
+    <string name="AppUpdate.message">У Google Play вийшла нова версія Brainwallet із новими функціями та виправленнями.</string>
+    <string name="AppUpdate.update">Оновити</string>
+    <string name="AppUpdate.later">Пізніше</string>
     <!-- Share via email button label -->
     <string name="Receive.emailButton">Електронна пошта</string>
     <!-- Share button label -->

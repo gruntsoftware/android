@@ -26,18 +26,14 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,7 +53,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.brainwallet.R
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.constants.BWConstants.EXPAND_DURATION
 import com.brainwallet.constants.BWConstants.FADE_IN_DURATION
@@ -152,20 +147,9 @@ fun MainScreen(
     val showTransactionDetail = state.showTransactionDetail
 
     if (shouldEncourageUpgrade) {
-        AlertDialog(
-            onDismissRequest = { viewModel.dismissUpgradePrompt() },
-            title = { Text(stringResource(R.string.AppUpdate_title)) },
-            text = { Text(stringResource(R.string.AppUpdate_message)) },
-            confirmButton = {
-                TextButton(onClick = { viewModel.openPlayStoreListing(context) }) {
-                    Text(stringResource(R.string.AppUpdate_update))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.dismissUpgradePrompt() }) {
-                    Text(stringResource(R.string.AppUpdate_later))
-                }
-            }
+        UpdateAvailableDialog(
+            onUpdate = { viewModel.openPlayStoreListing(context) },
+            onLater = { viewModel.dismissUpgradePrompt() },
         )
     }
     val noTxItemsPresent = state.transactionItems.isEmpty()

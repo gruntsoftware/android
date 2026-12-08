@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">6자리 PIN을 사용하도록 브레드가 업그레이드되었습니다. 업그레이드하려면 여기를 탭하세요.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN 업그레이드</string>
+    <string name="AppUpdate.title">업데이트 가능!</string>
+    <string name="AppUpdate.message">새로운 기능과 수정 사항이 포함된 Brainwallet 새 버전이 Google Play에 있습니다.</string>
+    <string name="AppUpdate.update">업데이트</string>
+    <string name="AppUpdate.later">나중에</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">클립보드에 복사되었습니다.</string>
     <!-- Share via email button label -->

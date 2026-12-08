@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">ブレッドは6桁のPINコード使用にアップグレードされました。こちらをタップして更新してください。</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PINコードを更新する</string>
+    <string name="AppUpdate.title">アップデートがあります！</string>
+    <string name="AppUpdate.message">新機能と修正を含む Brainwallet の新しいバージョンが Google Play で公開されています。</string>
+    <string name="AppUpdate.update">アップデート</string>
+    <string name="AppUpdate.later">後で</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">クリップボードにコピーされました。</string>
     <!-- Share via email button label -->

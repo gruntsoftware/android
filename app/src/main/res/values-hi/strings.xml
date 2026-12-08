@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">लेनदेन अस्वीकृत</string>
     <string name="Prompts.UpgradePin.body">ब्रेनवॉलेट को 6-अंकीय पिन का उपयोग करने के लिए अपग्रेड किया गया है। अपग्रेड करने के लिए यहां टैप करें.</string>
     <string name="Prompts.UpgradePin.title">पिन अपग्रेड करें</string>
+    <string name="AppUpdate.title">अपडेट उपलब्ध है!</string>
+    <string name="AppUpdate.message">Brainwallet का नया वर्शन नई सुविधाओं और सुधारों के साथ Google Play पर उपलब्ध है।</string>
+    <string name="AppUpdate.update">अपडेट करें</string>
+    <string name="AppUpdate.later">बाद में</string>
     <string name="Receive.copied">क्लिपबोर्ड पर कॉपी किया गया.</string>
     <string name="Receive.emailButton">ईमेल</string>
     <string name="Receive.share">शेयर करना</string>

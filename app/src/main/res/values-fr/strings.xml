@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Loaf a été mis à niveau pour utiliser un code PIN à six chiffres. Appuyez ici pour mettre à niveau.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Mettre à jour le code PIN</string>
+    <string name="AppUpdate.title">Mise à jour disponible\u00A0!</string>
+    <string name="AppUpdate.message">Une nouvelle version de Brainwallet est disponible sur Google Play, avec de nouvelles fonctionnalités et des correctifs.</string>
+    <string name="AppUpdate.update">Mettre à jour</string>
+    <string name="AppUpdate.later">Plus tard</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Copié dans le presse-papier.</string>
     <!-- Share via email button label -->

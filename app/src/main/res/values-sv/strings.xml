@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">Transaktion avvisad</string>
     <string name="Prompts.UpgradePin.body">Brainwallet har uppgraderat till att använda en 6-siffrig PIN-kod. Tryck här för att uppgradera.</string>
     <string name="Prompts.UpgradePin.title">Uppgradera PIN-kod</string>
+    <string name="AppUpdate.title">Uppdatering tillgänglig!</string>
+    <string name="AppUpdate.message">En ny version av Brainwallet finns på Google Play med nya funktioner och korrigeringar.</string>
+    <string name="AppUpdate.update">Uppdatera</string>
+    <string name="AppUpdate.later">Senare</string>
     <string name="Receive.copied">Kopierade till urklipp.</string>
     <string name="Receive.emailButton">E-post</string>
     <string name="Receive.share">Dela</string>

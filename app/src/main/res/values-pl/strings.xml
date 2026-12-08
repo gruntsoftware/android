@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet przeszedł na 6-cyfrowy kod PIN. Stuknij tutaj, aby dokonać aktualizacji.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN aktualizacji</string>
+    <string name="AppUpdate.title">Dostępna aktualizacja!</string>
+    <string name="AppUpdate.message">Nowa wersja Brainwallet jest dostępna w Google Play – z nowymi funkcjami i poprawkami.</string>
+    <string name="AppUpdate.update">Aktualizuj</string>
+    <string name="AppUpdate.later">Później</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Skopiowano do schowka.</string>
     <!-- Share via email button label -->

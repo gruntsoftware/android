@@ -70,6 +70,10 @@
     <string name="Prompts.UpgradePin.body">کیف پول مغزی به استفاده از یک پین ۶ رقمی ارتقا یافته است. اینجا را برای ارتقا لمس کنید.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">ارتقاء پین</string>
+    <string name="AppUpdate.title">به‌روزرسانی موجود است!</string>
+    <string name="AppUpdate.message">نسخه جدیدی از Brainwallet با ویژگی‌ها و اصلاحات جدید در Google Play موجود است.</string>
+    <string name="AppUpdate.update">به‌روزرسانی</string>
+    <string name="AppUpdate.later">بعداً</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">کپی شده به کلیپ‌بورد.</string>
     <!-- Share via email button label -->

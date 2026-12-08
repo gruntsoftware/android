@@ -6,11 +6,13 @@ import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.brainwallet.BuildConfig
 import com.brainwallet.di.AppModule.json
 import com.brainwallet.navigation.UiEffect
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.appupdate.testing.FakeAppUpdateManager
 import com.google.android.play.core.install.model.UpdateAvailability
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
@@ -52,7 +54,7 @@ abstract class BrainwalletViewModel<Event> : ViewModel() {
     protected fun checkAppVersion(
         context: Context,
         installedVersionCode: Int,
-        appUpdateManager: AppUpdateManager = AppUpdateManagerFactory.create(context),
+        appUpdateManager: AppUpdateManager = appUpdateManager(context, installedVersionCode),
         delayMillis: Long = APP_UPDATE_CHECK_DELAY_MILLIS,
     ) {
         viewModelScope.launch {
@@ -118,6 +120,18 @@ abstract class BrainwalletViewModel<Event> : ViewModel() {
 
     companion object {
         const val APP_UPDATE_CHECK_DELAY_MILLIS = 3_000L
+
+        // Debug builds get a fake Play that always has the next version, so the dialog shows locally
+        fun appUpdateManager(
+            context: Context,
+            installedVersionCode: Int,
+            isDebug: Boolean = BuildConfig.DEBUG,
+        ): AppUpdateManager =
+            if (isDebug) {
+                FakeAppUpdateManager(context).apply { setUpdateAvailable(installedVersionCode + 1) }
+            } else {
+                AppUpdateManagerFactory.create(context)
+            }
 
         // The Play version code when Play has a newer build, else null (also when not installed from Play)
         suspend fun playStoreVersionCode(appUpdateManager: AppUpdateManager): Int? =

@@ -3,6 +3,7 @@ package com.brainwallet.ui
 import android.content.Context
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.ui.BrainwalletViewModel.Companion.APP_UPDATE_CHECK_DELAY_MILLIS
+import com.brainwallet.ui.BrainwalletViewModel.Companion.appUpdateManager
 import com.brainwallet.ui.BrainwalletViewModel.Companion.playStoreVersionCode
 import com.brainwallet.ui.BrainwalletViewModel.Companion.shouldPromptUpgrade
 import com.brainwallet.util.MainDispatcherRule
@@ -10,6 +11,7 @@ import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.gms.tasks.Task
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.testing.FakeAppUpdateManager
 import com.google.android.play.core.install.model.UpdateAvailability
 import io.mockk.every
 import io.mockk.just
@@ -165,5 +167,17 @@ class BrainwalletViewModelAppUpdateTest {
         viewModel.dismissUpgradePrompt()
 
         assertFalse(viewModel.shouldEncourageUpgrade.value)
+    }
+
+    // ── which update manager ──────────────────────────────────────────────
+
+    @Test
+    fun `debug builds use a fake Play that has the next version`() {
+        val fake = appUpdateManager(context, installedVersionCode = 100, isDebug = true)
+
+        assertTrue(fake is FakeAppUpdateManager)
+        val info = fake.appUpdateInfo.result
+        assertEquals(UpdateAvailability.UPDATE_AVAILABLE, info.updateAvailability())
+        assertEquals(101, info.availableVersionCode())
     }
 }
