@@ -89,8 +89,7 @@ public class PromptManager {
                         BRExecutor.getInstance().forLightWeightBackgroundTasks().execute(new Runnable() {
                             @Override
                             public void run() {
-                                BRSharedPrefs.putStartHeight(app, 0);
-                                BRPeerManager.getInstance().rescan();
+                                BRPeerManager.startFullSync(app);
                                 BRSharedPrefs.putScanRecommended(app, false);
                                 BRSharedPrefs.putAllowSpend(app, false);
                             }

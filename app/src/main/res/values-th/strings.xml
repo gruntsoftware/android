@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">ธุรกรรมถูกปฏิเสธ</string>
     <string name="Prompts.UpgradePin.body">Brainwallet ได้อัปเกรดเป็นการใช้ PIN 6 หลัก แตะที่นี่เพื่ออัปเกรด</string>
     <string name="Prompts.UpgradePin.title">อัปเกรด PIN</string>
+    <string name="AppUpdate.title">มีอัปเดตใหม่!</string>
+    <string name="AppUpdate.message">Brainwallet เวอร์ชันใหม่พร้อมฟีเจอร์และการแก้ไขใหม่ๆ พร้อมให้ดาวน์โหลดแล้วบน Google Play</string>
+    <string name="AppUpdate.update">อัปเดต</string>
+    <string name="AppUpdate.later">ภายหลัง</string>
     <string name="Receive.copied">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
     <string name="Receive.emailButton">อีเมล</string>
     <string name="Receive.share">แชร์</string>
@@ -91,10 +95,6 @@
     <string name="ManageWallet.balance">ยอดคงเหลือ</string>
     <string name="show_seed_label">แสดง</string>
     <string name="settings_show_seed">แสดง Seed Phrase ของฉัน</string>
-    <string name="sync_preferences">การตั้งค่าการซิงค์: %1$s false positives</string>
-    <string name="radio_low_privacy">ความเป็นส่วนตัวต่ำ (~45 นาที)</string>
-    <string name="radio_semi_private">กึ่งส่วนตัว (~60 นาที)</string>
-    <string name="radio_anonymous">ไม่เปิดเผยตัวตน (~77 นาที)</string>
     <string name="ConfirmationAllFees.Label">ค่าธรรมเนียม:</string>
     <string name="ok">ตกลง</string>
     <string name="back">กลับ</string>
@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">ซิงค์ที่สม่ำเสมอและเร็วขึ้น</string>
     <string name="export_transactions_title_0">ส่งออกธุรกรรมของคุณ</string>
     <string name="export_transactions_description_1">ดาวน์โหลดในรูปแบบ CSV หรือ PDF</string>
+    <string name="filter_mode_label">โหมดตัวกรอง:</string>
+    <string name="filter_mode_description">ตัวกรอง Compact ใช้ประโยชน์จากหลายแกนและการใช้หน่วยความจำสูง Bloom เป็นโหมดเดิม</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">กำลังซิงค์: %1$s</string>
 </resources>

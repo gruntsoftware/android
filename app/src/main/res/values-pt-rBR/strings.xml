@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">Transação Rejeitada</string>
     <string name="Prompts.UpgradePin.body">Brainwallet foi atualizado para usar um PIN de 6 dígitos. Toque aqui para atualizar.</string>
     <string name="Prompts.UpgradePin.title">Atualizar PIN</string>
+    <string name="AppUpdate.title">Atualização disponível!</string>
+    <string name="AppUpdate.message">Uma nova versão do Brainwallet está no Google Play com novos recursos e correções.</string>
+    <string name="AppUpdate.update">Atualizar</string>
+    <string name="AppUpdate.later">Mais tarde</string>
     <string name="Receive.copied">Copiado para a área de transferência.</string>
     <string name="Receive.emailButton">Email</string>
     <string name="Receive.share">Compartilhar</string>
@@ -91,10 +95,6 @@
     <string name="ManageWallet.balance">Saldo</string>
     <string name="show_seed_label">Mostrar</string>
     <string name="settings_show_seed">Mostrar minha frase de recuperação</string>
-    <string name="sync_preferences">Sincronizar Preferência: %1$s falsos positivos</string>
-    <string name="radio_low_privacy">Privacidade baixa (~45 minutos)</string>
-    <string name="radio_semi_private">Semi-privado (~60 minutos)</string>
-    <string name="radio_anonymous">Anônimo (~77 minutos)</string>
     <string name="ConfirmationAllFees.Label">Taxas:</string>
     <string name="ok">Ok</string>
     <string name="back">Voltar</string>
@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">Sincronização mais consistente e rápida</string>
     <string name="export_transactions_title_0">Exporte suas Transações</string>
     <string name="export_transactions_description_1">Obtenha em CSV ou PDF</string>
+    <string name="filter_mode_label">Modo de filtro:</string>
+    <string name="filter_mode_description">Filtros compactos aproveitam múltiplos núcleos e alto uso de memória, Bloom é o modo legado</string>
+    <string name="filter_mode_compact">Compacto</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Sincronizando: %1$s</string>
 </resources>

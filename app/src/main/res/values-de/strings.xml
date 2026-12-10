@@ -51,6 +51,10 @@
     <string name="Prompts.UpgradePin.body">Loaf nutzt mittlerweile eine 6-stellige PIN. Hier antippen, um upzugraden.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN upgraden</string>
+    <string name="AppUpdate.title">Update verfügbar!</string>
+    <string name="AppUpdate.message">Eine neue Version von Brainwallet ist bei Google Play verfügbar – mit neuen Funktionen und Fehlerbehebungen.</string>
+    <string name="AppUpdate.update">Aktualisieren</string>
+    <string name="AppUpdate.later">Später</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">In die Zwischenablage kopiert.</string>
     <!-- Share via email button label -->
@@ -146,10 +150,6 @@
     <string name="ManageWallet.balance">Kontostand</string>
     <string name="show_seed_label">Zeigen</string>
     <string name="settings_show_seed">Meine Seed-Phrase anzeigen</string>
-    <string name="sync_preferences">Synchronisierungseinstellung: %1$s Fehlalarme</string>
-    <string name="radio_low_privacy">Geringe Privatsphäre (~19 Minuten)</string>
-    <string name="radio_semi_private">Halbprivat (~42 Minuten)</string>
-    <string name="radio_anonymous">Anonym (~77 Minuten)</string>
     <string name="ConfirmationAllFees.Label">Gebühren:</string>
     <string name="ok">OK</string>
     <string name="back">Zurück</string>
@@ -339,4 +339,9 @@
     <string name="trusted_node_entry_description_1">Konsistentere und schnellere Synchronisierung</string>
     <string name="export_transactions_title_0">Exportiere deine Transaktionen</string>
     <string name="export_transactions_description_1">Erhalte sie als CSV oder PDF</string>
+    <string name="filter_mode_label">Filtermodus:</string>
+    <string name="filter_mode_description">Kompakte Filter nutzen Multi-Core und hohen Speicherverbrauch, Bloom ist der Legacy-Modus</string>
+    <string name="filter_mode_compact">Kompakt</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Synchronisiere: %1$s</string>
 </resources>

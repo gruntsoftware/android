@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet przeszedł na 6-cyfrowy kod PIN. Stuknij tutaj, aby dokonać aktualizacji.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN aktualizacji</string>
+    <string name="AppUpdate.title">Dostępna aktualizacja!</string>
+    <string name="AppUpdate.message">Nowa wersja Brainwallet jest dostępna w Google Play – z nowymi funkcjami i poprawkami.</string>
+    <string name="AppUpdate.update">Aktualizuj</string>
+    <string name="AppUpdate.later">Później</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Skopiowano do schowka.</string>
     <!-- Share via email button label -->
@@ -181,10 +185,6 @@
     <!-- donation dialog -->
     <string name="show_seed_label">Pokaż</string>
     <string name="settings_show_seed">Pokaż moje nasiona</string>
-    <string name="sync_preferences">Preferencje synchronizacji: %1$s fałszywe alarmy</string>
-    <string name="radio_low_privacy">Niski poziom prywatności (~45 minut)</string>
-    <string name="radio_semi_private">Półprywatnie (~60 minut)</string>
-    <string name="radio_anonymous">Anonimowy (~77 minut)</string>
     <string name="ConfirmationAllFees.Label">Opłaty:</string>
     <string name="ok">Ok</string>
     <!-- New Strings -->
@@ -375,4 +375,9 @@
     <string name="trusted_node_entry_description_1">Bardziej spójna i szybsza synchronizacja</string>
     <string name="export_transactions_title_0">Wyeksportuj swoje transakcje</string>
     <string name="export_transactions_description_1">Pobierz je w formacie CSV lub PDF</string>
+    <string name="filter_mode_label">Tryb filtrowania:</string>
+    <string name="filter_mode_description">Filtry kompaktowe wykorzystują wiele rdzeni i wysokie zużycie pamięci, Bloom to tryb starszy</string>
+    <string name="filter_mode_compact">Kompaktowy</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Synchronizacja: %1$s</string>
 </resources>

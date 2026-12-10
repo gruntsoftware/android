@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">लेनदेन अस्वीकृत</string>
     <string name="Prompts.UpgradePin.body">ब्रेनवॉलेट को 6-अंकीय पिन का उपयोग करने के लिए अपग्रेड किया गया है। अपग्रेड करने के लिए यहां टैप करें.</string>
     <string name="Prompts.UpgradePin.title">पिन अपग्रेड करें</string>
+    <string name="AppUpdate.title">अपडेट उपलब्ध है!</string>
+    <string name="AppUpdate.message">Brainwallet का नया वर्शन नई सुविधाओं और सुधारों के साथ Google Play पर उपलब्ध है।</string>
+    <string name="AppUpdate.update">अपडेट करें</string>
+    <string name="AppUpdate.later">बाद में</string>
     <string name="Receive.copied">क्लिपबोर्ड पर कॉपी किया गया.</string>
     <string name="Receive.emailButton">ईमेल</string>
     <string name="Receive.share">शेयर करना</string>
@@ -91,10 +95,6 @@
     <string name="ManageWallet.balance">संतुलन</string>
     <string name="show_seed_label">दिखाओ</string>
     <string name="settings_show_seed">मेरा बीज वाक्यांश दिखाएँ</string>
-    <string name="sync_preferences">सिंक प्राथमिकता: %1$s गलत सकारात्मकता</string>
-    <string name="radio_low_privacy">कम गोपनीयता (~45 मिनट)</string>
-    <string name="radio_semi_private">अर्ध-निजी (~60 मिनट)</string>
-    <string name="radio_anonymous">अनाम (~77 मिनट)</string>
     <string name="ConfirmationAllFees.Label">शुल्क:</string>
     <string name="ok">ठीक है</string>
     <string name="back">पीछे</string>
@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">अधिक सुसंगत और तेज़ सिंक</string>
     <string name="export_transactions_title_0">अपने लेनदेन निर्यात करें</string>
     <string name="export_transactions_description_1">उन्हें CSV या PDF में प्राप्त करें</string>
+    <string name="filter_mode_label">फ़िल्टर मोड:</string>
+    <string name="filter_mode_description">कॉम्पैक्ट फ़िल्टर मल्टी-कोर और उच्च मेमोरी उपयोग का लाभ उठाते हैं, Bloom विरासत मोड है</string>
+    <string name="filter_mode_compact">कॉम्पैक्ट</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">सिंक हो रहा है: %1$s</string>
 </resources>

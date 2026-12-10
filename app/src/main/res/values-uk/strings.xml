@@ -72,6 +72,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet оновлено до використання 6-значного PIN-коду. Торкніться тут, щоб оновити.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Оновлення PIN</string>
+    <string name="AppUpdate.title">Доступне оновлення!</string>
+    <string name="AppUpdate.message">У Google Play вийшла нова версія Brainwallet із новими функціями та виправленнями.</string>
+    <string name="AppUpdate.update">Оновити</string>
+    <string name="AppUpdate.later">Пізніше</string>
     <!-- Share via email button label -->
     <string name="Receive.emailButton">Електронна пошта</string>
     <!-- Share button label -->
@@ -176,10 +180,6 @@
     <string name="URLHandling.copy">Копія</string>
     <string name="show_seed_label">Показати</string>
     <string name="settings_show_seed">Покажи мою початкову фразу</string>
-    <string name="sync_preferences">Налаштування синхронізації: %1$s помилкові спрацьовування</string>
-    <string name="radio_low_privacy">Низька конфіденційність (~19 хвилин)</string>
-    <string name="radio_semi_private">Напівприватний (~42 хвилини)</string>
-    <string name="radio_anonymous">Анонімно (~77 хвилин)</string>
     <string name="ConfirmationAllFees.Label">Збори:</string>
     <string name="ok">добре</string>
     <string name="back">Назад</string>
@@ -369,4 +369,9 @@
     <string name="trusted_node_entry_description_1">Більш стабільна та швидша синхронізація</string>
     <string name="export_transactions_title_0">Експортуйте ваші Транзакції</string>
     <string name="export_transactions_description_1">Отримайте їх у форматі CSV або PDF</string>
+    <string name="filter_mode_label">Режим фільтрування:</string>
+    <string name="filter_mode_description">Компактні фільтри використовують багатоядерність та високе споживання пам\'яті, Bloom — це застарілий режим</string>
+    <string name="filter_mode_compact">Компактний</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Синхронізація: %1$s</string>
 </resources>

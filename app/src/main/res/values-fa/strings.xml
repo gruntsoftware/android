@@ -70,6 +70,10 @@
     <string name="Prompts.UpgradePin.body">کیف پول مغزی به استفاده از یک پین ۶ رقمی ارتقا یافته است. اینجا را برای ارتقا لمس کنید.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">ارتقاء پین</string>
+    <string name="AppUpdate.title">به‌روزرسانی موجود است!</string>
+    <string name="AppUpdate.message">نسخه جدیدی از Brainwallet با ویژگی‌ها و اصلاحات جدید در Google Play موجود است.</string>
+    <string name="AppUpdate.update">به‌روزرسانی</string>
+    <string name="AppUpdate.later">بعداً</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">کپی شده به کلیپ‌بورد.</string>
     <!-- Share via email button label -->
@@ -179,10 +183,6 @@
     <!-- donation dialog -->
     <string name="show_seed_label">نمایش</string>
     <string name="settings_show_seed">نمایش عبارت بازیابی من</string>
-    <string name="sync_preferences">ترجیح همگام‌سازی: %1$s مثبت‌های کاذب</string>
-    <string name="radio_low_privacy">حریم خصوصی کم (حدود ۴۵ دقیقه)</string>
-    <string name="radio_semi_private">نیمه خصوصی (~۶۰ دقیقه)</string>
-    <string name="radio_anonymous">ناشناس (~77 دقیقه)</string>
     <string name="ConfirmationAllFees.Label">هزینه‌ها:</string>
     <string name="ok">باشه</string>
     <!-- New Strings -->
@@ -374,4 +374,9 @@
     <string name="trusted_node_entry_description_1">همگام‌سازی سریع‌تر و پایدارتر</string>
     <string name="export_transactions_title_0">صادر کردن تراکنش‌های شما</string>
     <string name="export_transactions_description_1">آن‌ها را به صورت CSV یا PDF دریافت کنید</string>
+    <string name="filter_mode_label">حالت فیلتر:</string>
+    <string name="filter_mode_description">فیلترهای فشرده از چند هسته و حافظه زیاد استفاده می‌کنند، Bloom حالت قدیمی است</string>
+    <string name="filter_mode_compact">فشرده</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">هم‌زمان‌سازی: %1$s</string>
 </resources>

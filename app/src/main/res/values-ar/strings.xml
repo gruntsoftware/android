@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">تم رفض المعاملة</string>
     <string name="Prompts.UpgradePin.body">تمت ترقية Brainwallet لاستخدام رقم التعريف الشخصي المكون من 6 أرقام. انقر هنا للترقية.</string>
     <string name="Prompts.UpgradePin.title">ترقية رقم التعريف الشخصي</string>
+    <string name="AppUpdate.title">يتوفر تحديث!</string>
+    <string name="AppUpdate.message">يتوفر إصدار جديد من Brainwallet على Google Play مع ميزات وإصلاحات جديدة.</string>
+    <string name="AppUpdate.update">تحديث</string>
+    <string name="AppUpdate.later">لاحقًا</string>
     <string name="Receive.copied">تم النسخ إلى الحافظة.</string>
     <string name="Receive.emailButton">بريد إلكتروني</string>
     <string name="Receive.share">يشارك</string>
@@ -91,10 +95,6 @@
     <string name="ManageWallet.balance">توازن</string>
     <string name="show_seed_label">يعرض</string>
     <string name="settings_show_seed">عرض عبارة البذور الخاصة بي</string>
-    <string name="sync_preferences">تفضيلات المزامنة: %1$s نتائج إيجابية كاذبة</string>
-    <string name="radio_low_privacy">خصوصية منخفضة (حوالي 45 دقيقة)</string>
-    <string name="radio_semi_private">شبه خاص (~60 دقيقة)</string>
-    <string name="radio_anonymous">مجهول (~ 77 دقيقة)</string>
     <string name="ConfirmationAllFees.Label">مصاريف:</string>
     <string name="ok">نعم</string>
     <string name="back">خلف</string>
@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">مزامنة أكثر اتساقًا وأسرع</string>
     <string name="export_transactions_title_0">تصدير معاملاتك</string>
     <string name="export_transactions_description_1">احصل عليها بصيغة CSV أو PDF</string>
+    <string name="filter_mode_label">وضع التصفية:</string>
+    <string name="filter_mode_description">تستخدم المرشحات المضغوطة معالجات متعددة واستهلاكًا عاليًا للذاكرة، Bloom هو الوضع الموروث</string>
+    <string name="filter_mode_compact">مضغوط</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">جاري المزامنة: %1$s</string>
 </resources>

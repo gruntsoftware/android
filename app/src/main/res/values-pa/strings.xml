@@ -76,6 +76,10 @@
     <string name="Prompts.UpgradePin.body">برین والٹ نے 6-عددی پن کا استعمال اپ گریڈ کر لیا ہے۔ یہاں اپگریڈ کرنے کے لیے ٹیپ کریں۔</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">پن اپگریڈ کریں</string>
+    <string name="AppUpdate.title">اپڈیٹ دستیاب اے!</string>
+    <string name="AppUpdate.message">Brainwallet دا نواں ورژن نویں فیچرز تے سدھاراں نال Google Play تے دستیاب اے۔</string>
+    <string name="AppUpdate.update">اپڈیٹ کرو</string>
+    <string name="AppUpdate.later">بعد وچ</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">کلپ بورڈ وچ نقل کیتا گیا۔</string>
     <!-- Share via email button label -->
@@ -185,10 +189,6 @@
     <!-- donation dialog -->
     <string name="show_seed_label">شو</string>
     <string name="settings_show_seed">میری سیڈ فریس دکھاؤ</string>
-    <string name="sync_preferences">ترجیح ہم آہنگی: %1$s غلط مثبتیاں</string>
-    <string name="radio_low_privacy">کم پرائیویسی (تقریباً 45 منٹ)</string>
-    <string name="radio_semi_private">نیم نجی (تقریباً 60 منٹ)</string>
-    <string name="radio_anonymous">گمنام (تقریباً 77 منٹ)</string>
     <string name="ConfirmationAllFees.Label">فیس:</string>
     <string name="ok">ٹھیک ہے۔</string>
     <!-- New Strings -->
@@ -382,4 +382,9 @@
     <string name="trusted_node_entry_description_1">ਵਧੇਰੇ ਇਕਸਾਰ ਅਤੇ ਤੇਜ਼ ਸਮਕਾਲੀਕਰਣ</string>
     <string name="export_transactions_title_0">ਆਪਣੀ ਲੈਣ-ਦੇਣ ਨਿਰਯਾਤ ਕਰੋ</string>
     <string name="export_transactions_description_1">ਉਹਨਾਂ ਨੂੰ CSV ਜਾਂ PDF ਵਿੱਚ ਪ੍ਰਾਪਤ ਕਰੋ</string>
+    <string name="filter_mode_label">ਫਿਲਟਰ ਮੋਡ:</string>
+    <string name="filter_mode_description">ਕੰਪੈਕਟ ਫਿਲਟਰ ਮਲਟੀ-ਕੋਰ ਅਤੇ ਉੱਚ ਮੈਮੋਰੀ ਵਰਤੋਂ ਦਾ ਲਾਭ ਲੈਂਦੇ ਹਨ, Bloom ਪੁਰਾਣਾ ਮੋਡ ਹੈ</string>
+    <string name="filter_mode_compact">ਕੰਪੈਕਟ</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">ਸਿੰਕ ਹੋ ਰਿਹਾ ਹੈ: %1$s</string>
 </resources>

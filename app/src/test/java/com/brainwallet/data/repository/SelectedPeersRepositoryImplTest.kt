@@ -1,8 +1,10 @@
 package com.brainwallet.data.repository
 
 import com.brainwallet.data.model.ApiPeer
-import com.brainwallet.data.repository.SelectedPeersRepositoryImpl.Companion.CACHE_TTL_MILLIS
-import com.brainwallet.data.repository.SelectedPeersRepositoryImpl.Companion.FETCH_TIMEOUT_MILLIS
+import com.brainwallet.data.repository.ApiPeersCacheRepository.Companion.CACHE_TTL_MILLIS
+import com.brainwallet.data.repository.ApiPeersCacheRepository.Companion.FETCH_TIMEOUT_MILLIS
+import com.brainwallet.data.repository.CompactFilterPeersRepositoryImpl.Companion.PREF_KEY_COMPACT_FILTER_API_PEERS
+import com.brainwallet.data.repository.CompactFilterPeersRepositoryImpl.Companion.PREF_KEY_COMPACT_FILTER_API_PEERS_CACHED_AT
 import com.brainwallet.data.repository.SelectedPeersRepositoryImpl.Companion.LEGACY_PREF_KEY_SELECTED_PEERS
 import com.brainwallet.data.repository.SelectedPeersRepositoryImpl.Companion.PREF_KEY_API_PEERS
 import com.brainwallet.data.repository.SelectedPeersRepositoryImpl.Companion.PREF_KEY_API_PEERS_CACHED_AT
@@ -155,5 +157,40 @@ class SelectedPeersRepositoryImplTest {
 
         results.forEach { assertEquals(freshPeers, it) }
         coVerify(exactly = 1) { remoteApiSource.getLitecoinNodes() }
+    }
+
+    @Test
+    fun `compact filter peers come from their own endpoint and are cached apart from bloom peers`() = runTest {
+        val compactRepository = CompactFilterPeersRepositoryImpl(remoteApiSource, prefs, json, TimeProvider { now })
+        val compactResponse = GetLitecoinNodesResponse(
+            nodes = mapOf("5.6.7.8:9333" to LitecoinNode(flags = 1097))
+        )
+        val compactPeers = listOf(ApiPeer("5.6.7.8", 9333, 1097))
+        coEvery { remoteApiSource.getLitecoinNodes() } returns freshResponse
+        coEvery { remoteApiSource.getLitecoinCompactFilterNodes() } returns compactResponse
+
+        assertEquals(freshPeers, repository.fetchSelectedPeers())
+        assertEquals(compactPeers, compactRepository.fetchCompactFilterPeers())
+        assertTrue(prefs.contains(PREF_KEY_COMPACT_FILTER_API_PEERS))
+        assertEquals(now, prefs.getLong(PREF_KEY_COMPACT_FILTER_API_PEERS_CACHED_AT, 0))
+
+        // each is now served from its own cache
+        assertEquals(freshPeers, repository.fetchSelectedPeers())
+        assertEquals(compactPeers, compactRepository.fetchCompactFilterPeers())
+        coVerify(exactly = 1) { remoteApiSource.getLitecoinNodes() }
+        coVerify(exactly = 1) { remoteApiSource.getLitecoinCompactFilterNodes() }
+    }
+
+    @Test
+    fun `compact filter refresh leaves the bloom cache and legacy keys alone`() = runTest {
+        val compactRepository = CompactFilterPeersRepositoryImpl(remoteApiSource, prefs, json, TimeProvider { now })
+        seedCache(cachedPeers, cachedAt = now)
+        prefs.edit().putStringSet(LEGACY_PREF_KEY_SELECTED_PEERS, mutableSetOf("1.1.1.1")).apply()
+        coEvery { remoteApiSource.getLitecoinCompactFilterNodes() } returns freshResponse
+
+        assertEquals(freshPeers, compactRepository.fetchCompactFilterPeers())
+        assertEquals(cachedPeers, repository.fetchSelectedPeers())
+        assertTrue(prefs.contains(LEGACY_PREF_KEY_SELECTED_PEERS))
+        coVerify(exactly = 0) { remoteApiSource.getLitecoinNodes() }
     }
 }

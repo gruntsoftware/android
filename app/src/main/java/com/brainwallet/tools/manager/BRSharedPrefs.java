@@ -20,7 +20,7 @@ import timber.log.Timber;
 public class BRSharedPrefs {
     public static final String SEND_TRANSACTION_COUNT = "send_transaction_count";
     public static final String IN_APP_REVIEW_DONE = "in_app_review_done";
-    public static final String PREFERRED_FPRATE = "preferredFalsePositiveRate";
+    public static final String LAST_PROMPTED_STORE_VERSION_CODE = "last_prompted_store_version_code";
 
 
     public static String getIsoSymbol(Context context) {
@@ -232,6 +232,18 @@ public class BRSharedPrefs {
         editor.apply();
     }
 
+    // compact block filter sync (BIP157/158) when true, the default; bloom filters (BIP37) when false
+    public static boolean getUsingCompactFilters(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE);
+        return prefs.getBoolean(BWConstants.USING_COMPACT_FILTERS, true);
+    }
+
+    public static void putUsingCompactFilters(Context context, boolean usingCompactFilters) {
+        if (context == null) return;
+        SharedPreferences prefs = context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putBoolean(BWConstants.USING_COMPACT_FILTERS, usingCompactFilters).apply();
+    }
+
     public static int getStartHeight(Context context) {
         SharedPreferences settingsToGet = context.getSharedPreferences(BWConstants.PREFS_NAME, 0);
         return settingsToGet.getInt(BWConstants.START_HEIGHT, 0);
@@ -379,15 +391,15 @@ public class BRSharedPrefs {
                 .edit().putBoolean(IN_APP_REVIEW_DONE, true).apply();
     }
 
-    public static float getFalsePositivesRate(Context context) {
-        return context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE).getFloat(PREFERRED_FPRATE, BWConstants.FALSE_POS_RATE_LOW_PRIVACY);
+    // Play Store version code the user was last told about, 0 if none
+    public static int getLastPromptedStoreVersionCode(Context context) {
+        return context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE)
+                .getInt(LAST_PROMPTED_STORE_VERSION_CODE, 0);
     }
 
-    public static void putFalsePositivesRate(Context context, float preferredRate) {
-        SharedPreferences prefs = context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putFloat(PREFERRED_FPRATE, preferredRate);
-        editor.apply();
+    public static void putLastPromptedStoreVersionCode(Context context, int versionCode) {
+        context.getSharedPreferences(BWConstants.PREFS_NAME, Context.MODE_PRIVATE)
+                .edit().putInt(LAST_PROMPTED_STORE_VERSION_CODE, versionCode).apply();
     }
 }
 

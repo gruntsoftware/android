@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Loaf 已經升級至 6 位數 PIN 碼。請點這裡升級。</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">升級 PIN 碼</string>
+    <string name="AppUpdate.title">有可用的更新！</string>
+    <string name="AppUpdate.message">Google Play 上已推出新版 Brainwallet，帶來新功能與問題修正。</string>
+    <string name="AppUpdate.update">更新</string>
+    <string name="AppUpdate.later">稍後</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">已複製至剪貼簿。</string>
     <!-- Share via email button label -->
@@ -179,10 +183,6 @@
     <string name="ManageWallet.balance">平衡</string>
     <string name="show_seed_label">展示</string>
     <string name="settings_show_seed">顯示我的助記詞</string>
-    <string name="sync_preferences">同步偏好：%1$s 誤報</string>
-    <string name="radio_low_privacy">低隱私（約 19 分鐘）</string>
-    <string name="radio_semi_private">半私人（約 42 分鐘）</string>
-    <string name="radio_anonymous">匿名（約 77 分鐘）</string>
     <string name="ConfirmationAllFees.Label">費用：</string>
     <string name="ok">好的</string>
     <string name="back">後退</string>
@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">更穩定且更快的同步速度</string>
     <string name="export_transactions_title_0">匯出您的交易</string>
     <string name="export_transactions_description_1">取得 CSV 或 PDF 格式</string>
+    <string name="filter_mode_label">篩選模式：</string>
+    <string name="filter_mode_description">精簡篩選會利用多核心和高記憶體使用量，Bloom 是舊版模式</string>
+    <string name="filter_mode_compact">精簡</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">同步中：%1$s</string>
 </resources>

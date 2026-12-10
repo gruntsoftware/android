@@ -37,6 +37,10 @@
     <string name="Prompts.RecommendRescan.title">Transactie afgewezen</string>
     <string name="Prompts.UpgradePin.body">Brainwallet is bijgewerkt naar een 6-cijferige PIN. Tik hier om bij te werken.</string>
     <string name="Prompts.UpgradePin.title">PIN bijwerken</string>
+    <string name="AppUpdate.title">Update beschikbaar!</string>
+    <string name="AppUpdate.message">Er staat een nieuwe versie van Brainwallet op Google Play, met nieuwe functies en verbeteringen.</string>
+    <string name="AppUpdate.update">Bijwerken</string>
+    <string name="AppUpdate.later">Later</string>
     <string name="Receive.copied">Gekopieerd naar klembord.</string>
     <string name="Receive.emailButton">E-mail</string>
     <string name="Receive.share">Delen</string>
@@ -91,10 +95,6 @@
     <string name="ManageWallet.balance">Saldo</string>
     <string name="show_seed_label">Weergeven</string>
     <string name="settings_show_seed">Mijn zaadzin weergeven</string>
-    <string name="sync_preferences">Sync-voorkeur: %1$s valse positieven</string>
-    <string name="radio_low_privacy">Lage privacy (~45 minuten)</string>
-    <string name="radio_semi_private">Semi-privé (~60 minuten)</string>
-    <string name="radio_anonymous">Anoniem (~77 minuten)</string>
     <string name="ConfirmationAllFees.Label">Kosten:</string>
     <string name="ok">Ok</string>
     <string name="back">Terug</string>
@@ -284,4 +284,9 @@
     <string name="trusted_node_entry_description_1">Consistentere en snellere synchronisatie</string>
     <string name="export_transactions_title_0">Exporteer uw transacties</string>
     <string name="export_transactions_description_1">Verkrijg ze in CSV of PDF</string>
+    <string name="filter_mode_label">Filtermodus:</string>
+    <string name="filter_mode_description">Compacte filters gebruiken multi-cores en hoog geheugengebruik, Bloom is de oudere modus</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Synchroniseren: %1$s</string>
 </resources>

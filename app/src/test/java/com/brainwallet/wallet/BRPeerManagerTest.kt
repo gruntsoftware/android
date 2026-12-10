@@ -2,8 +2,11 @@ package com.brainwallet.wallet
 
 import android.content.Context
 import android.security.keystore.UserNotAuthenticatedException
+import com.brainwallet.data.model.ApiPeer
+import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.manager.sync.SyncThreadManager
 import com.brainwallet.tools.security.BRKeyStore
+import com.brainwallet.tools.sqlite.MerkleBlockDataSource
 import com.brainwallet.tools.threads.BRExecutor
 import com.brainwallet.tools.util.TrustedNode
 import com.google.firebase.crashlytics.FirebaseCrashlytics
@@ -16,6 +19,7 @@ import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
 import io.mockk.verifyOrder
+import org.junit.Assert.assertArrayEquals
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -37,7 +41,7 @@ import kotlin.test.assertTrue
  *
  * Also covers the singleton/synchronization shape of [BRPeerManager] itself, added as a
  * regression guard for Crashlytics issue `85c581edcdb39b941df627e7b1324a71`: a FORTIFY
- * `pthread_mutex_lock called on a destroyed mutex` SIGABRT caused by `connect()` and
+ * `pthread_mutex_lock called on a destroyed mutex` SIGABRT caused by `connectToPeers()` and
  * `peerManagerFreeEverything()` racing each other on the shared native peer manager with no
  * synchronization. The native methods themselves can't be invoked from a plain JVM unit test
  * (no native library is loaded here - calling one throws `UnsatisfiedLinkError`), so these
@@ -50,10 +54,11 @@ class BRPeerManagerTest {
     // Native methods that read/write the shared native BRPeerManager* and must stay
     // non-static + synchronized so getInstance()'s monitor serializes every caller.
     private val nativePeerManagerMethods = listOf(
-        "getCurrentPeerName", "create", "connect", "putPeer", "createPeerArrayWithCount",
+        "getCurrentPeerName", "create", "connectToPeers", "putPeer", "createPeerArrayWithCount",
         "putBlock", "createBlockArrayWithCount", "syncProgress", "getCurrentBlockHeight",
-        "getRelayCount", "setFixedPeer", "setApiPeers", "getEstimatedBlockHeight", "isCreated",
-        "isConnected", "peerManagerFreeEverything", "getLastBlockTimestamp", "rescan"
+        "getRelayCount", "setFixedPeer", "setApiPeers", "setCompactFilterApiPeers", "setFilterMode",
+        "getFilterMode", "getEstimatedBlockHeight", "isCreated", "isConnected",
+        "peerManagerFreeEverything", "getLastBlockTimestamp", "rescan"
     )
 
     private val mockCrashlytics: FirebaseCrashlytics = mockk(relaxed = true)
@@ -197,7 +202,7 @@ class BRPeerManagerTest {
     //    BRWalletManager.initWallet() -> pm.create(...) -> pm.updateFixedPeer(ctx), and
     //    updateFixedPeer() resolves the peer to pin the SPV sync to from the user's
     //    peer-sync-mode preference + trusted node in the Keystore. These cover that
-    //    resolution directly; the setFixedPeer()/connect() calls it feeds are native and
+    //    resolution directly; the setFixedPeer()/connectToPeers() calls it feeds are native and
     //    can't run in a plain JVM unit test (UnsatisfiedLinkError). ─────────────────────
 
     /** Stubs the three Keystore reads [BRPeerManager.resolveTrustedFixedPeer] makes. */
@@ -284,7 +289,7 @@ class BRPeerManagerTest {
         // Covers the peer-sync-mode toggle in both directions: switching to the trusted peer
         // (or to Litecoin mainnet) must stop the running sync, re-fetch the fixed peer from
         // the Keystore, then restart. stopSyncing() is the explicit "stop"; the restart is
-        // setFixedPeer()/connect() (native - they throw UnsatisfiedLinkError here, so the
+        // setFixedPeer()/connectToPeers() (native - they throw UnsatisfiedLinkError here, so the
         // call is wrapped and we assert the stop + re-resolve that precede them).
         val ctx = mockk<Context>(relaxed = true)
         val syncThreadManager = mockk<SyncThreadManager>(relaxed = true)
@@ -374,5 +379,81 @@ class BRPeerManagerTest {
             manager.removeListener(listener)
             unmockkStatic(BRExecutor::class)
         }
+    }
+
+    @Test
+    fun `filterModeFor maps the preference to core's BWFilterMode values`() {
+        assertEquals(1, BRPeerManager.filterModeFor(true))
+        assertEquals(0, BRPeerManager.filterModeFor(false))
+    }
+
+    @Test
+    fun `compact mode uses only compact filter api peers`() {
+        val mode = BRPeerManager.FILTER_MODE_COMPACT
+        assertFalse(BRPeerManager.usesBloomApiPeers(mode))
+        assertTrue(BRPeerManager.usesCompactFilterApiPeers(mode))
+    }
+
+    @Test
+    fun `bloom mode uses only bloom api peers`() {
+        val mode = BRPeerManager.FILTER_MODE_BLOOM
+        assertTrue(BRPeerManager.usesBloomApiPeers(mode))
+        assertFalse(BRPeerManager.usesCompactFilterApiPeers(mode))
+    }
+
+    @Test
+    fun `both mode uses both kinds of api peers`() {
+        val both = 2
+        assertTrue(BRPeerManager.usesBloomApiPeers(both))
+        assertTrue(BRPeerManager.usesCompactFilterApiPeers(both))
+    }
+
+    @Test
+    fun `PeerArrays builds parallel host, port and services arrays`() {
+        val arrays = BRPeerManager.PeerArrays(
+            listOf(ApiPeer("1.2.3.4", 9333, 1037), ApiPeer("2001:db8::1", 0, 1097))
+        )
+        assertArrayEquals(arrayOf("1.2.3.4", "2001:db8::1"), arrays.hosts)
+        assertArrayEquals(intArrayOf(9333, 0), arrays.ports)
+        assertArrayEquals(longArrayOf(1037, 1097), arrays.services)
+    }
+
+    @Test
+    fun `PeerArrays of no peers is empty`() {
+        val arrays = BRPeerManager.PeerArrays(emptyList())
+        assertEquals(0, arrays.hosts.size)
+        assertEquals(0, arrays.ports.size)
+        assertEquals(0, arrays.services.size)
+    }
+
+    @Test
+    fun `startFullSync resets the start height and deletes saved blocks before rescanning`() {
+        // rescan() is native and can't be stubbed: it throws UnsatisfiedLinkError here, which
+        // shows it was reached after the two steps verified below
+        val ctx = mockk<Context>(relaxed = true)
+        val blocks = mockk<MerkleBlockDataSource>(relaxed = true)
+        mockkStatic(BRSharedPrefs::class, MerkleBlockDataSource::class)
+        try {
+            every { BRSharedPrefs.putStartHeight(any(), any()) } returns Unit
+            every { MerkleBlockDataSource.getInstance(any()) } returns blocks
+
+            val error = runCatching { BRPeerManager.startFullSync(ctx) }.exceptionOrNull()
+
+            verifyOrder {
+                BRSharedPrefs.putStartHeight(ctx, 0)
+                blocks.deleteAllBlocks()
+            }
+            assertTrue(error is UnsatisfiedLinkError && error.message.orEmpty().contains("rescan"))
+        } finally {
+            unmockkStatic(BRSharedPrefs::class, MerkleBlockDataSource::class)
+        }
+    }
+
+    @Test
+    fun `loadPeerFilters checks the peer manager exists before applying the mode or fetching peers`() {
+        // isCreated() is native and throws UnsatisfiedLinkError here; it must be the first call
+        val error = runCatching { BRPeerManager.getInstance().loadPeerFilters() }.exceptionOrNull()
+
+        assertTrue(error is UnsatisfiedLinkError && error.message.orEmpty().contains("isCreated"))
     }
 }

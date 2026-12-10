@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Loaf a été mis à niveau pour utiliser un code PIN à six chiffres. Appuyez ici pour mettre à niveau.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Mettre à jour le code PIN</string>
+    <string name="AppUpdate.title">Mise à jour disponible\u00A0!</string>
+    <string name="AppUpdate.message">Une nouvelle version de Brainwallet est disponible sur Google Play, avec de nouvelles fonctionnalités et des correctifs.</string>
+    <string name="AppUpdate.update">Mettre à jour</string>
+    <string name="AppUpdate.later">Plus tard</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Copié dans le presse-papier.</string>
     <!-- Share via email button label -->
@@ -179,10 +183,6 @@
     <string name="ManageWallet.balance">Solde</string>
     <string name="show_seed_label">Montrer</string>
     <string name="settings_show_seed">Afficher la phrase de départ</string>
-    <string name="sync_preferences">Préférence de synchronisation : %1$s faux positifs</string>
-    <string name="radio_low_privacy">Faible confidentialité (~19 minutes)</string>
-    <string name="radio_semi_private">Semi-privé (~42 minutes)</string>
-    <string name="radio_anonymous">Anonyme (~77 minutes)</string>
     <string name="ConfirmationAllFees.Label">Frais:</string>
     <string name="ok">D\'accord</string>
     <string name="back">Dos</string>
@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">Synchronisation plus cohérente et plus rapide</string>
     <string name="export_transactions_title_0">Exporter vos Transactions</string>
     <string name="export_transactions_description_1">Obtenez-les en CSV ou PDF</string>
+    <string name="filter_mode_label">Mode de filtrage :</string>
+    <string name="filter_mode_description">Les filtres compacts exploitent les multi-cœurs et une utilisation mémoire élevée, Bloom est le mode historique</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Synchronisation : %1$s</string>
 </resources>

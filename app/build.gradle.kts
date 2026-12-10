@@ -44,8 +44,8 @@ android {
         applicationId = "ltd.grunt.brainwallet"
         minSdk = 29
         targetSdk = 36
-        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506379
-        versionName = "v4.15.0"
+        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506382
+        versionName = "v4.16.0"
         multiDexEnabled = true
         base.archivesName.set("${defaultConfig.versionName}(${defaultConfig.versionCode})")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -210,6 +210,7 @@ dependencies {
     implementation(libs.bundles.google.play.asset.delivery)
     implementation(libs.bundles.google.play.feature.delivery)
     implementation(libs.bundles.google.play.review)
+    implementation(libs.google.play.app.update)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(platform(grunt.koin.bom))

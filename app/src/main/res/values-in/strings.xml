@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Brainwallet has upgraded to using a pin 6 angka. Tap here to upgrade. Brainwallet telah ditingkatkan untuk menggunakan pin 6 angka. Ketuk di sini untuk meningkatkan.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Tingkatkan PIN</string>
+    <string name="AppUpdate.title">Pembaruan tersedia!</string>
+    <string name="AppUpdate.message">Versi baru Brainwallet tersedia di Google Play dengan fitur dan perbaikan baru.</string>
+    <string name="AppUpdate.update">Perbarui</string>
+    <string name="AppUpdate.later">Nanti</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Disalin ke papan klip.</string>
     <!-- Share via email button label -->
@@ -179,10 +183,6 @@
     <string name="ManageWallet.balance">Saldo Kartu</string>
     <string name="show_seed_label">Menunjukkan</string>
     <string name="settings_show_seed">Tunjukkan frase seed saya</string>
-    <string name="sync_preferences">Preferensi Sinkronisasi: %1$s positif palsu</string>
-    <string name="radio_low_privacy">Privasi rendah (~19 menit)</string>
-    <string name="radio_semi_private">Semi-pribadi (~42 menit)</string>
-    <string name="radio_anonymous">Anonim (~77 menit)</string>
     <string name="ConfirmationAllFees.Label">Biaya:</string>
     <string name="ok">OK</string>
     <string name="back">Kembali</string>
@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">Sinkronisasi lebih konsisten dan cepat</string>
     <string name="export_transactions_title_0">Ekspor Transaksi Anda</string>
     <string name="export_transactions_description_1">Dapatkan dalam format CSV atau PDF</string>
+    <string name="filter_mode_label">Mode filter:</string>
+    <string name="filter_mode_description">Filter Compact memanfaatkan multi-core dan penggunaan memori tinggi, Bloom adalah mode warisan</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Sinkronisasi: %1$s</string>
 </resources>

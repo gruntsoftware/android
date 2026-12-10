@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">6자리 PIN을 사용하도록 브레드가 업그레이드되었습니다. 업그레이드하려면 여기를 탭하세요.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">PIN 업그레이드</string>
+    <string name="AppUpdate.title">업데이트 가능!</string>
+    <string name="AppUpdate.message">새로운 기능과 수정 사항이 포함된 Brainwallet 새 버전이 Google Play에 있습니다.</string>
+    <string name="AppUpdate.update">업데이트</string>
+    <string name="AppUpdate.later">나중에</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">클립보드에 복사되었습니다.</string>
     <!-- Share via email button label -->
@@ -179,10 +183,6 @@
     <string name="ManageWallet.balance">밸런스</string>
     <string name="show_seed_label">보여주다</string>
     <string name="settings_show_seed">내 시드 문구 표시</string>
-    <string name="sync_preferences">동기화 기본 설정: %1$s 오탐지</string>
-    <string name="radio_low_privacy">낮은 프라이버시(~19분)</string>
-    <string name="radio_semi_private">세미 프라이빗(~42분)</string>
-    <string name="radio_anonymous">익명(~77분)</string>
     <string name="ConfirmationAllFees.Label">수수료:</string>
     <string name="ok">좋아요</string>
     <string name="back">뒤쪽에</string>
@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">더 안정적이고 빠른 동기화</string>
     <string name="export_transactions_title_0">거래 내역 내보내기</string>
     <string name="export_transactions_description_1">CSV 또는 PDF 형식으로 받기</string>
+    <string name="filter_mode_label">필터 모드:</string>
+    <string name="filter_mode_description">Compact 필터는 멀티코어와 높은 메모리 사용률을 활용하며, Bloom은 레거시 모드입니다</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">동기화 중: %1$s</string>
 </resources>

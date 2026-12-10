@@ -8,6 +8,8 @@ import android.security.keystore.UserNotAuthenticatedException;
 import com.brainwallet.BrainwalletApp;
 import com.brainwallet.data.model.LtcStats;
 import com.brainwallet.data.model.ApiPeer;
+import com.brainwallet.data.repository.CompactFilterPeersRepository;
+import com.brainwallet.data.repository.CompactFilterPeersRepositoryKt;
 import com.brainwallet.data.repository.SelectedPeersRepository;
 import com.brainwallet.data.repository.SelectedPeersRepositoryKt;
 import com.brainwallet.data.source.PeerManagerSource;
@@ -151,6 +153,16 @@ public final class BRPeerManager {
         Timber.d("timber: networkIsReachable");
         return BRWalletManager.getInstance().isNetworkAvailable(BrainwalletApp.getBreadContext());
     }
+    /**
+     * Starts a full sync. Core's rescan only rewinds its chain in memory, so the saved blocks are deleted
+     * first: a relaunch mid-sync then resumes from the blocks core saves, not the old tip. Call off the main thread.
+     */
+    public static void startFullSync(Context ctx) {
+        BRSharedPrefs.putStartHeight(ctx, 0);
+        MerkleBlockDataSource.getInstance(ctx).deleteAllBlocks();
+        getInstance().rescan();
+    }
+
     @Suppress(names = "unused") // called via BRPeerManager callback
     public static void deleteBlocks() {
         Timber.d("timber: deleteBlocks");
@@ -249,7 +261,7 @@ public final class BRPeerManager {
      *       with no address yet) hands {@code ""} to the native {@code setFixedPeer} - it
      *       disconnects, restores the full mainnet connection count and clears the peer
      *       array; a resolved trusted node is pinned as the single fixed peer;</li>
-     *   <li>{@code wrapConnectV2()} reconnects, which restarts the sync against the freshly
+     *   <li>{@code loadPeerFilters()} reconnects, which restarts the sync against the freshly
      *       rebuilt peer array (random mainnet peers, or the pinned trusted node).</li>
      * </ol>
      */
@@ -266,7 +278,7 @@ public final class BRPeerManager {
         } else {
             Timber.d("timber: updateFixedPeer: succeeded");
         }
-        wrapConnectV2();
+        loadPeerFilters();
     }
 
     public void networkChanged(boolean isOnline) {
@@ -274,7 +286,7 @@ public final class BRPeerManager {
             BRExecutor.getInstance().forLightWeightBackgroundTasks().execute(new Runnable() {
                 @Override
                 public void run() {
-                    wrapConnectV2();
+                    loadPeerFilters();
                 }
             });
     }
@@ -295,27 +307,76 @@ public final class BRPeerManager {
         });
     }
 
+    // core BWFilterMode values
+    static final int FILTER_MODE_BLOOM = 0;
+    static final int FILTER_MODE_COMPACT = 1;
+
     /**
-     * Hands core the current peers from the nodes API, then connects.
+     * Applies the filter mode preference, hands core the nodes API peers that mode uses, then connects.
      */
-    public void wrapConnectV2() {
-        applyApiPeers(featureSelectedPeersEnabled() ? fetchSelectedPeers() : Collections.emptyList());
-        connect();
+    public void loadPeerFilters() {
+        // before create() the mode reads as bloom, so an early call would fetch peers core can't use
+        if (!isCreated()) return;
+        applyFilterModePreference();
+        int mode = getFilterMode();
+        boolean useApiPeers = featureSelectedPeersEnabled();
+        List<ApiPeer> bloomPeers = useApiPeers && usesBloomApiPeers(mode)
+                ? fetchSelectedPeers() : Collections.<ApiPeer>emptyList();
+        List<ApiPeer> compactFilterPeers = useApiPeers && usesCompactFilterApiPeers(mode)
+                ? fetchCompactFilterPeers() : Collections.<ApiPeer>emptyList();
+        applyApiPeers(bloomPeers, compactFilterPeers);
+        connectToPeers();
     }
 
-    private void applyApiPeers(List<ApiPeer> apiPeers) {
-        int count = apiPeers.size();
-        String[] hosts = new String[count];
-        int[] ports = new int[count];
-        long[] services = new long[count];
-        for (int i = 0; i < count; i++) {
-            ApiPeer peer = apiPeers.get(i);
-            hosts[i] = peer.getHost();
-            ports[i] = peer.getPort();
-            services[i] = peer.getServices();
+    private void applyFilterModePreference() {
+        Context ctx = BrainwalletApp.getBreadContext();
+        boolean usingCompactFilters = ctx == null || BRSharedPrefs.getUsingCompactFilters(ctx);
+        setFilterMode(filterModeFor(usingCompactFilters));
+    }
+
+    static int filterModeFor(boolean usingCompactFilters) {
+        return usingCompactFilters ? FILTER_MODE_COMPACT : FILTER_MODE_BLOOM;
+    }
+
+    // bloom api peers are used in bloom and both modes, compact filter api peers in compact and both
+    static boolean usesBloomApiPeers(int filterMode) {
+        return filterMode != FILTER_MODE_COMPACT;
+    }
+
+    static boolean usesCompactFilterApiPeers(int filterMode) {
+        return filterMode != FILTER_MODE_BLOOM;
+    }
+
+    // an empty list clears that kind of api peer in core
+    private void applyApiPeers(List<ApiPeer> bloomPeers, List<ApiPeer> compactFilterPeers) {
+        PeerArrays bloom = new PeerArrays(bloomPeers);
+        int accepted = setApiPeers(bloom.hosts, bloom.ports, bloom.services);
+        Timber.d("timber: applyApiPeers: core accepted %d of %d api peer(s)", accepted, bloomPeers.size());
+
+        PeerArrays compact = new PeerArrays(compactFilterPeers);
+        int acceptedCompact = setCompactFilterApiPeers(compact.hosts, compact.ports, compact.services);
+        Timber.d("timber: applyApiPeers: core accepted %d of %d compact filter api peer(s)",
+                acceptedCompact, compactFilterPeers.size());
+    }
+
+    // parallel arrays the JNI api peer setters take
+    static final class PeerArrays {
+        final String[] hosts;
+        final int[] ports;
+        final long[] services;
+
+        PeerArrays(List<ApiPeer> peers) {
+            int count = peers.size();
+            hosts = new String[count];
+            ports = new int[count];
+            services = new long[count];
+            for (int i = 0; i < count; i++) {
+                ApiPeer peer = peers.get(i);
+                hosts[i] = peer.getHost();
+                ports[i] = peer.getPort();
+                services[i] = peer.getServices();
+            }
         }
-        int accepted = setApiPeers(hosts, ports, services);
-        Timber.d("timber: applyApiPeers: core accepted %d of %d api peer(s)", accepted, count);
     }
 
     public static boolean featureSelectedPeersEnabled() {
@@ -341,6 +402,16 @@ public final class BRPeerManager {
         }
     }
 
+    private static List<ApiPeer> fetchCompactFilterPeers() {
+        try {
+            CompactFilterPeersRepository repository = KoinJavaComponent.get(CompactFilterPeersRepository.class);
+            return CompactFilterPeersRepositoryKt.fetchCompactFilterPeersBlocking(repository);
+        } catch (RuntimeException e) {
+            Timber.w(e, "timber: fetchCompactFilterPeers: falling back to core's own peers");
+            return Collections.emptyList();
+        }
+    }
+
     public static void setOnSyncFinished(OnSyncSucceeded listener) {
         onSyncFinished = listener;
     }
@@ -359,19 +430,12 @@ public final class BRPeerManager {
         BRSharedPrefs.putLastBlockHeight(ctx, blockHeight);
     }
 
-    // All native methods below are instance methods on this singleton, marked synchronized:
-    // the JVM acquires this instance's monitor before entering native code and holds it until
-    // the native call returns. Since getInstance() always hands back the same object, this
-    // serializes every caller's access to the shared native BRPeerManager* - in particular it
-    // prevents connect() (which can spawn new native peer/DNS threads) from ever running
-    // concurrently with peerManagerFreeEverything() (which destroys the manager's mutex and
-    // frees it), which was letting a still-running background thread call pthread_mutex_lock()
-    // on an already-destroyed mutex (FORTIFY abort, Crashlytics issue 85c581edcdb39b941df627e7b1324a71).
+    // All native methods below are instance methods on this singleton, marked synchronized
     public native synchronized String getCurrentPeerName();
 
-    public native synchronized void create(int earliestKeyTime, int blockCount, int peerCount, double fpRate);
+    public native synchronized void create(int earliestKeyTime, int blockCount, int peerCount);
 
-    public native synchronized void connect();
+    public native synchronized void connectToPeers();
 
     public native synchronized void putPeer(byte[] peerAddress, byte[] peerPort, byte[] peerTimeStamp);
 
@@ -390,6 +454,12 @@ public final class BRPeerManager {
     public native synchronized boolean setFixedPeer(String node, int port);
 
     public native synchronized int setApiPeers(String[] hosts, int[] ports, long[] services);
+
+    public native synchronized int setCompactFilterApiPeers(String[] hosts, int[] ports, long[] services);
+
+    public native synchronized void setFilterMode(int mode);
+
+    public native synchronized int getFilterMode();
 
     public native synchronized int getEstimatedBlockHeight();
 

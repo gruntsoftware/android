@@ -74,6 +74,10 @@
     <string name="Prompts.UpgradePin.body">Loaf è stato aggiornato all\'utilizzo di un PIN a 6 cifre. Tocca qui per aggiornare.</string>
     <!-- Upgrade PIN prompt title. -->
     <string name="Prompts.UpgradePin.title">Aggiorna il PIN</string>
+    <string name="AppUpdate.title">Aggiornamento disponibile!</string>
+    <string name="AppUpdate.message">Una nuova versione di Brainwallet è disponibile su Google Play con nuove funzionalità e correzioni.</string>
+    <string name="AppUpdate.update">Aggiorna</string>
+    <string name="AppUpdate.later">Più tardi</string>
     <!-- Address copied message. -->
     <string name="Receive.copied">Copiato negli appunti.</string>
     <!-- Share via email button label -->
@@ -179,10 +183,6 @@
     <string name="ManageWallet.balance">Saldo</string>
     <string name="show_seed_label">Spettacolo</string>
     <string name="settings_show_seed">Mostra la mia frase seme</string>
-    <string name="sync_preferences">Preferenza di sincronizzazione: %1$s falsi positivi</string>
-    <string name="radio_low_privacy">Bassa privacy (~19 minuti)</string>
-    <string name="radio_semi_private">Semi-privato (~42 minuti)</string>
-    <string name="radio_anonymous">Anonimo (~77 minuti)</string>
     <string name="ConfirmationAllFees.Label">Commissioni:</string>
     <string name="ok">OK</string>
     <string name="back">Indietro</string>
@@ -372,4 +372,9 @@
     <string name="trusted_node_entry_description_1">Sincronizzazione più coerente e veloce</string>
     <string name="export_transactions_title_0">Esporta le tue Transazioni</string>
     <string name="export_transactions_description_1">Ottienile in CSV o PDF</string>
+    <string name="filter_mode_label">Modalità filtro:</string>
+    <string name="filter_mode_description">I filtri Compact sfruttano multi-core e utilizzo elevato di memoria, Bloom è la modalità legacy</string>
+    <string name="filter_mode_compact">Compact</string>
+    <string name="filter_mode_bloom">Bloom</string>
+    <string name="syncing_with_mode">Sincronizzazione: %1$s</string>
 </resources>

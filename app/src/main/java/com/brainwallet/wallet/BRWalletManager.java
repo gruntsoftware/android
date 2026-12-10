@@ -487,7 +487,6 @@ public class BRWalletManager implements WalletOperations,
             }
             BRWalletManager m = BRWalletManager.getInstance();
             final BRPeerManager pm = BRPeerManager.getInstance();
-            double fpRate = BRSharedPrefs.getFalsePositivesRate(ctx);
 
             Timber.d("timber: Showing seed fragment");
 
@@ -538,12 +537,12 @@ public class BRWalletManager implements WalletOperations,
 
                 int walletTime = BRKeyStore.getWalletCreationTime(ctx);
 
-                Timber.d("timber: initWallet: walletTime: %s user preferred fpRate: %f", walletTime, fpRate);
-                pm.create(walletTime, blocksCount, peersCount, fpRate);
+                Timber.d("timber: initWallet: walletTime: %s", walletTime);
+                pm.create(walletTime, blocksCount, peersCount);
                 BRPeerManager.getInstance().updateFixedPeer(ctx);
             }
 
-            pm.wrapConnectV2();
+            pm.loadPeerFilters();
             if (BRSharedPrefs.getStartHeight(ctx) == 0) {
                 BRExecutor.getInstance().forLightWeightBackgroundTasks().execute(new Runnable() {
                     @Override

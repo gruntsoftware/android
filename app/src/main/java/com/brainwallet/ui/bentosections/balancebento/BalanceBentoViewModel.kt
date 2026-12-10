@@ -7,6 +7,7 @@ import com.brainwallet.data.repository.LtcRepository
 import com.brainwallet.data.repository.SettingRepository
 import com.brainwallet.data.repository.TxRepository
 import com.brainwallet.data.source.PeerManagerSource
+import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.tools.sqlite.TransactionDataSource
 import com.brainwallet.ui.BrainwalletViewModel
 import com.brainwallet.wallet.BRPeerManager
@@ -53,6 +54,7 @@ class BalanceBentoViewModel(
                         lastTimeStamp = formatter.format(Date(blockInfo.timestamp * 1000L)),
                         syncProgress = blockInfo.syncProgress,
                         brainwalletIsSyncing = blockInfo.syncProgress <= 0.999f,
+                        usingCompactFilters = usingCompactFilters(),
                     )
                 }
                 Timber.d("brainwalletIsSyncing Collecting PeerManager %s", state.value.brainwalletIsSyncing)
@@ -126,6 +128,9 @@ class BalanceBentoViewModel(
         }
     }
 
+    private fun usingCompactFilters(): Boolean =
+        runCatching { BRSharedPrefs.getUsingCompactFilters(app) }.getOrDefault(true)
+
     override fun onEvent(event: BalanceBentoEvent) {
         when (event) {
             is BalanceBentoEvent.OnLoad -> {
@@ -137,7 +142,8 @@ class BalanceBentoViewModel(
                         fiatCode = currentSettings.currency.code,
                         symbol = currentSettings.currency.symbol,
                         syncProgress = syncProgress,
-                        brainwalletIsSyncing = syncProgress <= 0.999f
+                        brainwalletIsSyncing = syncProgress <= 0.999f,
+                        usingCompactFilters = usingCompactFilters(),
                     )
                 }
             }

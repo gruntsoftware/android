@@ -25,7 +25,7 @@
 **Keys never leave your device.** Private keys are generated and held in the Android Keystore, not in Brainwallet's infrastructure — we never have custody of your funds and no backend path to recover them for you.
 
 **Built on open standards**, not a proprietary protocol:
-- [SPV](https://github.com/bitcoin/bips/blob/master/bip-0037.mediawiki) for fast sync without running a full node
+- SPV for fast sync without running a full node, using [BIP157](https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki)/[BIP158](https://github.com/bitcoin/bips/blob/master/bip-0158.mediawiki) compact block filters by default, or [BIP37](https://github.com/bitcoin/bips/blob/master/bip-0037.mediawiki) bloom filters
 - [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) deterministic wallets
 - [BIP38](https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki) import of password-protected paper wallets
 - [BIP70](https://github.com/bitcoin/bips/blob/master/bip-0070.mediawiki) payment protocol support
@@ -36,6 +36,8 @@
 - Send/receive LTC with real-time fee estimation and fiat conversion
 - Games to help you memorize your seed phrase (Check out Fallinmoji!)
 - PIN app lock
+- Choose Compact or Bloom filter sync in Settings
+- Tells you when a newer version is on Google Play
 - Buy/sell LTC and gift cards via in-app widgets
 - Modern Jetpack Compose UI, with a legacy Java/UIKit-era codebase still being progressively migrated
 
@@ -71,6 +73,30 @@ Brainwallet Android is released under the [MIT License](LICENSE).
 ## Release Notes
 
 For the full, up-to-date changelog see [GitHub Releases](https://github.com/gruntsoftware/android/releases) and the [compare view](https://github.com/gruntsoftware/android/compare). Highlights from recent versions:
+
+---
+
+### **v4.16.0**
+---
+#### ✨ New Features
+**Compact block filter sync** — the wallet now syncs with BIP157/158 compact block filters by default, using peers from the nodes API's compact-filter list. Core moves to `72f85a6`, the same pin as iOS. A new **Filter mode** switch in Settings picks Compact or Bloom and applies straight away by reconnecting, and the balance bento shows "Syncing: Compact" or "Syncing: Bloom". The new strings are translated into all 21 locales (#346, #347).
+
+**Update available notice** — when a newer version of Brainwallet is on Google Play, the main screen shows an **Update available!** dialog three seconds after it opens. **Update** opens the Play Store page and **Later** closes it. Each Play version is announced only once, and the dialog is translated into all 22 app languages (#350).
+
+#### 🐛 Bug Fixes
+- **A full resync started before a relaunch now resumes** instead of showing 100% (#346).
+- **Fixed a crash at the end of a full resync** — core now walks a chain of out-of-order blocks in a loop instead of recursing, which overflowed the peer thread's stack (core `31cca6e`, gruntsoftware/core#47, #348).
+- **Disconnecting from peers can no longer hang** right after a connect, and peer sockets are never closed twice (gruntsoftware/core#48, #348).
+- **No wasted peer request at launch** — a network-up event could load peers before core's peer manager existed, fetching bloom peers that core then rejected. Peers now load only once the peer manager exists (#348).
+
+#### 🔧 Improvements
+- **Simpler full sync** — the screen that asked for a bloom filter false-positive rate is gone. Tapping Sync in Settings now shows a confirm dialog and starts the full sync. Bloom syncs always start at core's default rate (0.001), and compact filter syncs are unaffected (#349).
+- Peer connection methods renamed to say what they do: `wrapConnectV2()` → `loadPeerFilters()`, native `connect()` → `connectToPeers()` (#348).
+
+#### 🔧 Chores
+- Version bumped: **v4.15.0 (202506379) → v4.16.0 (202506382)**
+
+**Full Changelog**: https://github.com/gruntsoftware/android/compare/v4.15.0...v4.16.0
 
 ---
 
@@ -141,7 +167,7 @@ For the full, up-to-date changelog see [GitHub Releases](https://github.com/grun
 **Set a trusted peer node to speed syncing** — the wallet's blockchain sync can now be pinned to a specific trusted Litecoin node instead of random mainnet peers. Under **Settings → Blockchain: Litecoin → Peer sync mode**, toggle between "Litecoin mainnet" (default random peer discovery) and a trusted node whose IPv4 address and port you enter. Flipping the toggle stops the running sync and restarts it in the chosen mode.
 
 - `BRKeyStore` gains dedicated fields for the trusted‑node host, port, and sync‑mode preference (#298).
-- `BRPeerManager.resolveTrustedFixedPeer()` is gated on that preference, so "Litecoin mainnet" mode clears any pinned peer even when a trusted address is still stored; `updateFixedPeer()` does an explicit stop → re‑resolve → restart (`SyncThreadManager.stopSyncing()` before `setFixedPeer` + `wrapConnectV2`) in both directions, and `SettingsViewModel.OnTrustedNodeToggle` applies it to the live sync rather than only on next launch (#300).
+- `BRPeerManager.resolveTrustedFixedPeer()` is gated on that preference, so "Litecoin mainnet" mode clears any pinned peer even when a trusted address is still stored; `updateFixedPeer()` does an explicit stop → re‑resolve → restart (`SyncThreadManager.stopSyncing()` before `setFixedPeer` + `loadPeerFilters`) in both directions, and `SettingsViewModel.OnTrustedNodeToggle` applies it to the live sync rather than only on next launch (#300).
 - `core` submodule `7b88d54` → `683d7e2` ([gruntsoftware/core#24](https://github.com/gruntsoftware/core/pull/24)): `_BRPeerManagerFindPeersV2` now honours `manager->fixedPeer` — previously a fixed peer was set but never used, so sync still went out to random hardcoded peers. The bloom‑filter false‑positive rate is also tied to the mode: `BLOOM_TRUSTED_FALSEPOSITIVE_RATE` (0.1) while pinned to a single trusted node so it can't tell which addresses are yours, `BLOOM_DEFAULT_FALSEPOSITIVE_RATE` (0.001) on a mainnet (re)start.
 
 #### 🐛 Bug Fixes

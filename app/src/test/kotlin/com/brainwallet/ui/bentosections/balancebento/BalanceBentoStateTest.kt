@@ -15,7 +15,7 @@ class BalanceBentoStateTest {
         assertTrue(state.darkMode)
         assertEquals("USD", state.fiatCode)
         assertEquals("$", state.symbol)
-        assertEquals("Syncing...", state.topMessage)
+        assertTrue(state.usingCompactFilters)
         assertEquals("", state.lastTimeStamp)
         assertEquals(0.5f, state.syncProgress)
         assertEquals(0, state.currentBlockHeight)
@@ -65,11 +65,11 @@ class BalanceBentoStateTest {
         val state = BalanceBentoState(
             brainwalletIsSyncing = false,
             syncProgress = 1.0f,
-            topMessage = "Synced"
+            usingCompactFilters = false
         )
         assertFalse(state.brainwalletIsSyncing)
         assertEquals(1.0f, state.syncProgress)
-        assertEquals("Synced", state.topMessage)
+        assertFalse(state.usingCompactFilters)
     }
 
     @Test
