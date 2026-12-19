@@ -379,6 +379,5 @@
     <string name="syncing_with_mode">동기화 중: %1$s</string>
     <string name="bottom_nav_item_share_title">공유</string>
     <string name="chat_bubble_tab_description">채팅 말풍선</string>
-    <string name="share_invite_message">안녕하세요! Litecoin을 주고받을 때 Brainwallet을 쓰고 있어요. 여기서 다운로드할 수 있어요: %1$s. 그러면 몇 분 만에 서로 Litecoin을 보낼 수 있어요.</string>
     <string name="share_no_messaging_app">메시지 앱을 찾을 수 없습니다. 대신 복사를 사용하세요.</string>
 </resources>

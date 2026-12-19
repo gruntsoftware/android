@@ -291,6 +291,5 @@
     <string name="syncing_with_mode">Synchroniseren: %1$s</string>
     <string name="bottom_nav_item_share_title">Delen</string>
     <string name="chat_bubble_tab_description">Chatballon</string>
-    <string name="share_invite_message">Hoi! Ik gebruik Brainwallet om Litecoin te versturen en te ontvangen. Je kunt het hier downloaden: %1$s. Dan kunnen we elkaar binnen een paar minuten Litecoin sturen.</string>
     <string name="share_no_messaging_app">Geen berichtenapp gevonden. Gebruik in plaats daarvan Kopiëren.</string>
 </resources>

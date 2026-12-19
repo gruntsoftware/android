@@ -380,6 +380,5 @@
     <string name="syncing_with_mode">Senkronizasyon: %1$s</string>
     <string name="bottom_nav_item_share_title">Paylaş</string>
     <string name="chat_bubble_tab_description">Sohbet balonu</string>
-    <string name="share_invite_message">Selam! Litecoin göndermek ve almak için Brainwallet kullanıyorum. Buradan indirebilirsin: %1$s. Sonra birbirimize dakikalar içinde Litecoin gönderebiliriz.</string>
     <string name="share_no_messaging_app">Mesajlaşma uygulaması bulunamadı. Bunun yerine Kopyala\'yı kullan.</string>
 </resources>

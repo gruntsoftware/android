@@ -291,6 +291,5 @@
     <string name="syncing_with_mode">Synkroniserar: %1$s</string>
     <string name="bottom_nav_item_share_title">Dela</string>
     <string name="chat_bubble_tab_description">Chattbubbla</string>
-    <string name="share_invite_message">Hej! Jag använder Brainwallet för att skicka och ta emot Litecoin. Du kan ladda ner den här: %1$s. Sen kan vi skicka Litecoin till varandra på några minuter.</string>
     <string name="share_no_messaging_app">Ingen meddelandeapp hittades. Använd Kopiera i stället.</string>
 </resources>

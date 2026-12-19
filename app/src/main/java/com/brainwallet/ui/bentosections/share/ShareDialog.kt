@@ -46,26 +46,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.brainwallet.R
-import com.brainwallet.constants.BWConstants
 import com.brainwallet.constants.bentoBorderWidth
 import com.brainwallet.constants.bentoSpacer
 import com.brainwallet.data.model.AppSetting
+import com.brainwallet.data.source.RemoteConfigSource
 import com.brainwallet.tools.manager.AnalyticsManager
 import com.brainwallet.ui.theme.BrainwalletAppTheme
 import com.brainwallet.ui.theme.DesignTheme
+import org.koin.compose.koinInject
 
 /**
- * Modal for inviting someone to Brainwallet. The message is prefilled with
- * [BWConstants.SHARE_DOWNLOAD_URL] and can be edited before sharing or copying.
+ * Modal for inviting someone to Brainwallet. The message comes from the Remote Config
+ * key [RemoteConfigSource.KEY_SHARE_MESSAGE_CONTENT] and can be edited before sharing or copying.
  */
 @Composable
 fun ShareDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
+    remoteConfigSource: RemoteConfigSource = koinInject(),
 ) {
     val context = LocalContext.current
-    val defaultMessage = stringResource(R.string.share_invite_message, BWConstants.SHARE_DOWNLOAD_URL)
-    var message by rememberSaveable { mutableStateOf(defaultMessage) }
+    var message by rememberSaveable {
+        mutableStateOf(remoteConfigSource.getString(RemoteConfigSource.KEY_SHARE_MESSAGE_CONTENT).trim())
+    }
     val whatsAppPackage = remember { installedWhatsAppPackage(context) }
 
     ShareDialogContent(
@@ -240,10 +243,8 @@ private fun ShareDialogPreview() {
     BrainwalletAppTheme(appSetting) {
         ShareDialogContent(
             modifier = Modifier.padding(12.dp),
-            message = stringResource(
-                R.string.share_invite_message,
-                BWConstants.SHARE_DOWNLOAD_URL
-            ),
+            message = "Hey! I'm using Brainwallet to send and receive Litecoin in minutes. " +
+                "Get it here: https://download.brainwallet.co.",
             onWhatsAppClick = {},
         )
     }

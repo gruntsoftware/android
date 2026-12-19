@@ -379,6 +379,5 @@
     <string name="syncing_with_mode">Sinkronisasi: %1$s</string>
     <string name="bottom_nav_item_share_title">Bagikan</string>
     <string name="chat_bubble_tab_description">Gelembung chat</string>
-    <string name="share_invite_message">Hai! Aku pakai Brainwallet untuk kirim dan terima Litecoin. Kamu bisa unduh di sini: %1$s. Nanti kita bisa saling kirim Litecoin dalam hitungan menit.</string>
     <string name="share_no_messaging_app">Aplikasi pesan tidak ditemukan. Gunakan Salin saja.</string>
 </resources>

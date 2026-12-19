@@ -291,6 +291,5 @@
     <string name="syncing_with_mode">सिंक हो रहा है: %1$s</string>
     <string name="bottom_nav_item_share_title">शेयर</string>
     <string name="chat_bubble_tab_description">चैट बबल</string>
-    <string name="share_invite_message">नमस्ते! Litecoin भेजने और पाने के लिए Brainwallet मेरा वॉलेट है। आप इसे यहाँ से डाउनलोड कर सकते हैं: %1$s फिर हम कुछ ही मिनटों में एक-दूसरे को Litecoin भेज सकते हैं।</string>
     <string name="share_no_messaging_app">कोई मैसेजिंग ऐप नहीं मिला। इसके बजाय कॉपी का उपयोग करें।</string>
 </resources>

@@ -363,6 +363,5 @@
     <string name="syncing_with_mode">Sincronizando: %1$s</string>
     <string name="bottom_nav_item_share_title">Compartir</string>
     <string name="chat_bubble_tab_description">Burbuja de chat</string>
-    <string name="share_invite_message">¡Hola! Uso Brainwallet para enviar y recibir Litecoin. Puedes descargarlo aquí: %1$s. Luego podremos enviarnos Litecoin en minutos.</string>
     <string name="share_no_messaging_app">No se encontró ninguna app de mensajería. Usa Copiar en su lugar.</string>
 </resources>

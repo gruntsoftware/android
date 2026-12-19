@@ -376,6 +376,5 @@
     <string name="syncing_with_mode">Синхронізація: %1$s</string>
     <string name="bottom_nav_item_share_title">Поділитися</string>
     <string name="chat_bubble_tab_description">Бульбашка чату</string>
-    <string name="share_invite_message">Привіт! Я користуюся Brainwallet, щоб надсилати й отримувати Litecoin. Завантажити можна тут: %1$s. Потім зможемо надсилати одне одному Litecoin за лічені хвилини.</string>
     <string name="share_no_messaging_app">Не знайдено застосунку для повідомлень. Скористайтеся кнопкою «Копія».</string>
 </resources>

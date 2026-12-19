@@ -379,6 +379,5 @@
     <string name="syncing_with_mode">同步中：%1$s</string>
     <string name="bottom_nav_item_share_title">分享</string>
     <string name="chat_bubble_tab_description">聊天泡泡</string>
-    <string name="share_invite_message">嘿！我在用 Brainwallet 收發 Litecoin，之後我們幾分鐘內就能互相轉 Litecoin。下載連結：%1$s</string>
     <string name="share_no_messaging_app">找不到訊息應用程式，請改用「複製」。</string>
 </resources>

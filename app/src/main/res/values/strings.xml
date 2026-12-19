@@ -399,7 +399,6 @@
     <string name="pre_restore_button_title">Restore your Brainwallet</string>
     <string name="bottom_nav_item_share_title">Share</string>
     <string name="chat_bubble_tab_description">A chat bubble</string>
-    <string name="share_invite_message">Hey! I\'m using Brainwallet to send and receive Litecoin in minutes. Get it here: %1$s.</string>
     <string name="share_no_messaging_app">No messaging app found. Use Copy instead.</string>
     <string name="share_via_messages" translatable="false">Messages</string>
     <string name="share_via_whatsapp" translatable="false">WhatsApp</string>
