@@ -45,7 +45,7 @@ android {
         minSdk = 29
         targetSdk = 36
         versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506385
-        versionName = "v4.16.0"
+        versionName = "v4.16.1"
         multiDexEnabled = true
         base.archivesName.set("${defaultConfig.versionName}(${defaultConfig.versionCode})")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
