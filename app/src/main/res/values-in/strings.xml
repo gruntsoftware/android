@@ -250,14 +250,13 @@
     <string name="buy_litecoin_desc">Disetorkan ke Alamat LTC Anda:</string>
     <string name="buy_litecoin_button_moonpay">Beli dengan Moonpay</string>
     <string name="new_address">Alamat Baru</string>
-    <string name="bottom_nav_item_buy_receive_title">Beli / Terima</string>
+    <string name="bottom_nav_item_buy_receive_title">Beli</string>
     <string name="custom">Kustom</string>
     <string name="reset_start_over">Atur Ulang / Mulai Lagi</string>
     <string name="cta_export_transaction">Ekspor Data Transaksi</string>
     <string name="game_hub_title">Pusat Game</string>
     <string name="game_hub_tagline">Apakah kamu cukup hebat untuk menjadi nomor 1?</string>
     <string name="send_tab_description">Ikon pesawat kertas untuk mewakili aksi Kirim</string>
-    <string name="buy_receive_tab_description">Dua panah yang mewakili pembelian dan penerimaan Litecoin</string>
     <string name="game_hub_tab_description">kontroler game</string>
     <string name="history_tab_description">panah melingkar berputar berlawanan arah jarum jam</string>
     <string name="history_title">Riwayat</string>
@@ -377,4 +376,10 @@
     <string name="filter_mode_compact">Compact</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">Sinkronisasi: %1$s</string>
+    <string name="bottom_nav_item_share_title">Bagikan</string>
+    <string name="chat_bubble_tab_description">Gelembung chat</string>
+    <string name="share_no_messaging_app">Aplikasi pesan tidak ditemukan. Gunakan Salin saja.</string>
+    <string name="receive_modal_title">Beli atau Terima LTC</string>
+    <string name="new_address_label">Ketuk untuk menyalin alamat ini</string>
+    <string name="buy_tab_description">Kantong uang</string>
 </resources>
