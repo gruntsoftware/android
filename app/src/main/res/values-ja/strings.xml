@@ -377,4 +377,8 @@
     <string name="filter_mode_compact">コンパクト</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">同期中: %1$s</string>
+    <string name="bottom_nav_item_share_title">シェア</string>
+    <string name="chat_bubble_tab_description">チャットの吹き出し</string>
+    <string name="share_invite_message">やあ！LitecoinのやりとりにBrainwalletを使っています。数分でお互いにLitecoinを送り合えるので、ここからダウンロードしてね: %1$s</string>
+    <string name="share_no_messaging_app">メッセージアプリが見つかりません。代わりにコピーを使ってください。</string>
 </resources>

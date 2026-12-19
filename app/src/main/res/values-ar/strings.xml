@@ -289,4 +289,8 @@
     <string name="filter_mode_compact">مضغوط</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">جاري المزامنة: %1$s</string>
+    <string name="bottom_nav_item_share_title">مشاركة</string>
+    <string name="chat_bubble_tab_description">فقاعة دردشة</string>
+    <string name="share_invite_message">مرحبًا! أستخدم Brainwallet لإرسال Litecoin واستلامه، ولاحقًا يمكننا أن نرسل Litecoin لبعضنا في دقائق. يمكنك تنزيله من هنا: %1$s</string>
+    <string name="share_no_messaging_app">لم يتم العثور على تطبيق مراسلة. استخدم «نسخ» بدلاً من ذلك.</string>
 </resources>

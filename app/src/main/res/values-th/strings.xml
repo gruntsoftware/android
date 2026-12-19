@@ -289,4 +289,8 @@
     <string name="filter_mode_compact">Compact</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">กำลังซิงค์: %1$s</string>
+    <string name="bottom_nav_item_share_title">แชร์</string>
+    <string name="chat_bubble_tab_description">ฟองแชท</string>
+    <string name="share_invite_message">สวัสดี! เราใช้ Brainwallet ส่งและรับ Litecoin ดาวน์โหลดได้ที่นี่: %1$s แล้วเราจะส่ง Litecoin ให้กันได้ในไม่กี่นาที</string>
+    <string name="share_no_messaging_app">ไม่พบแอปส่งข้อความ ใช้คัดลอกแทน</string>
 </resources>

@@ -289,4 +289,8 @@
     <string name="filter_mode_compact">Compacto</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">Sincronizando: %1$s</string>
+    <string name="bottom_nav_item_share_title">Compartilhar</string>
+    <string name="chat_bubble_tab_description">Balão de conversa</string>
+    <string name="share_invite_message">Oi! Estou usando o Brainwallet para enviar e receber Litecoin. Você pode baixar aqui: %1$s. Depois a gente pode enviar Litecoin um para o outro em minutos.</string>
+    <string name="share_no_messaging_app">Nenhum app de mensagens encontrado. Use Copiar.</string>
 </resources>

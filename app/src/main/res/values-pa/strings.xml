@@ -387,4 +387,8 @@
     <string name="filter_mode_compact">ਕੰਪੈਕਟ</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">ਸਿੰਕ ਹੋ ਰਿਹਾ ਹੈ: %1$s</string>
+    <string name="bottom_nav_item_share_title">شیئر</string>
+    <string name="chat_bubble_tab_description">چیٹ ببل</string>
+    <string name="share_invite_message">سلام! Litecoin بھیجن تے لین لئی میرے کول Brainwallet اے، فیر اسی کجھ منٹاں وچ اک دوجے نوں Litecoin بھیج سکدے آں۔ ایتھوں ڈاؤن لوڈ کرو: %1$s</string>
+    <string name="share_no_messaging_app">کوئی میسجنگ ایپ نہیں لبھی۔ ایہدی تھاں کاپی ورتو۔</string>
 </resources>

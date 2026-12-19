@@ -377,4 +377,8 @@
     <string name="filter_mode_compact">Компактный</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">Синхронизация: %1$s</string>
+    <string name="bottom_nav_item_share_title">Поделиться</string>
+    <string name="chat_bubble_tab_description">Облачко чата</string>
+    <string name="share_invite_message">Привет! Я пользуюсь Brainwallet, чтобы отправлять и получать Litecoin. Скачать можно здесь: %1$s. Потом сможем отправлять друг другу Litecoin за минуты.</string>
+    <string name="share_no_messaging_app">Приложение для сообщений не найдено. Используйте «Копировать».</string>
 </resources>

@@ -377,4 +377,8 @@
     <string name="filter_mode_compact">Compact</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">Synchronisation : %1$s</string>
+    <string name="bottom_nav_item_share_title">Partager</string>
+    <string name="chat_bubble_tab_description">Bulle de discussion</string>
+    <string name="share_invite_message">Salut ! J\'utilise Brainwallet pour envoyer et recevoir des Litecoin. Tu peux le télécharger ici : %1$s. Ensuite, on pourra s\'envoyer des Litecoin en quelques minutes.</string>
+    <string name="share_no_messaging_app">Aucune app de messagerie trouvée. Utilisez plutôt Copier.</string>
 </resources>

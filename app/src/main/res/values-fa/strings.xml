@@ -379,4 +379,8 @@
     <string name="filter_mode_compact">فشرده</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">هم‌زمان‌سازی: %1$s</string>
+    <string name="bottom_nav_item_share_title">اشتراک‌گذاری</string>
+    <string name="chat_bubble_tab_description">حباب گفتگو</string>
+    <string name="share_invite_message">سلام! از Brainwallet برای ارسال و دریافت Litecoin استفاده می‌کنم و بعدش می‌توانیم در چند دقیقه برای هم Litecoin بفرستیم. از اینجا دانلودش کن: %1$s</string>
+    <string name="share_no_messaging_app">هیچ برنامه پیام‌رسانی پیدا نشد. به‌جای آن از «کپی» استفاده کنید.</string>
 </resources>
