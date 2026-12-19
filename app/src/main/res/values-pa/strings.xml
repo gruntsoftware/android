@@ -260,14 +260,13 @@
     <string name="buy_litecoin_desc">آپ کے ایل ٹی سی ایڈریس پر جمع کر دیا جائے:</string>
     <string name="buy_litecoin_button_moonpay">مون پے نال خریداری کرو</string>
     <string name="new_address">نواں پتہ</string>
-    <string name="bottom_nav_item_buy_receive_title">خرید / وصول</string>
+    <string name="bottom_nav_item_buy_receive_title">خریدو</string>
     <string name="custom">حسب ضرورت</string>
     <string name="reset_start_over">ری سیٹ / دوبارہ شروع کریں</string>
     <string name="cta_export_transaction">ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ਡਾਟਾ ਐਕਸਪੋਰਟ ਕਰੋ</string>
     <string name="game_hub_title">ਗੇਮ ਹੱਬ</string>
     <string name="game_hub_tagline">ਕੀ ਤੁਸੀਂ ਪਹਿਲੇ ਨੰਬਰ ਬਣਨ ਲਈ ਕਾਫ਼ੀ ਚੰਗੇ ਹੋ?</string>
     <string name="send_tab_description">بھیجن دی کاروائی دسّن لئی کاغذی ہوائی جہاز دا آئیکن</string>
-    <string name="buy_receive_tab_description">Litecoin خریدن تے پراپت کرن نوں دسّن والے دو تیر</string>
     <string name="game_hub_tab_description">گیمنگ کنٹرولر</string>
     <string name="history_tab_description">گھڑی دیاں سوئیاں دے الٹ پاسے گھمدا گول تیر</string>
     <string name="history_title">تاریخ</string>
@@ -390,4 +389,7 @@
     <string name="bottom_nav_item_share_title">شیئر</string>
     <string name="chat_bubble_tab_description">چیٹ ببل</string>
     <string name="share_no_messaging_app">کوئی میسجنگ ایپ نہیں لبھی۔ ایہدی تھاں کاپی ورتو۔</string>
+    <string name="receive_modal_title">LTC خریدو یا وصول کرو</string>
+    <string name="new_address_label">ایہ پتہ کاپی کرن لئی ٹیپ کرو</string>
+    <string name="buy_tab_description">پیسیاں دی تھیلی</string>
 </resources>

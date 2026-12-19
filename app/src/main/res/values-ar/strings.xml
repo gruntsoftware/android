@@ -162,14 +162,13 @@
     <string name="buy_litecoin_desc">يتم إيداعها في عنوان LTC الخاص بك:</string>
     <string name="buy_litecoin_button_moonpay">الشراء باستخدام Moonpay</string>
     <string name="new_address">العنوان الجديد</string>
-    <string name="bottom_nav_item_buy_receive_title">شراء / تلقي</string>
+    <string name="bottom_nav_item_buy_receive_title">شراء</string>
     <string name="custom">مخصص</string>
     <string name="reset_start_over">إعادة تعيين / البدء من جديد</string>
     <string name="cta_export_transaction">تصدير بيانات المعاملة</string>
     <string name="game_hub_title">مركز الألعاب</string>
     <string name="game_hub_tagline">هل أنت جيد بما يكفي لتكون رقم 1؟</string>
     <string name="send_tab_description">أيقونة طائرة ورقية تمثل إجراء الإرسال</string>
-    <string name="buy_receive_tab_description">سهمان يمثلان شراء واستقبال لايتكوين</string>
     <string name="game_hub_tab_description">وحدة تحكم في الألعاب</string>
     <string name="history_tab_description">سهم دائري يدور عكس اتجاه عقارب الساعة</string>
     <string name="history_title">تاريخ</string>
@@ -292,4 +291,7 @@
     <string name="bottom_nav_item_share_title">مشاركة</string>
     <string name="chat_bubble_tab_description">فقاعة دردشة</string>
     <string name="share_no_messaging_app">لم يتم العثور على تطبيق مراسلة. استخدم «نسخ» بدلاً من ذلك.</string>
+    <string name="receive_modal_title">شراء أو استلام LTC</string>
+    <string name="new_address_label">انقر لنسخ هذا العنوان</string>
+    <string name="buy_tab_description">كيس نقود</string>
 </resources>

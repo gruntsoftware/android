@@ -79,7 +79,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),
@@ -99,8 +99,8 @@ fun BentoBottomNavBar(
                 onClick = { onItemClick(Route.BuyReceive) },
                 icon = {
                     Icon(
-                        painter = painterResource(R.drawable.ic_buy_receive),
-                        contentDescription = stringResource(id = R.string.buy_receive_tab_description)
+                        painter = painterResource(R.drawable.ic_money_bag),
+                        contentDescription = stringResource(id = R.string.buy_tab_description),
                     )
                 },
                 label = {
@@ -109,7 +109,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),
@@ -140,7 +140,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),
@@ -170,7 +170,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),
@@ -215,7 +215,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),

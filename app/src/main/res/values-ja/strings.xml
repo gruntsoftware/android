@@ -250,14 +250,13 @@
     <string name="buy_litecoin_desc">LTCアドレスに入金してください:</string>
     <string name="buy_litecoin_button_moonpay">Moonpay で購入する</string>
     <string name="new_address">新しい住所</string>
-    <string name="bottom_nav_item_buy_receive_title">買う/受け取る</string>
+    <string name="bottom_nav_item_buy_receive_title">購入</string>
     <string name="custom">カスタム</string>
     <string name="reset_start_over">リセット / やり直す</string>
     <string name="cta_export_transaction">取引データをエクスポート</string>
     <string name="game_hub_title">ゲームハブ</string>
     <string name="game_hub_tagline">あなたは1位になるほど実力がありますか？</string>
     <string name="send_tab_description">送信アクションを表す紙飛行機のアイコン</string>
-    <string name="buy_receive_tab_description">Litecoinの購入と受け取りを表す2つの矢印</string>
     <string name="game_hub_tab_description">ゲームコントローラー</string>
     <string name="history_tab_description">反時計回りに回転する円形の矢印</string>
     <string name="history_title">履歴</string>
@@ -380,4 +379,7 @@
     <string name="bottom_nav_item_share_title">シェア</string>
     <string name="chat_bubble_tab_description">チャットの吹き出し</string>
     <string name="share_no_messaging_app">メッセージアプリが見つかりません。代わりにコピーを使ってください。</string>
+    <string name="receive_modal_title">LTCを購入または受け取る</string>
+    <string name="new_address_label">タップしてこのアドレスをコピー</string>
+    <string name="buy_tab_description">お金の袋</string>
 </resources>

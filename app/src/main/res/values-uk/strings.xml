@@ -247,14 +247,13 @@
     <string name="buy_litecoin_desc">Зробіть депозит на свою адресу LTC:</string>
     <string name="buy_litecoin_button_moonpay">Купуйте за допомогою Moonpay</string>
     <string name="new_address">Нова адреса</string>
-    <string name="bottom_nav_item_buy_receive_title">Купити / Отримати</string>
+    <string name="bottom_nav_item_buy_receive_title">Купити</string>
     <string name="custom">Користувацький</string>
     <string name="reset_start_over">Скинути / Почати спочатку</string>
     <string name="cta_export_transaction">Експортувати дані транзакцій</string>
     <string name="game_hub_title">Ігровий хаб</string>
     <string name="game_hub_tagline">Чи достатньо ти хороший, щоб бути першим?</string>
     <string name="send_tab_description">Іконка паперового літачка для позначення дії «Надіслати»</string>
-    <string name="buy_receive_tab_description">Дві стрілки, що позначають купівлю та отримання Litecoin</string>
     <string name="game_hub_tab_description">ігровий контролер</string>
     <string name="history_tab_description">кругова стрілка, що обертається проти годинникової стрілки</string>
     <string name="history_title">Історія</string>
@@ -377,4 +376,7 @@
     <string name="bottom_nav_item_share_title">Поділитися</string>
     <string name="chat_bubble_tab_description">Бульбашка чату</string>
     <string name="share_no_messaging_app">Не знайдено застосунку для повідомлень. Скористайтеся кнопкою «Копія».</string>
+    <string name="receive_modal_title">Купити або отримати LTC</string>
+    <string name="new_address_label">Торкніться, щоб скопіювати цю адресу</string>
+    <string name="buy_tab_description">Мішок з грошима</string>
 </resources>

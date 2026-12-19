@@ -162,13 +162,12 @@
     <string name="buy_litecoin_desc">Zal worden gestort op uw LTC-adres:</string>
     <string name="buy_litecoin_button_moonpay">Kopen met Moonpay</string>
     <string name="new_address">Nieuw adres</string>
-    <string name="bottom_nav_item_buy_receive_title">Kopen / Ontvangen</string>
+    <string name="bottom_nav_item_buy_receive_title">Kopen</string>
     <string name="custom">Aangepast</string>
     <string name="reset_start_over">Opnieuw instellen / Opnieuw beginnen</string>
     <string name="cta_export_transaction">Transactiegegevens exporteren</string>
     <string name="game_hub_tagline">BEN JIJ GOED GENOEG OM #1 TE ZIJN?</string>
     <string name="send_tab_description">Papieren vliegtuigpictogram voor de verzendactie</string>
-    <string name="buy_receive_tab_description">Twee pijlen die kopen en ontvangen van Litecoin vertegenwoordigen</string>
     <string name="game_hub_tab_description">gaming controller</string>
     <string name="history_tab_description">circulaire pijl tegen de klok in roterend</string>
     <string name="game_hub_title">Game Hub</string>
@@ -292,4 +291,7 @@
     <string name="bottom_nav_item_share_title">Delen</string>
     <string name="chat_bubble_tab_description">Chatballon</string>
     <string name="share_no_messaging_app">Geen berichtenapp gevonden. Gebruik in plaats daarvan Kopiëren.</string>
+    <string name="receive_modal_title">LTC kopen of ontvangen</string>
+    <string name="new_address_label">Tik om dit adres te kopiëren</string>
+    <string name="buy_tab_description">Een geldzak</string>
 </resources>

@@ -217,14 +217,13 @@
     <string name="buy_litecoin_desc">Bitte überweisen Sie es an Ihre LTC-Adresse:</string>
     <string name="buy_litecoin_button_moonpay">Kaufen Sie mit Moonpay</string>
     <string name="new_address">Neue Adresse</string>
-    <string name="bottom_nav_item_buy_receive_title">Kaufen / Empfangen</string>
+    <string name="bottom_nav_item_buy_receive_title">Kaufen</string>
     <string name="custom">Benutzerdefiniert</string>
     <string name="reset_start_over">Zurücksetzen / Neu starten</string>
     <string name="cta_export_transaction">Transaktionsdaten exportieren</string>
     <string name="game_hub_title">Spiele-Hub</string>
     <string name="game_hub_tagline">Bist du gut genug, um Nummer 1 zu sein?</string>
     <string name="send_tab_description">Papierflieger-Symbol für die Aktion \„Senden\“</string>
-    <string name="buy_receive_tab_description">Zwei Pfeile, die den Kauf und Empfang von Litecoin darstellen</string>
     <string name="game_hub_tab_description">Spielcontroller</string>
     <string name="history_tab_description">Kreisförmiger Pfeil, der sich gegen den Uhrzeigersinn dreht</string>
     <string name="history_title">Verlauf</string>
@@ -347,4 +346,7 @@
     <string name="bottom_nav_item_share_title">Teilen</string>
     <string name="chat_bubble_tab_description">Chat-Sprechblase</string>
     <string name="share_no_messaging_app">Keine Messaging-App gefunden. Nutze stattdessen „Kopieren“.</string>
+    <string name="receive_modal_title">LTC kaufen oder empfangen</string>
+    <string name="new_address_label">Tippen, um diese Adresse zu kopieren</string>
+    <string name="buy_tab_description">Ein Geldsack</string>
 </resources>
