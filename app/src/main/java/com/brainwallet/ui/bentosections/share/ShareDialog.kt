@@ -50,6 +50,7 @@ import com.brainwallet.constants.BWConstants
 import com.brainwallet.constants.bentoBorderWidth
 import com.brainwallet.constants.bentoSpacer
 import com.brainwallet.data.model.AppSetting
+import com.brainwallet.tools.manager.AnalyticsManager
 import com.brainwallet.ui.theme.BrainwalletAppTheme
 import com.brainwallet.ui.theme.DesignTheme
 
@@ -72,8 +73,16 @@ fun ShareDialog(
         modifier = modifier,
         onMessageChange = { message = it },
         onDismissRequest = onDismissRequest,
-        onMessagesClick = { openGoogleMessages(context, message) },
-        onWhatsAppClick = whatsAppPackage?.let { pkg -> { openWhatsApp(context, message, pkg) } },
+        onMessagesClick = {
+            AnalyticsManager.logCustomEventWithParams("shared_messages", null)
+            openGoogleMessages(context, message)
+        },
+        onWhatsAppClick = whatsAppPackage?.let { pkg ->
+            {
+                AnalyticsManager.logCustomEventWithParams("shared_whatsapp", null)
+                openWhatsApp(context, message, pkg)
+            }
+        },
         onCopyClick = {
             copyText(context, message)
             Toast.makeText(context, R.string.Receive_copied, Toast.LENGTH_SHORT).show()
