@@ -53,4 +53,8 @@
     <key>key_prod_api_baseurl</key>
     <value>https://prod.apigsltd.net/</value>
 </entry>
+<entry>
+    <key>share_message_content</key>
+    <value>Hey! I'm using Brainwallet to send and receive Litecoin in minutes. Get it here: https://download.brainwallet.co</value>
+</entry>
 </defaults>

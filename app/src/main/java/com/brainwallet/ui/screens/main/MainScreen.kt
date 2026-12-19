@@ -75,6 +75,7 @@ import com.brainwallet.ui.bentosections.balancebento.BalanceBentoScreen
 import com.brainwallet.ui.bentosections.buyreceivebento.receive.ReceiveDialog
 import com.brainwallet.ui.bentosections.gamehubbento.GameHubBentoScreen
 import com.brainwallet.ui.bentosections.ltcpickerbento.LTCPickerBentoScreen
+import com.brainwallet.ui.bentosections.share.ShareDialog
 import com.brainwallet.ui.bentosections.shopbento.ShopBentoEvent
 import com.brainwallet.ui.bentosections.shopbento.ShopBentoScreen
 import com.brainwallet.ui.bentosections.shopbento.ShopBentoViewModel
@@ -582,6 +583,7 @@ fun MainScreen(
                         )
                         .background(
                             brush = if (modalContentRoute == Route.BuyReceive ||
+                                modalContentRoute == Route.ShareChat ||
                                 modalContentRoute == Route.EmojiPickerPager ||
                                 modalContentRoute == Route.SetNextEmojis
                             ) {
@@ -616,6 +618,13 @@ fun MainScreen(
                         )
 
                         Route.BuyReceive -> ReceiveDialog(
+                            modifier = Modifier
+                                .fillMaxWidth(0.9f)
+                                .align(Alignment.Center),
+                            onDismissRequest = { isSheetOpen = false }
+                        )
+
+                        Route.ShareChat -> ShareDialog(
                             modifier = Modifier
                                 .fillMaxWidth(0.9f)
                                 .align(Alignment.Center),

@@ -251,14 +251,13 @@
     <string name="buy_litecoin_desc">LTC Adresinize yatırın:</string>
     <string name="buy_litecoin_button_moonpay">Moonpay ile satın alın</string>
     <string name="new_address">Yeni Adres</string>
-    <string name="bottom_nav_item_buy_receive_title">Satın Al / Al</string>
+    <string name="bottom_nav_item_buy_receive_title">Satın al</string>
     <string name="custom">Özel</string>
     <string name="reset_start_over">Sıfırla / Baştan Başla</string>
     <string name="cta_export_transaction">İşlem verilerini dışa aktar</string>
     <string name="game_hub_title">Oyun Merkezi</string>
     <string name="game_hub_tagline">Birinci olmak için yeterince iyi misin?</string>
     <string name="send_tab_description">Gönder eylemini temsil eden kağıt uçak simgesi</string>
-    <string name="buy_receive_tab_description">Litecoin alımını ve alınmasını temsil eden iki ok</string>
     <string name="game_hub_tab_description">oyun kumandası</string>
     <string name="history_tab_description">saat yönünün tersine dönen dairesel ok</string>
     <string name="history_title">Geçmiş</string>
@@ -378,4 +377,10 @@
     <string name="filter_mode_compact">Kompakt</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">Senkronizasyon: %1$s</string>
+    <string name="bottom_nav_item_share_title">Paylaş</string>
+    <string name="chat_bubble_tab_description">Sohbet balonu</string>
+    <string name="share_no_messaging_app">Mesajlaşma uygulaması bulunamadı. Bunun yerine Kopyala\'yı kullan.</string>
+    <string name="receive_modal_title">LTC satın al veya teslim al</string>
+    <string name="new_address_label">Bu adresi kopyalamak için dokun</string>
+    <string name="buy_tab_description">Para kesesi</string>
 </resources>

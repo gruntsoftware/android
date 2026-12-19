@@ -79,7 +79,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),
@@ -99,8 +99,8 @@ fun BentoBottomNavBar(
                 onClick = { onItemClick(Route.BuyReceive) },
                 icon = {
                     Icon(
-                        painter = painterResource(R.drawable.ic_buy_receive),
-                        contentDescription = stringResource(id = R.string.buy_receive_tab_description)
+                        painter = painterResource(R.drawable.ic_money_bag),
+                        contentDescription = stringResource(id = R.string.buy_tab_description),
                     )
                 },
                 label = {
@@ -109,7 +109,38 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
+                            fontSize = 12.sp,
+                            color = contentsColor
+                        ),
+                        maxLines = 2
+                    )
+                },
+                colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
+                    selectedIconColor = contentsColor,
+                    selectedTextColor = contentsColor,
+                    indicatorColor = Color.Transparent,
+                    unselectedIconColor = contentsColor.copy(0.8f),
+                    unselectedTextColor = contentsColor.copy(0.8f)
+                )
+            )
+
+            NavigationBarItem(
+                selected = currentRoute is Route.ShareChat,
+                onClick = { onItemClick(Route.ShareChat) },
+                icon = {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chat_bubble),
+                        contentDescription = stringResource(id = R.string.chat_bubble_tab_description)
+                    )
+                },
+                label = {
+                    Text(
+                        text = stringResource(R.string.bottom_nav_item_share_title),
+                        textAlign = TextAlign.Center,
+                        style = TextStyle(
+                            fontFamily = IBMPlexSans,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),
@@ -139,7 +170,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),
@@ -184,7 +215,7 @@ fun BentoBottomNavBar(
                         textAlign = TextAlign.Center,
                         style = TextStyle(
                             fontFamily = IBMPlexSans,
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Light,
                             fontSize = 12.sp,
                             color = contentsColor
                         ),

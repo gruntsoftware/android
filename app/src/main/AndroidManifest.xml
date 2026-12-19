@@ -43,6 +43,8 @@
     <queries>
         <package android:name="com.twitter.android" />
         <package android:name="com.instagram.android" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
     </queries>
     <application
         android:name=".BrainwalletApp"
