@@ -124,6 +124,37 @@ fun BentoBottomNavBar(
                     unselectedTextColor = contentsColor.copy(0.8f)
                 )
             )
+
+            NavigationBarItem(
+                selected = currentRoute is Route.ShareChat,
+                onClick = { onItemClick(Route.ShareChat) },
+                icon = {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chat_bubble),
+                        contentDescription = stringResource(id = R.string.chat_bubble_tab_description)
+                    )
+                },
+                label = {
+                    Text(
+                        text = stringResource(R.string.bottom_nav_item_share_title),
+                        textAlign = TextAlign.Center,
+                        style = TextStyle(
+                            fontFamily = IBMPlexSans,
+                            fontWeight = FontWeight.Normal,
+                            fontSize = 12.sp,
+                            color = contentsColor
+                        ),
+                        maxLines = 2
+                    )
+                },
+                colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
+                    selectedIconColor = contentsColor,
+                    selectedTextColor = contentsColor,
+                    indicatorColor = Color.Transparent,
+                    unselectedIconColor = contentsColor.copy(0.8f),
+                    unselectedTextColor = contentsColor.copy(0.8f)
+                )
+            )
             NavigationBarItem(
                 selected = currentRoute is Route.GameHub,
                 onClick = { onItemClick(Route.GameHub) },

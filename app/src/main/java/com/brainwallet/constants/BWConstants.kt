@@ -128,6 +128,7 @@ object BWConstants {
      * API Hosts
      */
     const val BW_API_PROD_HOST: String = "https://api.grunt.ltd"
+    const val SHARE_DOWNLOAD_URL: String = "https://download.brainwallet.co"
     const val IPIFY_API_HOST: String = "https://api.ipify.org?format=text"
 
     const val BLOCKCHAIR_EXPLORER_BASE_URL: String = "https://blockchair.com/litecoin/transaction/"
