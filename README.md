@@ -77,6 +77,21 @@ For the full, up-to-date changelog see [GitHub Releases](https://github.com/grun
 
 ---
 
+### **v4.17.0**
+---
+#### 📣 What's New
+Enjoying Brainwallet? You can now rate us right from the app! Open Settings and tap "Rate Brainwallet 😍" to go to our Google Play page and leave a review. Your feedback helps more people find Brainwallet.
+
+#### ✨ New Features
+**Rate Brainwallet row in Settings** — a new **Rate Brainwallet 😍** row under Support opens Brainwallet's Google Play page, or the web page when no store app is installed. This matches iOS (gruntsoftware/ios#288). Taps are tracked in analytics as `user_did_tap_rate_app`, and the row is translated into all 21 app languages (#356).
+
+#### 🔧 Chores
+- Version bumped: **v4.16.1 (202506385) → v4.17.0 (202506388)**
+
+**Full Changelog**: https://github.com/gruntsoftware/android/compare/v4.16.1...v4.17.0
+
+---
+
 ### **v4.16.1**
 ---
 #### ✨ New Features
