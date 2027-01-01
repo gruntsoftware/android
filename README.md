@@ -38,6 +38,7 @@
 - PIN app lock
 - Choose Compact or Bloom filter sync in Settings
 - Tells you when a newer version is on Google Play
+- Invite friends from the Share tab by Messages or WhatsApp
 - Buy/sell LTC and gift cards via in-app widgets
 - Modern Jetpack Compose UI, with a legacy Java/UIKit-era codebase still being progressively migrated
 
@@ -73,6 +74,26 @@ Brainwallet Android is released under the [MIT License](LICENSE).
 ## Release Notes
 
 For the full, up-to-date changelog see [GitHub Releases](https://github.com/gruntsoftware/android/releases) and the [compare view](https://github.com/gruntsoftware/android/compare). Highlights from recent versions:
+
+---
+
+### **v4.16.1**
+---
+#### ✨ New Features
+**Share tab** — a new **Share** tab in the bottom bar opens an invite with an editable message linking to https://download.brainwallet.co, which sends Android phones to Google Play and iPhones to the App Store. **Copy** puts it on the clipboard, **Messages** opens Google Messages (or the default SMS app), and **WhatsApp** opens WhatsApp's contact picker when WhatsApp or WhatsApp Business is installed. The message comes from the `share_message_content` Remote Config key, with a bundled default (#354).
+
+#### 🐛 Bug Fixes
+- **Remote Config updates now reach the app** — the app never fetched Remote Config at launch and fell back to Firebase's 12-hour fetch interval, so published changes rarely arrived. It now fetches and activates at launch and applies real-time publishes straight away (#354).
+
+#### 🔧 Improvements
+- **Buy tab and Receive modal** — the Buy tab has a money-bag icon and the label "Buy", the Receive modal is titled "Buy or Receive LTC" with a full-width **Tap to copy this address** button, and the MoonPay button is restyled (#354).
+- The new strings are translated into all 21 app languages (#354).
+
+#### 🔧 Chores
+- Removed an unused duplicate Remote Config source and the old Buy/Receive tab icon (#354).
+- Version bumped: **v4.16.0 (202506384) → v4.16.1 (202506385)**
+
+**Full Changelog**: https://github.com/gruntsoftware/android/compare/v4.16.0...v4.16.1
 
 ---
 
