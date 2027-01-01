@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -33,8 +34,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -50,15 +49,16 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.brainwallet.R
 import com.brainwallet.constants.bentoBorderWidth
+import com.brainwallet.constants.bentoCornerRadius
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.model.getFormattedText
 import com.brainwallet.data.model.isCustom
@@ -66,6 +66,7 @@ import com.brainwallet.navigation.MoonPayWidgetLauncher
 import com.brainwallet.navigation.MoonPayWidgetLauncherViewModel
 import com.brainwallet.navigation.UiEffect
 import com.brainwallet.ui.LoadingState
+import com.brainwallet.ui.composable.LargeButton
 import com.brainwallet.ui.composable.MoonpayBuyButton
 import com.brainwallet.ui.composable.VerticalWheelPicker
 import com.brainwallet.ui.composable.WheelPickerState
@@ -178,8 +179,9 @@ private fun ReceiveDialog(
                 expandedHeight = 56.dp,
                 title = {
                     Text(
-                        text = stringResource(R.string.bottom_nav_item_buy_receive_title).uppercase(),
-                        style = DesignTheme.typography.titleSmall.copy(
+                        text = stringResource(R.string.receive_modal_title).uppercase(),
+                        fontWeight = FontWeight.SemiBold,
+                        style = DesignTheme.typography.titleMedium.copy(
                             color = DesignTheme.colors.surface
                         )
                     )
@@ -233,7 +235,7 @@ private fun ReceiveDialog(
                     Column(
                         modifier = Modifier
                             .weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
                             text = state.address,
@@ -245,35 +247,32 @@ private fun ReceiveDialog(
                             overflow = TextOverflow.Ellipsis
                         )
                         Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = stringResource(R.string.new_address).uppercase(),
-                                style = DesignTheme.typography.bodySmall.copy(
-                                    color = DesignTheme.colors.surface,
-                                ),
-                                modifier = Modifier.weight(1f)
-                            )
-                            OutlinedIconButton(
-                                modifier = Modifier.size(32.dp),
+                            LargeButton(
+                                modifier = Modifier
+                                    .align(Alignment.CenterVertically)
+                                    .height(85.dp),
+                                shape = RoundedCornerShape(bentoCornerRadius),
+                                enabled = loadingState.visible.not(),
                                 onClick = {
                                     onEvent(ReceiveDialogEvent.OnCopyClick(context))
                                     Toast.makeText(
                                         context,
                                         R.string.Receive_copied,
                                         Toast.LENGTH_SHORT
-                                    )
-                                        .show()
-                                },
-                                colors = IconButtonDefaults.outlinedIconButtonColors(
-                                    containerColor = DesignTheme.colors.content.copy(alpha = 0.5f)
-                                ),
+                                    ).show()
+                                }
                             ) {
-                                Icon(
-                                    painter = painterResource(id = R.drawable.ic_copy),
-                                    contentDescription = stringResource(R.string.URLHandling_copy),
-                                    tint = DesignTheme.colors.surface
+                                Text(
+                                    text = stringResource(R.string.new_address_label).uppercase(),
+                                    style = DesignTheme.typography.bodyLarge
+                                        .copy(
+                                            color = DesignTheme.colors.content,
+                                            fontWeight = FontWeight.Light
+                                        ),
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth()
                                 )
                             }
                         }

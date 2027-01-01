@@ -16,6 +16,7 @@ interface RemoteConfigSource {
         const val KEY_DEV_API_BASEURL = "key_dev_api_baseurl"
         const val KEY_API_BASEURL_DEV_NEW_ENABLED = "key_api_baseurl_dev_new_enabled"
         const val KEY_PROD_API_BASEURL = "key_prod_api_baseurl"
+        const val KEY_SHARE_MESSAGE_CONTENT = "share_message_content"
     }
 
     fun initialize()

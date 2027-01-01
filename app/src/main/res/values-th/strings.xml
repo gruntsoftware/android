@@ -162,13 +162,12 @@
     <string name="buy_litecoin_desc">จะถูกฝากเข้าที่อยู่ LTC ของคุณ:</string>
     <string name="buy_litecoin_button_moonpay">ซื้อด้วย Moonpay</string>
     <string name="new_address">ที่อยู่ใหม่</string>
-    <string name="bottom_nav_item_buy_receive_title">ซื้อ / รับ</string>
+    <string name="bottom_nav_item_buy_receive_title">ซื้อ</string>
     <string name="custom">กำหนดเอง</string>
     <string name="reset_start_over">รีเซ็ต / เริ่มใหม่</string>
     <string name="cta_export_transaction">ส่งออกข้อมูลธุรกรรม</string>
     <string name="game_hub_tagline">คุณเก่งพอที่จะเป็น #1 หรือไม่?</string>
     <string name="send_tab_description">ไอคอนเครื่องบินกระดาษแทนการกระทำส่ง</string>
-    <string name="buy_receive_tab_description">ลูกศรสองลูกแสดงการซื้อและรับ Litecoin</string>
     <string name="game_hub_tab_description">ตัวควบคุมเกมส์</string>
     <string name="history_tab_description">ลูกศรวงกลมหมุนทวนเข็มนาฬิกา</string>
     <string name="game_hub_title">Game Hub</string>
@@ -289,4 +288,10 @@
     <string name="filter_mode_compact">Compact</string>
     <string name="filter_mode_bloom">Bloom</string>
     <string name="syncing_with_mode">กำลังซิงค์: %1$s</string>
+    <string name="bottom_nav_item_share_title">แชร์</string>
+    <string name="chat_bubble_tab_description">ฟองแชท</string>
+    <string name="share_no_messaging_app">ไม่พบแอปส่งข้อความ ใช้คัดลอกแทน</string>
+    <string name="receive_modal_title">ซื้อหรือรับ LTC</string>
+    <string name="new_address_label">แตะเพื่อคัดลอกที่อยู่นี้</string>
+    <string name="buy_tab_description">ถุงเงิน</string>
 </resources>

@@ -16,9 +16,8 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * [remoteConfigModule]'s FirebaseRemoteConfig overrides the one the annotated
- * FirebaseRemoteConfigRepository sets up, so its defaults are the ones the app runs with until the
- * first fetch lands.
+ * [remoteConfigModule]'s FirebaseRemoteConfig carries the xml defaults the app runs with until
+ * the first fetch lands.
  */
 class RemoteConfigModuleTest {
 

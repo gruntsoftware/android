@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.ui.bentosections.buyreceivebento.receive.ReceiveDialog
+import com.brainwallet.ui.bentosections.share.ShareDialog
 import com.brainwallet.ui.screens.buyreceive.BuyReceiveScreen
 import com.brainwallet.ui.screens.gamehub.GameHubScreen
 import com.brainwallet.ui.screens.home.MainScreen
@@ -140,6 +141,10 @@ fun NavGraphBuilder.mainNavGraph(
     composable<Route.BuyReceive> { navBackStackEntry ->
         val route: Route.BuyReceive = navBackStackEntry.toRoute()
         ReceiveDialog(onDismissRequest = {})
+    }
+
+    composable<Route.ShareChat> {
+        ShareDialog(onDismissRequest = {})
     }
 
     // No composable<Route.Send> here, deliberately - Send is only ever reached as a modal

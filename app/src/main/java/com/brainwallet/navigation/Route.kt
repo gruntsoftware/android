@@ -69,6 +69,9 @@ sealed class Route : JavaSerializable {
     object BuyReceive : Route()
 
     @Serializable
+    object ShareChat : Route()
+
+    @Serializable
     object History : Route()
 
     @Serializable
