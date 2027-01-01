@@ -224,6 +224,8 @@
     <string name="settings_title_currency">货币</string>
     <string name="settings_title_games">游戏</string>
     <string name="settings_title_support">支持</string>
+    <string name="settings_title_rate_app">為 Brainwallet 評分</string>
+    <string name="settings_description_rate_app">Google Play 評論</string>
     <string name="settings_title_social_media">社交媒体</string>
     <string name="settings_title_lock">锁</string>
     <string name="settings_title_unlock">开锁</string>

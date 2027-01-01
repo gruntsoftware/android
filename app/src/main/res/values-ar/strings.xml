@@ -136,6 +136,8 @@
     <string name="settings_title_currency">عملة</string>
     <string name="settings_title_games">ألعاب</string>
     <string name="settings_title_support">يدعم</string>
+    <string name="settings_title_rate_app">قيّم Brainwallet</string>
+    <string name="settings_description_rate_app">مراجعة على Google Play</string>
     <string name="settings_title_social_media">يدعم</string>
     <string name="settings_title_lock">قفل</string>
     <string name="settings_title_unlock">فتح</string>

@@ -191,6 +191,8 @@
     <string name="settings_title_currency">Währung</string>
     <string name="settings_title_games">Spiele</string>
     <string name="settings_title_support">Unterstützung</string>
+    <string name="settings_title_rate_app">Brainwallet bewerten</string>
+    <string name="settings_description_rate_app">Google Play-Rezension</string>
     <string name="settings_title_social_media">Soziale Medien</string>
     <string name="settings_title_lock">Sperren</string>
     <string name="settings_title_unlock">Entsperren</string>

@@ -33,6 +33,7 @@ import androidx.lifecycle.findViewTreeLifecycleOwner
 import com.brainwallet.R
 import com.brainwallet.data.model.AppSetting
 import com.brainwallet.data.repository.SyncAnalyticsRepository
+import com.brainwallet.tools.manager.AnalyticsManager
 import com.brainwallet.tools.manager.BRSharedPrefs
 import com.brainwallet.constants.BWConstants
 import com.brainwallet.ui.screens.settings.SettingsEvent
@@ -174,6 +175,17 @@ fun HomeSettingDrawerSheet(
                         val builder = CustomTabsIntent.Builder()
                         val customTabsIntent = builder.build()
                         customTabsIntent.launchUrl(context, Uri.parse(BWConstants.SUPPORT_WEB_LINK))
+                    }
+                )
+            }
+            item {
+                SettingRowItem(
+                    modifier = Modifier.testTag("settingRateApp"),
+                    title = stringResource(R.string.settings_title_rate_app) + " 😍",
+                    description = stringResource(R.string.settings_description_rate_app),
+                    onClick = {
+                        AnalyticsManager.logCustomEventWithParams("user_did_tap_rate_app", null)
+                        viewModel.openPlayStoreListing(context)
                     }
                 )
             }

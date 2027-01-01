@@ -208,6 +208,8 @@
     <string name="settings_title_currency">Divisa</string>
     <string name="settings_title_games">Juegos</string>
     <string name="settings_title_support">Apoyo</string>
+    <string name="settings_title_rate_app">Calificar Brainwallet</string>
+    <string name="settings_description_rate_app">Reseña en Google Play</string>
     <string name="settings_title_social_media">Redes Sociales</string>
     <string name="settings_title_lock">Cerrar</string>
     <string name="settings_title_unlock">Descubrir</string>

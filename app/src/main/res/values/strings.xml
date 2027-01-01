@@ -241,6 +241,8 @@
     <string name="settings_title_currency">Currency</string>
     <string name="settings_title_games">Games</string>
     <string name="settings_title_support">Support</string>
+    <string name="settings_title_rate_app">Rate Brainwallet</string>
+    <string name="settings_description_rate_app">Google Play Review</string>
     <string name="settings_title_social_media">Social Media</string>
     <string name="settings_title_lock">Lock</string>
     <string name="settings_title_unlock">Unlock</string>
