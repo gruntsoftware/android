@@ -44,8 +44,8 @@ android {
         applicationId = "ltd.grunt.brainwallet"
         minSdk = 29
         targetSdk = 36
-        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506385
-        versionName = "v4.16.1"
+        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toInt() ?: 202506388
+        versionName = "v4.17.0"
         multiDexEnabled = true
         base.archivesName.set("${defaultConfig.versionName}(${defaultConfig.versionCode})")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -227,6 +227,8 @@
     <string name="settings_title_currency">Waluta</string>
     <string name="settings_title_games">Gry</string>
     <string name="settings_title_support">Wsparcie</string>
+    <string name="settings_title_rate_app">Oceń Brainwallet</string>
+    <string name="settings_description_rate_app">Recenzja w Google Play</string>
     <string name="settings_title_social_media">Media społecznościowe</string>
     <string name="settings_title_lock">Blokada</string>
     <string name="settings_title_unlock">Odblokowanie</string>

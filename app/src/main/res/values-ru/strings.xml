@@ -224,6 +224,8 @@
     <string name="settings_title_currency">Валюта</string>
     <string name="settings_title_games">Игры</string>
     <string name="settings_title_support">Поддерживать</string>
+    <string name="settings_title_rate_app">Оценить Brainwallet</string>
+    <string name="settings_description_rate_app">Отзыв в Google Play</string>
     <string name="settings_title_social_media">Социальные сети</string>
     <string name="settings_title_lock">Замок</string>
     <string name="settings_title_unlock">Разблокировать</string>

@@ -136,6 +136,8 @@
     <string name="settings_title_currency">मुद्रा</string>
     <string name="settings_title_games">खेल</string>
     <string name="settings_title_support">सहायता</string>
+    <string name="settings_title_rate_app">Brainwallet को रेटिंग दें</string>
+    <string name="settings_description_rate_app">Google Play रिव्यू</string>
     <string name="settings_title_social_media">सोशल मीडिया</string>
     <string name="settings_title_lock">ताला</string>
     <string name="settings_title_unlock">अनलॉक</string>
