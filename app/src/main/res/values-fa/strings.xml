@@ -226,6 +226,8 @@
     <string name="settings_title_currency">ارز</string>
     <string name="settings_title_games">بازی‌ها</string>
     <string name="settings_title_support">پشتیبانی</string>
+    <string name="settings_title_rate_app">امتیاز دادن به Brainwallet</string>
+    <string name="settings_description_rate_app">نقد و بررسی در Google Play</string>
     <string name="settings_title_social_media">رسانه‌های اجتماعی</string>
     <string name="settings_title_lock">قفل</string>
     <string name="settings_title_unlock">باز کردن</string>

@@ -224,6 +224,8 @@
     <string name="settings_title_currency">通貨</string>
     <string name="settings_title_games">ゲーム</string>
     <string name="settings_title_support">サポート</string>
+    <string name="settings_title_rate_app">Brainwalletを評価</string>
+    <string name="settings_description_rate_app">Google Playのレビュー</string>
     <string name="settings_title_social_media">ソーシャルメディア</string>
     <string name="settings_title_lock">ロック</string>
     <string name="settings_title_unlock">ロックを解除する</string>

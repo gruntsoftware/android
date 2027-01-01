@@ -136,6 +136,8 @@
     <string name="settings_title_currency">Valuta</string>
     <string name="settings_title_games">Spel</string>
     <string name="settings_title_support">Stöd</string>
+    <string name="settings_title_rate_app">Betygsätt Brainwallet</string>
+    <string name="settings_description_rate_app">Recension på Google Play</string>
     <string name="settings_title_social_media">Sociala medier</string>
     <string name="settings_title_lock">Låsa</string>
     <string name="settings_title_unlock">Låsa upp</string>

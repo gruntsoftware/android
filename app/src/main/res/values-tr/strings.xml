@@ -225,6 +225,8 @@
     <string name="settings_title_currency">Para birimi</string>
     <string name="settings_title_games">Oyunlar</string>
     <string name="settings_title_support">Destek</string>
+    <string name="settings_title_rate_app">Brainwallet\'ı değerlendir</string>
+    <string name="settings_description_rate_app">Google Play yorumu</string>
     <string name="settings_title_social_media">Sosyal Medya</string>
     <string name="settings_title_lock">Kilit</string>
     <string name="settings_title_unlock">Kilidini aç</string>

@@ -224,6 +224,8 @@
     <string name="settings_title_currency">La monnaie</string>
     <string name="settings_title_games">Jeux</string>
     <string name="settings_title_support">Soutien</string>
+    <string name="settings_title_rate_app">Noter Brainwallet</string>
+    <string name="settings_description_rate_app">Avis sur Google Play</string>
     <string name="settings_title_social_media">Réseaux sociaux</string>
     <string name="settings_title_lock">Verrouillage</string>
     <string name="settings_title_unlock">Ouvrir</string>

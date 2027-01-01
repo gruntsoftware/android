@@ -234,6 +234,8 @@
     <string name="settings_title_currency">کرنسی</string>
     <string name="settings_title_games">کھیلاں</string>
     <string name="settings_title_support">مدد</string>
+    <string name="settings_title_rate_app">Brainwallet نوں ریٹ کرو</string>
+    <string name="settings_description_rate_app">Google Play ریویو</string>
     <string name="settings_title_social_media">سوشل میڈیا</string>
     <string name="settings_title_lock">تالا</string>
     <string name="settings_title_unlock">ان لاک</string>
